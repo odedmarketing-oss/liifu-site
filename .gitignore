@@ -1,0 +1,11 @@
+node_modules/
+dist/
+.astro/
+.wrangler/
+.env
+.env.*
+.lighthouseci/
+browser-shots/
+ios-shots/
+.dist-nobanner/
+consent-shots/

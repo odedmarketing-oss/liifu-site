@@ -1,0 +1,57 @@
+---
+// Site layout. Styling lives in src/styles/site.css (inlined at build time). Every page passes title (<=60 chars) and
+// description (<=155 chars); CI checks both. Consent (Termly) and analytics (GA4) are added in the foundation step,
+// after those accounts exist (Plan 2026-12-17); until then the page loads no external script.
+import '../styles/site.css';
+const { title, description, noindex = false } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+// Preview builds (any non-production build) are noindexed; Cloudflare preview URLs are public.
+const isProd = import.meta.env.PUBLIC_ENV === 'production';
+const robots = noindex || !isProd ? 'noindex, nofollow' : 'index, follow';
+const YEAR = new Date().getFullYear();
+const NAV = [
+  ['/how-we-review/', 'How we review'],
+  ['/about/', 'About'],
+  ['/contact/', 'Contact'],
+];
+const here = Astro.url.pathname;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="robots" content={robots} />
+    <link rel="canonical" href={canonical} />
+    <slot name="head" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="bar-inner">
+        <a class="brand" href="/">Liifu</a>
+        <input type="checkbox" id="nav-open" class="nav-open" aria-controls="main-nav" />
+        <label for="nav-open" class="nav-label">Menu</label>
+        <nav id="main-nav" aria-label="Main">{NAV.map(([href, label]) => <a href={href} aria-current={href === here ? 'page' : undefined}>{label}</a>)}</nav>
+      </div>
+    </header>
+    <main><slot /></main>
+    <footer class="site-footer">
+      <div class="bar-inner">
+        <nav aria-label="Site information">
+          <a href="/about/">About</a>
+          <a href="/how-we-review/">How we review</a>
+          <a href="/contact/">Contact</a>
+        </nav>
+      </div>
+      <div class="bar-inner legal-bar">
+        <nav aria-label="Policies">
+          <a href="/privacy/">Privacy policy</a>
+          <a href="/affiliate-disclosure/">Affiliate disclosure</a>
+        </nav>
+        <p>&copy; {YEAR} Liifu. Run by Oded Vilner through W2M Limited (Hong Kong).</p>
+      </div>
+    </footer>
+  </body>
+</html>
