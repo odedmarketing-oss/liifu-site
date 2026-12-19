@@ -1,0 +1,268 @@
+{
+  "_about": "Weekly code sync (Oded's M1 + U8, Liifu Plan 2026-12-19). Site A files Liifu shares. mode same = must stay byte-identical to Site A main; adapted = Liifu edited it for site facts, report when Site A changes it after 'baseline' (Site A blob SHA last reviewed); pending = shared but not adopted yet (add when a page needs it). A chat updates baseline after reviewing each upstream change.",
+  "upstream": "odedmarketing-oss/pickupfinch-site",
+  "upstream_ref": "main",
+  "baseline_commit": "d6e96fc0ba0e53f87b49c65016fee0809a3c6d94",
+  "files": [
+    {
+      "path": "scripts/build.mjs",
+      "mode": "same",
+      "baseline": "64b7f5038003a1be581f0ffe4fe9df66bbac1ed8"
+    },
+    {
+      "path": "scripts/check-dist.mjs",
+      "mode": "adapted",
+      "baseline": "ef771648b0cc252de2bfeb40023829d2dd0b811f"
+    },
+    {
+      "path": "scripts/check-duplicates.mjs",
+      "mode": "same",
+      "baseline": "856662d227ea16955a473e81b1ec9588f328e1bb"
+    },
+    {
+      "path": "scripts/check-external-links.mjs",
+      "mode": "adapted",
+      "baseline": "f66e8eb0a89934ba88923789698aed2d57ede7e4"
+    },
+    {
+      "path": "scripts/indexnow.mjs",
+      "mode": "adapted",
+      "baseline": "5b654d9eac38c005140a8b13f5721c9b6285b69b"
+    },
+    {
+      "path": "scripts/prune-css.mjs",
+      "mode": "same",
+      "baseline": "e1c4c473819f8394541552749cdd504c8fbceb5b"
+    },
+    {
+      "path": "scripts/lib/disclosure.mjs",
+      "mode": "same",
+      "baseline": "8ac15ae1025140feb645f180186111281c1e08b3"
+    },
+    {
+      "path": "scripts/lib/schema.mjs",
+      "mode": "same",
+      "baseline": "91dcdc2647a11d19e4ba66d9c47abe731a3e8694"
+    },
+    {
+      "path": "scripts/lib/site.mjs",
+      "mode": "adapted",
+      "baseline": "4f7841b58b320a0bbd528da79c1a93dd63c47a2b"
+    },
+    {
+      "path": "scripts/lib/static-server.mjs",
+      "mode": "same",
+      "baseline": "fea2b069701ec8a4cfc768545c211c6a8db4fd0b"
+    },
+    {
+      "path": "scripts/consent-banner-check.mjs",
+      "mode": "pending",
+      "baseline": "e0d98d371e24fd4b79cb90ee64e471a39301622b"
+    },
+    {
+      "path": "scripts/check-ledger-age.mjs",
+      "mode": "pending",
+      "baseline": "b09fb3c0509aebe7c5bafcd2789d29384bf5c8b4"
+    },
+    {
+      "path": "scripts/factcheck-prepass.mjs",
+      "mode": "pending",
+      "baseline": "6909a56adc739b8fa454f20dcc08c6b91694673e"
+    },
+    {
+      "path": "scripts/lib/page-reader.mjs",
+      "mode": "pending",
+      "baseline": "52b443ff3e7249f2e01fec4b1162b415d697e997"
+    },
+    {
+      "path": "scripts/ledger-date-refresh.mjs",
+      "mode": "pending",
+      "baseline": "caebc6d3d6ae7801ae9c5a7b9f44870a50277880"
+    },
+    {
+      "path": "scripts/check-dates-only.mjs",
+      "mode": "pending",
+      "baseline": "3769b3524bd803431f4d0156cccedd1b7569a185"
+    },
+    {
+      "path": "scripts/lib/ledger-dates.mjs",
+      "mode": "pending",
+      "baseline": "fa7e18b02b1e3ca9a15457f8b0e4227557ef38f9"
+    },
+    {
+      "path": "scripts/browser-check.mjs",
+      "mode": "pending",
+      "baseline": "6c39e5f5dbe167bf6a8df0af929609eac5a86ac0"
+    },
+    {
+      "path": "scripts/lh-summary.mjs",
+      "mode": "pending",
+      "baseline": "926e6bef762eee5ff3b1c58c6a93e195769f348c"
+    },
+    {
+      "path": ".github/workflows/ci.yml",
+      "mode": "same",
+      "baseline": "261a3d021cfddc9501b4ee4ae721ce4216743ff8"
+    },
+    {
+      "path": ".github/workflows/browsers.yml",
+      "mode": "pending",
+      "baseline": "55938c0110b2ca0f0dccbbfd3c504fa43f2f0d5e"
+    },
+    {
+      "path": ".github/workflows/factcheck-prepass.yml",
+      "mode": "pending",
+      "baseline": "9d5cfbfe5e36199ff88f27d660c8ce31607f655e"
+    },
+    {
+      "path": ".github/workflows/indexnow.yml",
+      "mode": "pending",
+      "baseline": "e56dcd0ad77128009af702d16c7fcd76d75ae124"
+    },
+    {
+      "path": ".github/workflows/lab.yml",
+      "mode": "pending",
+      "baseline": "49cea2a0b5cfc4b8844befc521ccdf1de9c77c26"
+    },
+    {
+      "path": ".github/workflows/ledger-dates.yml",
+      "mode": "pending",
+      "baseline": "8db51aa4881b306524bcd2289054f155579510c1"
+    },
+    {
+      "path": ".github/workflows/live-speed.yml",
+      "mode": "pending",
+      "baseline": "63bba2ac38c1561d26b647198d8fb2153cd01f59"
+    },
+    {
+      "path": "lighthouserc.json",
+      "mode": "same",
+      "baseline": "a082ab3dd45f1f56a8d4079643837f3a434b3f95"
+    },
+    {
+      "path": "astro.config.mjs",
+      "mode": "adapted",
+      "baseline": "d659240c5fd4214b29c19e887d8c666757efcfc7"
+    },
+    {
+      "path": "wrangler.jsonc",
+      "mode": "adapted",
+      "baseline": "0a9ff77215d88d146aa77fe89aeedaaf781bd257"
+    },
+    {
+      "path": "package.json",
+      "mode": "adapted",
+      "baseline": "ed34c9b689173ff41632581ed0732d4b246cc6fa"
+    },
+    {
+      "path": "src/layouts/Base.astro",
+      "mode": "adapted",
+      "baseline": "9f1e472478957a1b48b2633927df9532d75807b0"
+    },
+    {
+      "path": "src/styles/site.css",
+      "mode": "adapted",
+      "baseline": "bce53d281b7e4871d4080b966edfbd30f1891241"
+    },
+    {
+      "path": "src/components/Toc.astro",
+      "mode": "pending",
+      "baseline": "337c1aac9dc90a6584965ee1dafcfb77c8e87536"
+    },
+    {
+      "path": "src/components/AffButton.astro",
+      "mode": "pending",
+      "baseline": "c8e4253b45cfc97ba79ddf3aa9a4e688cd53d9f1"
+    },
+    {
+      "path": "src/components/PriceLinks.astro",
+      "mode": "pending",
+      "baseline": "55ac16c55bf5fcfe9aa790ec2fe5e2c6622ba263"
+    },
+    {
+      "path": "src/lib/affiliate.mjs",
+      "mode": "pending",
+      "baseline": "9eaa6a6103aaa4a2ba9296135e76ca51519cc2fb"
+    },
+    {
+      "path": "src/lib/ledger.mjs",
+      "mode": "pending",
+      "baseline": "3ecf36d11abd35ee9e0440413912be5494b2a012"
+    },
+    {
+      "path": "src/lib/dates.mjs",
+      "mode": "pending",
+      "baseline": "219540a4546efb51b1cef90ee9551bbf5edf5588"
+    },
+    {
+      "path": "src/lib/pricelinks.mjs",
+      "mode": "pending",
+      "baseline": "8ab1fa7215198d7eb6823eb4b9f56328d12d7b99"
+    },
+    {
+      "path": "tests/run.mjs",
+      "mode": "adapted",
+      "baseline": "e0e0a70f83cb5097798db97d8609071fccbbc2c1"
+    },
+    {
+      "path": "tests/lib.mjs",
+      "mode": "adapted",
+      "baseline": "36032706849dca79df961f257f9a4cdb1565d664"
+    },
+    {
+      "path": "tests/cases/dist.mjs",
+      "mode": "adapted",
+      "baseline": "993049e63badb5cff29fa92b94c0ad27ac58cc23"
+    },
+    {
+      "path": "tests/cases/duplicates.mjs",
+      "mode": "same",
+      "baseline": "529afd8d560420f53727ac0c2310435bc7bf3672"
+    },
+    {
+      "path": "tests/cases/indexnow.mjs",
+      "mode": "adapted",
+      "baseline": "e806ea5c778a88c0d0d36f36ba447d60980ecb10"
+    },
+    {
+      "path": "tests/cases/links.mjs",
+      "mode": "adapted",
+      "baseline": "c5cbe2bda54f47512cc98eb2c9f646260be542f5"
+    },
+    {
+      "path": "tests/cases/schema.mjs",
+      "mode": "adapted",
+      "baseline": "18bc6f00cf66c5b3ee2d711f5b76893edf5bc89b"
+    },
+    {
+      "path": "tests/cases/consent.mjs",
+      "mode": "pending",
+      "baseline": "0121dec42043a1668fac4592ea36db8794b6ec77"
+    },
+    {
+      "path": "tests/cases/ledgerage.mjs",
+      "mode": "pending",
+      "baseline": "5d180724cc68e60a07241c3236c0e691908be140"
+    },
+    {
+      "path": "tests/cases/ledgerdates.mjs",
+      "mode": "pending",
+      "baseline": "422b64f60c6e66faf08f6c4b4d1c83fe98998b5c"
+    },
+    {
+      "path": "tests/cases/prepass.mjs",
+      "mode": "pending",
+      "baseline": "6271f53f8424a687ebf48010eaeea55ee9a64d7a"
+    },
+    {
+      "path": "tests/cases/readerdrift.mjs",
+      "mode": "pending",
+      "baseline": "7b42995e38b2c404bc20a8ae51e06b4ada4e33ee"
+    },
+    {
+      "path": "tests/cases/dates.mjs",
+      "mode": "pending",
+      "baseline": "10e35887822eb689b0b4c4f702f3c30560256662"
+    }
+  ]
+}

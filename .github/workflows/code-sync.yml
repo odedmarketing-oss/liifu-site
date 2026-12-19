@@ -1,0 +1,59 @@
+# Weekly code sync (Oded's M1 + U8, Liifu Plan 2026-12-19). Code only, no model.
+# Compares the Site A files Liifu shares (data/code-sync.json) with odedmarketing-oss/pickupfinch-site main
+# (public; read with this repo's token). On anything to review it opens ONE issue labelled code-sync, or adds the
+# new report as a comment to the open one. It never writes code, pushes, opens pull requests or merges: a chat
+# copies the change by PR (fact-check rule) and moves the file's baseline in data/code-sync.json.
+name: Code sync
+on:
+  schedule:
+    - cron: '53 5 * * 1' # Mondays 05:53 UTC (12:53 Bangkok)
+  workflow_dispatch:
+  pull_request:
+    paths: ['scripts/code-sync*.mjs', 'data/code-sync.json', '.github/workflows/code-sync.yml']
+permissions:
+  contents: read
+jobs:
+  test:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node --test scripts/code-sync.test.mjs
+      - run: node scripts/code-sync.mjs --out report.md
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+  sync:
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Compare with Site A
+        id: cmp
+        run: |
+          node scripts/code-sync.mjs --out report.md | tee out.txt
+          grep -q '^alert=true$' out.txt && echo "alert=true" >> "$GITHUB_OUTPUT" || echo "alert=false" >> "$GITHUB_OUTPUT"
+          cat report.md >> "$GITHUB_STEP_SUMMARY"
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+      - name: Open or update the code-sync issue
+        if: steps.cmp.outputs.alert == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          gh label create code-sync --repo "$REPO" --color 0E8A16 --description "Site A shared code changed: review and sync by PR" 2>/dev/null || true
+          num=$(gh issue list --repo "$REPO" --label code-sync --state open --json number --jq '.[0].number')
+          if [ -n "$num" ]; then
+            gh issue comment "$num" --repo "$REPO" --body-file report.md
+          else
+            gh issue create --repo "$REPO" --label code-sync --title "Code sync: Site A shared code changed" --body-file report.md
+          fi
