@@ -91,12 +91,12 @@
     },
     {
       "path": "scripts/browser-check.mjs",
-      "mode": "pending",
+      "mode": "adapted",
       "baseline": "6c39e5f5dbe167bf6a8df0af929609eac5a86ac0"
     },
     {
       "path": "scripts/lh-summary.mjs",
-      "mode": "pending",
+      "mode": "same",
       "baseline": "926e6bef762eee5ff3b1c58c6a93e195769f348c"
     },
     {
@@ -106,7 +106,7 @@
     },
     {
       "path": ".github/workflows/browsers.yml",
-      "mode": "pending",
+      "mode": "same",
       "baseline": "55938c0110b2ca0f0dccbbfd3c504fa43f2f0d5e"
     },
     {
@@ -116,12 +116,12 @@
     },
     {
       "path": ".github/workflows/indexnow.yml",
-      "mode": "pending",
+      "mode": "same",
       "baseline": "e56dcd0ad77128009af702d16c7fcd76d75ae124"
     },
     {
       "path": ".github/workflows/lab.yml",
-      "mode": "pending",
+      "mode": "adapted",
       "baseline": "49cea2a0b5cfc4b8844befc521ccdf1de9c77c26"
     },
     {
@@ -131,7 +131,7 @@
     },
     {
       "path": ".github/workflows/live-speed.yml",
-      "mode": "pending",
+      "mode": "adapted",
       "baseline": "63bba2ac38c1561d26b647198d8fb2153cd01f59"
     },
     {
@@ -263,6 +263,11 @@
       "path": "tests/cases/dates.mjs",
       "mode": "pending",
       "baseline": "10e35887822eb689b0b4c4f702f3c30560256662"
+    },
+    {
+      "path": "scripts/ios-shots.sh",
+      "mode": "adapted",
+      "baseline": "4677408c22457beaaf6997f3ab479bbadff969da"
     }
   ]
 }
