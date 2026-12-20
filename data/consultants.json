@@ -1,0 +1,241 @@
+{
+ "_about": "Providers' own published prices for AI and workflow-automation consulting (page 2). Only a provider's own price enters a row (Plan 2026-12-20, consultants-3). low/high are US dollars; high null = 'from' price with no stated upper limit. in_range false = listed, never counted. Raw reads: liifu-ops ledger/raw/consultants-*.md.",
+ "providers": [
+  {
+   "id": "chris-wray",
+   "name": "Chris Wray",
+   "rows": [
+    {
+     "model": "project",
+     "service": "Six-week AI automation build",
+     "low": 2500,
+     "high": 3500,
+     "unit": "one-time project",
+     "includes": "AI agent development, the automations that feed it and the integrations to CRM, inbox and project tools; scenario design through reporting, documentation handed over",
+     "in_range": true,
+     "source": {
+      "field": "price",
+      "quote": "AI automation consultant pricing for a typical full build sits between $2,500 and $3,500 for a six-week programme",
+      "url": "https://cjwray.com/ai-automation-consultant-pricing/",
+      "date": "2026-12-20",
+      "method": "read on the page"
+     }
+    }
+   ]
+  },
+  {
+   "id": "alice-labs",
+   "name": "Alice Labs",
+   "rows": [
+    {
+     "model": "hourly",
+     "service": "AI consulting",
+     "low": 200,
+     "high": null,
+     "unit": "per hour",
+     "includes": "not stated in the sentence read",
+     "in_range": true,
+     "source": {
+      "field": "price",
+      "quote": "Alice Labs publishes its own prices: from $200/hour.",
+      "url": "https://alicelabs.ai/en/insights/ai-consulting-pricing-2026",
+      "date": "2026-12-20",
+      "method": "read on the page"
+     }
+    }
+   ]
+  },
+  {
+   "id": "aegis-designs",
+   "name": "Aegis Designs",
+   "rows": [
+    {
+     "model": "hourly",
+     "service": "n8n consulting, hourly",
+     "low": 150,
+     "high": 150,
+     "unit": "per hour",
+     "includes": "ad-hoc work, debugging, quick integrations; billed in 30-minute increments",
+     "in_range": true,
+     "source": {
+      "field": "price",
+      "quote": "HOURLY $150 per hour",
+      "url": "https://aegisdesigns.io/services/n8n-consultant",
+      "date": "2026-12-20",
+      "method": "read on the page"
+     }
+    },
+    {
+     "model": "project",
+     "service": "n8n consulting, per workflow",
+     "low": 500,
+     "high": 5000,
+     "unit": "one-time project",
+     "includes": "fixed-scope build of a single workflow with discovery, build, error handling and training",
+     "in_range": true,
+     "source": {
+      "field": "price",
+      "quote": "PER WORKFLOW $500 to $5,000 one-time",
+      "url": "https://aegisdesigns.io/services/n8n-consultant",
+      "date": "2026-12-20",
+      "method": "read on the page"
+     }
+    },
+    {
+     "model": "monthly",
+     "service": "n8n consulting, retainer",
+     "low": 1500,
+     "high": 5000,
+     "unit": "per month",
+     "includes": "ongoing automation work for teams running automation at scale; self-hosted setup and monitoring included on retainer",
+     "in_range": true,
+     "source": {
+      "field": "price",
+      "quote": "RETAINER $1,500 to $5,000 per month",
+      "url": "https://aegisdesigns.io/services/n8n-consultant",
+      "date": "2026-12-20",
+      "method": "read on the page"
+     }
+    }
+   ]
+  },
+  {
+   "id": "purist",
+   "name": "PURIST",
+   "rows": [
+    {
+     "model": "monthly",
+     "service": "n8n automation agency, subscription",
+     "low": 390,
+     "high": null,
+     "unit": "per month",
+     "includes": "3 workflows live in 7 days",
+     "in_range": true,
+     "source": {
+      "field": "price",
+      "quote": "From $390 a month or $790 one-time for 3 workflows live in 7 days",
+      "url": "https://www.purist.online/pages/n8n-agency",
+      "date": "2026-12-20",
+      "method": "read on the page"
+     }
+    },
+    {
+     "model": "project",
+     "service": "n8n automation agency, one-time",
+     "low": 790,
+     "high": null,
+     "unit": "one-time project",
+     "includes": "3 workflows live in 7 days",
+     "in_range": true,
+     "source": {
+      "field": "price",
+      "quote": "From $390 a month or $790 one-time for 3 workflows live in 7 days",
+      "url": "https://www.purist.online/pages/n8n-agency",
+      "date": "2026-12-20",
+      "method": "read on the page"
+     }
+    }
+   ]
+  },
+  {
+   "id": "ay-automate",
+   "name": "AY Automate",
+   "rows": [
+    {
+     "model": "monthly",
+     "service": "Engineer placement, monthly partnership",
+     "low": 3000,
+     "high": null,
+     "unit": "per month",
+     "includes": "an engineer in your team in 10 days; builds and upkeep; first month money-back",
+     "in_range": true,
+     "source": {
+      "field": "price",
+      "quote": "Our partnership starts at $3,000/month, with an engineer live in your team in 10 days.",
+      "url": "https://www.ayautomate.com/blog/ai-consultant-hourly-rate-guide-2026",
+      "date": "2026-12-20",
+      "method": "read on the page"
+     }
+    }
+   ]
+  },
+  {
+   "id": "octacer",
+   "name": "Octacer",
+   "rows": [
+    {
+     "model": "capacity",
+     "service": "Engineering capacity, mid-level developer",
+     "low": 15,
+     "high": null,
+     "unit": "per hour",
+     "includes": "ongoing backlog, minimum 20 hours a week",
+     "in_range": false,
+     "source": {
+      "field": "price",
+      "quote": "Engineering Capacity, mid-level developer From $15/hour Ongoing backlog, 20+ hours a week",
+      "url": "https://octacer.com/guides/n8n-agency-cost",
+      "date": "2026-12-20",
+      "method": "read on the page"
+     },
+     "note": "A staffing-style hourly rate with a weekly minimum, not consulting time, so it is listed but not counted in any range."
+    },
+    {
+     "model": "project",
+     "service": "Automation Sprint (one workflow)",
+     "low": 750,
+     "high": 1500,
+     "unit": "one-time project",
+     "includes": "one workflow, scoped and built, live in about 1 to 3 weeks; $1,500 is the Production tier",
+     "in_range": true,
+     "source": {
+      "field": "price",
+      "quote": "Automation Sprint Fixed price from $750 ($1,500 Production tier)",
+      "url": "https://octacer.com/guides/n8n-agency-cost",
+      "date": "2026-12-20",
+      "method": "read on the page"
+     }
+    }
+   ]
+  },
+  {
+   "id": "alpenglow-ai",
+   "name": "Alpenglow AI",
+   "rows": [
+    {
+     "model": "project",
+     "service": "Clarity Audit",
+     "low": 750,
+     "high": 750,
+     "unit": "one-time project",
+     "includes": "two-week workflow audit, credited toward setup if you build",
+     "in_range": true,
+     "source": {
+      "field": "price",
+      "quote": "Clarity Audit $750 one-time",
+      "url": "https://alpenglowai.com/blog/workflow-automation-consultant-cost",
+      "date": "2026-12-20",
+      "method": "read on the page"
+     }
+    },
+    {
+     "model": "setup_plus_monthly",
+     "service": "Build and Run (per system)",
+     "low": 1200,
+     "high": null,
+     "unit": "setup fee, then $250 a month",
+     "includes": "build in your existing tools, testing, documentation and training; the monthly covers hosting, monitoring, fixes and up to an hour of changes",
+     "in_range": false,
+     "source": {
+      "field": "price",
+      "quote": "Build and Run $1,200 setup, then $250 a month",
+      "url": "https://alpenglowai.com/blog/workflow-automation-consultant-cost",
+      "date": "2026-12-20",
+      "method": "read on the page"
+     },
+     "note": "Setup plus a monthly fee does not fit the one-time or monthly ranges, so it is listed but not counted."
+    }
+   ]
+  }
+ ]
+}
