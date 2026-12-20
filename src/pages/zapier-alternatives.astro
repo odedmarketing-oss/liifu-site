@@ -1,0 +1,144 @@
+---
+import Base from '../layouts/Base.astro';
+import { LEDGER, ASSUMPTIONS, costTable, range, money, lowestGroup } from '../lib/ledger.mjs';
+
+const rows = costTable();
+const runs = ASSUMPTIONS.scenarios_runs_per_month;
+const views = ASSUMPTIONS.billing_views;
+const fmt = (n) => n.toLocaleString('en-US');
+const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+const longDate = (iso) => { const [y, m, d] = iso.split('-').map(Number); return `${MONTHS[m - 1]} ${d}, ${y}`; };
+const allDates = LEDGER.vendors.flatMap((v) => [v.unit_rule.date, ...v.plans.flatMap((p) => [p.checked_on, ...p.sources.map((s) => s.date)])]).sort();
+const checked = longDate(allDates.at(-1));
+const published = '2026-12-20';
+const updated = allDates.at(-1) > published ? allDates.at(-1) : published;
+
+// Quick answer: per scenario and billing view, the dollar-priced tools nobody beats.
+const quick = runs.map((r, i) => ({
+  runs: r,
+  by: Object.fromEntries(views.map((b) => {
+    const g = lowestGroup(rows.map((row) => ({ name: row.vendor.name, currency: row.vendor.currency, cost: row.cells[i][b] })));
+    const names = g.USD ?? [];
+    const first = rows.find((row) => row.vendor.name === names[0]);
+    return [b, names.map((n) => { const row = rows.find((x) => x.vendor.name === n); return `${n} (${range(row.cells[i][b], 'USD')})`; })];
+  })),
+}));
+
+const url = 'https://liifu.com/zapier-alternatives/';
+const ld = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Article',
+      '@id': `${url}#article`,
+      headline: 'Zapier alternatives: what they cost at 200, 2,000 and 20,000 runs a month',
+      datePublished: published,
+      dateModified: updated,
+      inLanguage: 'en-US',
+      mainEntityOfPage: url,
+      author: { '@type': 'Person', name: 'Oded Vilner', url: 'https://liifu.com/author/oded-vilner/' },
+      publisher: { '@id': 'https://liifu.com/#organization' },
+    },
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Liifu', item: 'https://liifu.com/' },
+        { '@type': 'ListItem', position: 2, name: 'Software', item: 'https://liifu.com/software/' },
+        { '@type': 'ListItem', position: 3, name: 'Zapier alternatives', item: url },
+      ],
+    },
+  ],
+};
+---
+<Base title="Zapier alternatives and what they cost | Liifu" description="Zapier, Make, n8n, Activepieces and Pipedream: dated plan prices and limits, and monthly cost at 200, 2,000 and 20,000 workflow runs.">
+  <script type="application/ld+json" slot="head" set:html={JSON.stringify(ld)} />
+  <article data-page-type="comparison">
+    <p class="crumbs"><a href="/">Liifu</a> / <a href="/software/">Software</a></p>
+    <h1>Zapier alternatives: what they cost at 200, 2,000 and 20,000 runs a month</h1>
+    <p class="byline">By <a href="/author/oded-vilner/">Oded Vilner</a> · Updated {longDate(updated)} · <strong>Researched, not tested</strong> · Prices checked {checked}</p>
+    <p class="funding" data-boilerplate><strong>How this site is paid for:</strong> this page has no affiliate links today, so Liifu earns nothing if you sign up with any vendor here. Vendors cannot pay to be listed or to move up. If that changes, a disclosure will appear here, above the first paid link.</p>
+
+    <section class="slip" aria-labelledby="quick">
+      <h2 id="quick">Quick answer</h2>
+      <p>Pricing is not like for like: Zapier counts steps, n8n and Activepieces count runs, and Make counts steps with a range. So we price one fixed workflow ({ASSUMPTIONS.workflow}) at {runs.map(fmt).join(', ')} runs a month. Among the dollar-priced tools whose price we could compute, these are the ones nobody beats on price:</p>
+      <ul>
+        {quick.map((q) => (
+          <li><strong>{fmt(q.runs)} runs a month:</strong> billed annually, {q.by.annual.length ? q.by.annual.join(' and ') : 'not computable'}; billed monthly, {q.by.monthly.length ? q.by.monthly.join(' and ') : 'not computable'}.</li>
+        ))}
+      </ul>
+      <p>The ranges and the plan behind each one are in the tables below. A tool with a price we did not read is left out of that comparison and shows as not computable. Euro prices (n8n) are never converted, so n8n is never ranked against the dollar tools. Lower price is not the same as better: plans differ in features, limits and support.</p>
+    </section>
+
+    <h2 id="cost">What each tool costs at three usage levels</h2>
+    <p>Assumptions, printed once: {ASSUMPTIONS.notes.join(' ')}</p>
+    {views.map((b) => (
+      <>
+        <h3>{ASSUMPTIONS.billing_labels[b][0].toUpperCase() + ASSUMPTIONS.billing_labels[b].slice(1)}</h3>
+        <div class="table-wrap"><table>
+          <thead><tr><th scope="col">Tool</th>{runs.map((r) => <th scope="col">{fmt(r)} runs a month</th>)}</tr></thead>
+          <tbody>
+            {rows.map((row) => (
+              <tr>
+                <th scope="row">{row.vendor.name}<br /><span class="muted">{row.vendor.currency}</span></th>
+                {row.cells.map((c) => {
+                  const x = c[b];
+                  return (
+                    <td>
+                      {x.computable ? <><strong>{range(x, row.vendor.currency)}</strong><br /><span class="muted">{x.lowTier === x.highTier ? x.lowTier : `${x.lowTier} to ${x.highTier}`}</span></> : <><strong>not computable</strong><br /><span class="muted">{x.reasons.join('; ')}</span></>}
+                    </td>
+                  );
+                })}
+              </tr>
+            ))}
+          </tbody>
+        </table></div>
+      </>
+    ))}
+    <p class="note">n8n Business is a self-hosted licence and is left out of the cloud figures, because hosting costs extra. Self-hosting any of these tools adds server and upkeep costs that are not in this table.</p>
+
+    <h2 id="units">What each tool counts as one unit of usage</h2>
+    <dl>
+      {rows.map((row) => (
+        <>
+          <dt>{row.vendor.name} ({row.vendor.unit})</dt>
+          <dd>{row.vendor.unit_rule.text} Source: <a href={row.vendor.unit_rule.url} rel="nofollow">{new URL(row.vendor.unit_rule.url).host}</a>, read {longDate(row.vendor.unit_rule.date)}: <q>{row.vendor.unit_rule.quote}</q></dd>
+        </>
+      ))}
+    </dl>
+
+    <h2 id="ledger">Plans, prices and sources we recorded</h2>
+    <p>One row per plan and size. A dash means the price was not read, and we do not estimate it. Open a tool to see the quote, page and date behind each figure.</p>
+    {LEDGER.vendors.map((v) => (
+      <details>
+        <summary>{v.name} ({v.currency})</summary>
+        {v.plans.length ? (
+          <div class="table-wrap"><table>
+            <thead><tr><th scope="col">Plan</th><th scope="col">Units included a month</th><th scope="col">Billed monthly</th><th scope="col">Billed annually (per month)</th><th scope="col">Over the limit</th></tr></thead>
+            <tbody>
+              {v.plans.flatMap((p) => p.tiers.map((t) => (
+                <tr>
+                  <th scope="row">{p.plan}{p.hosting !== 'cloud' ? ' (self-hosted)' : ''}</th>
+                  <td>{fmt(t.units)}</td>
+                  <td>{t.monthly == null ? '—' : money(t.monthly, v.currency)}</td>
+                  <td>{t.annual == null ? '—' : money(t.annual, v.currency)}</td>
+                  <td>{t.overage_per_unit == null ? 'not stated' : `${v.currency === 'EUR' ? '€' : '$'}${t.overage_per_unit} per unit`}</td>
+                </tr>
+              )))}
+            </tbody>
+          </table></div>
+        ) : <p>{v.not_computable_reason}</p>}
+        <ul>
+          {[{ field: 'unit rule', ...v.unit_rule, method: 'read on the page' }, ...v.plans.flatMap((p) => p.sources.map((s) => ({ ...s, plan: p.plan })))].map((s) => (
+            <li>{s.plan ? `${s.plan}: ` : ''}{s.field}: <q>{s.quote}</q> <a href={s.url} rel="nofollow">{new URL(s.url).host}</a>, read {longDate(s.date)} ({s.method}).</li>
+          ))}
+        </ul>
+      </details>
+    ))}
+
+    <h2 id="changes">Change log</h2>
+    <p>No changes yet. First read {longDate(allDates[0])}. When a price or limit changes, the old and new values are listed here with the date.</p>
+
+    <h2 id="method">How we built this</h2>
+    <p>We did not test these products ourselves. Every figure comes from the vendor's own pages, with the page and date next to it, and every cost is computed by code from those figures. See <a href="/how-we-review/">how we review</a> and <a href="/affiliate-disclosure/">how Liifu makes money</a>. Spotted a wrong price? Tell us on the <a href="/contact/">contact page</a>.</p>
+  </article>
+</Base>
