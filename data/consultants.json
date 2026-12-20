@@ -237,5 +237,30 @@
     }
    ]
   }
+ ],
+ "unpriced": [
+  {
+   "name": "Aitomation",
+   "url": "https://aitomation.com/ai-automation-consulting-pricing/",
+   "date": "2026-12-20",
+   "what": "pricing page lists engagement models and budget drivers; no amount"
+  },
+  {
+   "name": "Olventra",
+   "url": "https://olventra.com/services/n8n-automation",
+   "date": "2026-12-20",
+   "what": "page titled fixed-price builds; no amount on the page"
+  },
+  {
+   "name": "Ryven",
+   "url": "https://ryven.co/blogs/n8n-automation-pricing",
+   "date": "2026-12-20",
+   "what": "says it quotes n8n projects at a fixed price after a free consultation; no amount"
+  }
+ ],
+ "queries": [
+  "ai automation consultant pricing",
+  "n8n consultant hourly rate pricing",
+  "workflow automation consulting pricing hourly rate"
  ]
 }
