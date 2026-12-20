@@ -236,6 +236,83 @@
      "note": "Setup plus a monthly fee does not fit the one-time or monthly ranges, so it is listed but not counted."
     }
    ]
+  },
+  {
+   "id": "olventra",
+   "name": "Olventra",
+   "rows": [
+    {
+     "model": "project",
+     "service": "n8n scoped build",
+     "low": 1500,
+     "high": 3500,
+     "unit": "one-time project",
+     "includes": "scoped n8n builds at a fixed price",
+     "in_range": true,
+     "source": {
+      "field": "price",
+      "quote": "Scoped builds run $1,500 to $3,500 fixed price.",
+      "url": "https://olventra.com/services/n8n-automation",
+      "date": "2026-12-20",
+      "method": "read on the page (FAQ text)"
+     }
+    },
+    {
+     "model": "block",
+     "service": "Pay-as-you-go hours (10-hour block)",
+     "low": 199,
+     "high": 199,
+     "unit": "per 10-hour block",
+     "includes": "smaller tasks and fixes",
+     "in_range": false,
+     "source": {
+      "field": "price",
+      "quote": "Smaller tasks and fixes run on $199 pay-as-you-go blocks of 10 hours.",
+      "url": "https://olventra.com/services/n8n-automation",
+      "date": "2026-12-20",
+      "method": "read on the page (FAQ text)"
+     },
+     "note": "A prepaid 10-hour block, not an hourly rate, so it is listed but not counted in any range."
+    },
+    {
+     "model": "monthly",
+     "service": "n8n monthly retainer",
+     "low": 397,
+     "high": null,
+     "unit": "per month",
+     "includes": "ongoing work",
+     "in_range": true,
+     "source": {
+      "field": "price",
+      "quote": "Ongoing work runs on monthly retainers from $397.",
+      "url": "https://olventra.com/services/n8n-automation",
+      "date": "2026-12-20",
+      "method": "read on the page (FAQ text)"
+     }
+    }
+   ]
+  },
+  {
+   "id": "ryven",
+   "name": "Ryven",
+   "rows": [
+    {
+     "model": "project",
+     "service": "n8n single-workflow project",
+     "low": 1000,
+     "high": 5000,
+     "unit": "one-time project",
+     "includes": "depends on integrations and AI steps; the page adds that larger multi-workflow systems typically run $5,000 to $15,000",
+     "in_range": true,
+     "source": {
+      "field": "price",
+      "quote": "Most single-workflow n8n projects at Ryven cost $1,000–$5,000, depending on integrations and AI steps",
+      "url": "https://ryven.co/blogs/n8n-automation-pricing",
+      "date": "2026-12-20",
+      "method": "read on the page (FAQ text)"
+     }
+    }
+   ]
   }
  ],
  "unpriced": [
@@ -244,18 +321,6 @@
    "url": "https://aitomation.com/ai-automation-consulting-pricing/",
    "date": "2026-12-20",
    "what": "pricing page lists engagement models and budget drivers; no amount"
-  },
-  {
-   "name": "Olventra",
-   "url": "https://olventra.com/services/n8n-automation",
-   "date": "2026-12-20",
-   "what": "page titled fixed-price builds; no amount on the page"
-  },
-  {
-   "name": "Ryven",
-   "url": "https://ryven.co/blogs/n8n-automation-pricing",
-   "date": "2026-12-20",
-   "what": "says it quotes n8n projects at a fixed price after a free consultation; no amount"
   }
  ],
  "queries": [
