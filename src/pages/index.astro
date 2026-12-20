@@ -1,7 +1,32 @@
 ---
 import Base from '../layouts/Base.astro';
+const site = 'https://liifu.com/';
+const ld = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Organization',
+      '@id': `${site}#organization`,
+      name: 'Liifu',
+      url: site,
+      email: 'hello@liifu.com',
+      logo: `${site}logo-mark.svg`,
+      description: "Comparisons of workflow automation and AI agent software, built from prices and terms published on each vendor's own website.",
+      parentOrganization: { '@type': 'Organization', name: 'W2M Limited', address: { '@type': 'PostalAddress', addressCountry: 'HK' } },
+    },
+    {
+      '@type': 'WebSite',
+      '@id': `${site}#website`,
+      name: 'Liifu',
+      url: site,
+      inLanguage: 'en-US',
+      publisher: { '@id': `${site}#organization` },
+    },
+  ],
+};
 ---
 <Base title="Liifu | Workflow automation tools compared" description="Liifu compares workflow automation and AI agent software such as n8n, Make and Zapier, with dated prices and limits. Launching soon.">
+  <script type="application/ld+json" slot="head" set:html={JSON.stringify(ld)} />
   <article data-dup-exempt>
     <h1>Workflow automation tools, compared on real prices</h1>
     <p class="lede">Liifu is an independent comparison of workflow automation and AI agent software. It is being built now: the first comparisons are in preparation.</p>
