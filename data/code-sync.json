@@ -263,6 +263,11 @@
       "path": "tests/cases/dates.mjs",
       "mode": "pending",
       "baseline": "10e35887822eb689b0b4c4f702f3c30560256662"
+    },
+    {
+      "path": "scripts/ios-shots.sh",
+      "mode": "adapted",
+      "baseline": "4677408c22457beaaf6997f3ab479bbadff969da"
     }
   ]
 }
