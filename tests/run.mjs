@@ -6,8 +6,9 @@ import { schema } from './cases/schema.mjs';
 import { duplicates } from './cases/duplicates.mjs';
 import { links } from './cases/links.mjs';
 import { indexnow } from './cases/indexnow.mjs';
+import { ledger } from './cases/ledger.mjs';
 
-const cases = [dist, schema, duplicates, links, indexnow];
+const cases = [dist, schema, duplicates, links, indexnow, ledger];
 const only = process.argv[2];
 for (const c of cases) {
   if (only && c.name !== only) continue;

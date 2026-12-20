@@ -1,0 +1,13 @@
+{
+  "_about": "Shared assumptions for every cost the site shows (Plan 2026-12-20, scenario decision). Pages print these; nothing is typed into templates.",
+  "scenarios_runs_per_month": [200, 2000, 20000],
+  "workflow": "one workflow with 1 trigger and 5 app steps",
+  "steps_per_run": 5,
+  "billing_views": ["annual", "monthly"],
+  "billing_labels": { "annual": "billed annually (price per month)", "monthly": "billed monthly" },
+  "notes": [
+    "Vendors count usage in different units. Each vendor's own unit rule is quoted next to its row.",
+    "A price that was not read is shown as not read, never estimated.",
+    "Euro prices are not converted to dollars. One vendor is called cheaper than another only in the same currency and only when the ranges do not overlap."
+  ]
+}
