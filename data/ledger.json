@@ -12,10 +12,11 @@
     "high_extra": 0
    },
    "unit_rule": {
-    "text": "An app action uses 1 task. Triggers and built-in tools (Formatter, Paths, Filter and similar) use 0 tasks.",
-    "quote": "It uses 1 task, even if it makes several requests behind the scenes.",
+    "text": "An app action uses 1 task. Checking for new data and starting a Zap run use no tasks. The reference workflow uses only app actions, so built-in tools do not matter here.",
+    "quote": "1 task per action",
     "url": "https://zapier.com/pricing/rates",
-    "date": "2026-12-20"
+    "date": "2026-12-20",
+    "extra_quote": "Checking for new data and starting a Zap run don’t use tasks."
    },
    "plans": [
     {
@@ -83,21 +84,21 @@
        "quote": "$39 /month, billed annually; $58.50 /month",
        "url": "https://zapier.com/pricing",
        "date": "2026-12-20",
-       "method": "price shown after moving the task slider on the pricing page"
+       "method": "price shown after moving the task slider on the pricing page (values as displayed, joined; not one sentence on the page)"
       },
       {
        "field": "prices at 10K tasks",
        "quote": "$129 /month billed annually; $193.50 /month billed monthly",
        "url": "https://zapier.com/pricing",
        "date": "2026-12-20",
-       "method": "price shown after moving the task slider on the pricing page"
+       "method": "price shown after moving the task slider on the pricing page (values as displayed, joined; not one sentence on the page)"
       },
       {
        "field": "prices at 100K tasks",
        "quote": "$489 /month billed annually; $733.50 /month billed monthly",
        "url": "https://zapier.com/pricing",
        "date": "2026-12-20",
-       "method": "price shown after moving the task slider on the pricing page"
+       "method": "price shown after moving the task slider on the pricing page (values as displayed, joined; not one sentence on the page)"
       }
      ],
      "checked_on": "2026-12-20",
@@ -132,21 +133,21 @@
        "quote": "Starting from 2,000 tasks for $103.50/month; $69 /month, billed annually",
        "url": "https://zapier.com/pricing",
        "date": "2026-12-20",
-       "method": "price shown after moving the task slider on the pricing page"
+       "method": "price shown after moving the task slider on the pricing page (values as displayed, joined; not one sentence on the page)"
       },
       {
        "field": "annual price at 10K tasks",
        "quote": "$169 /month billed annually",
        "url": "https://zapier.com/pricing",
        "date": "2026-12-20",
-       "method": "price shown after moving the task slider on the pricing page"
+       "method": "price shown after moving the task slider on the pricing page (values as displayed, joined; not one sentence on the page)"
       },
       {
        "field": "prices at 100K tasks",
        "quote": "$599 /month billed annually; $898.50 /month billed monthly",
        "url": "https://zapier.com/pricing",
        "date": "2026-12-20",
-       "method": "price shown after moving the task slider on the pricing page"
+       "method": "price shown after moving the task slider on the pricing page (values as displayed, joined; not one sentence on the page)"
       }
      ],
      "checked_on": "2026-12-20",
@@ -235,7 +236,7 @@
        "quote": "10,000 credits: $9 annual, $10.59 monthly; 20,000 credits: $16 annual, $18.82 monthly; 40,000 credits: $29 annual, $34.12 monthly; 80,000 credits: $55 annual, $64.71 monthly; 150,000 credits: $99 annual, $116.47 monthly",
        "url": "https://www.make.com/pricing",
        "date": "2026-12-20",
-       "method": "price shown after moving the credits slider and switching Monthly/Annual billing"
+       "method": "price shown after moving the credits slider and switching Monthly/Annual billing (values as displayed, joined; not one sentence on the page)"
       }
      ],
      "checked_on": "2026-12-20",
@@ -282,7 +283,7 @@
        "quote": "10,000 credits: $16 annual, $18.82 monthly; 20,000 credits: $29 annual, $34.12 monthly; 40,000 credits: $53 annual, $62.35 monthly; 80,000 credits: $91 annual, $107.06 monthly; 150,000 credits: $153.45 annual, $180.53 monthly",
        "url": "https://www.make.com/pricing",
        "date": "2026-12-20",
-       "method": "price shown after moving the credits slider and switching Monthly/Annual billing"
+       "method": "price shown after moving the credits slider and switching Monthly/Annual billing (values as displayed, joined; not one sentence on the page)"
       }
      ],
      "checked_on": "2026-12-20",
@@ -329,7 +330,7 @@
        "quote": "10,000 credits: $29 annual, $34.12 monthly; 20,000 credits: $53 annual, $62.35 monthly; 40,000 credits: $99 annual, $116.47 monthly; 80,000 credits: $172.9 annual, $203.41 monthly; 150,000 credits: $291.56 annual, $343.01 monthly",
        "url": "https://www.make.com/pricing",
        "date": "2026-12-20",
-       "method": "price shown after moving the credits slider and switching Monthly/Annual billing"
+       "method": "price shown after moving the credits slider and switching Monthly/Annual billing (values as displayed, joined; not one sentence on the page)"
       }
      ],
      "checked_on": "2026-12-20",
@@ -369,7 +370,7 @@
        "quote": "24€ /mo, billed monthly; 20€ billed annually; 2.5k workflow executions",
        "url": "https://n8n.io/pricing/",
        "date": "2026-12-20",
-       "method": "read on the page"
+       "method": "read on the page (values as displayed, joined; not one sentence on the page)"
       }
      ],
      "checked_on": "2026-12-20",
@@ -393,7 +394,7 @@
        "quote": "60€ /mo, billed monthly; 50€ billed annually; 10k workflow executions",
        "url": "https://n8n.io/pricing/",
        "date": "2026-12-20",
-       "method": "read on the page"
+       "method": "read on the page (values as displayed, joined; not one sentence on the page)"
       }
      ],
      "checked_on": "2026-12-20",
@@ -417,7 +418,7 @@
        "quote": "800€ /mo, billed monthly; 667€ billed annually; 40k workflow executions; Self-hosted only",
        "url": "https://n8n.io/pricing/",
        "date": "2026-12-20",
-       "method": "read on the page"
+       "method": "read on the page (values as displayed, joined; not one sentence on the page)"
       }
      ],
      "checked_on": "2026-12-20",
@@ -457,7 +458,7 @@
        "quote": "1,000 a month; Going over: Waits for next month",
        "url": "https://www.activepieces.com/pricing",
        "date": "2026-12-20",
-       "method": "read on the page"
+       "method": "read on the page (values as displayed, joined; not one sentence on the page)"
       }
      ],
      "checked_on": "2026-12-20",
@@ -480,7 +481,7 @@
        "quote": "$20/mo; 10,000 a month; $0.007/credit",
        "url": "https://www.activepieces.com/pricing",
        "date": "2026-12-20",
-       "method": "monthly view; annual view not read"
+       "method": "monthly view; annual view not read (values as displayed, joined; not one sentence on the page)"
       }
      ],
      "checked_on": "2026-12-20",
@@ -503,7 +504,7 @@
        "quote": "$200/mo; 50,000 a month; $0.007/credit",
        "url": "https://www.activepieces.com/pricing",
        "date": "2026-12-20",
-       "method": "monthly view; annual view not read"
+       "method": "monthly view; annual view not read (values as displayed, joined; not one sentence on the page)"
       }
      ],
      "checked_on": "2026-12-20",
