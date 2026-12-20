@@ -1,0 +1,125 @@
+---
+import Base from '../layouts/Base.astro';
+import { CONSULTANTS, MODELS, modelStats, priceText, usd, MIN_PROVIDERS } from '../lib/consultants.mjs';
+
+const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+const longDate = (iso) => { const [y, m, d] = iso.split('-').map(Number); return `${MONTHS[m - 1]} ${d}, ${y}`; };
+const providers = CONSULTANTS.providers;
+const allRows = providers.flatMap((p) => p.rows.map((r) => ({ ...r, provider: p.name })));
+const dates = [...allRows.map((r) => r.source.date), ...CONSULTANTS.unpriced.map((u) => u.date)].sort();
+const checked = longDate(dates.at(-1));
+const published = '2026-12-20';
+const updated = dates.at(-1) > published ? dates.at(-1) : published;
+const stats = MODELS.map((m) => ({ ...m, s: modelStats(CONSULTANTS, m.id), rows: allRows.filter((r) => r.model === m.id) }));
+const nPriced = providers.length;
+const nUnpriced = CONSULTANTS.unpriced.length;
+const url = 'https://liifu.com/ai-automation-consultant/';
+const ld = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Article',
+      '@id': `${url}#article`,
+      headline: 'AI automation consultant cost: what providers publish',
+      datePublished: published,
+      dateModified: updated,
+      inLanguage: 'en-US',
+      mainEntityOfPage: url,
+      author: { '@type': 'Person', name: 'Oded Vilner', url: 'https://liifu.com/author/oded-vilner/' },
+      publisher: { '@id': 'https://liifu.com/#organization' },
+    },
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Liifu', item: 'https://liifu.com/' },
+        { '@type': 'ListItem', position: 2, name: 'Hire help', item: 'https://liifu.com/hire/' },
+        { '@type': 'ListItem', position: 3, name: 'AI automation consultant cost', item: url },
+      ],
+    },
+  ],
+};
+---
+<Base title="AI automation consultant cost, as published | Liifu" description="What AI and workflow automation consultants publish for their own prices: hourly, fixed-price projects and monthly plans, with source and date.">
+  <script type="application/ld+json" slot="head" set:html={JSON.stringify(ld)} />
+  <article data-page-type="comparison">
+    <p class="crumbs"><a href="/">Liifu</a> / <a href="/hire/">Hire help</a></p>
+    <h1>AI automation consultant cost: what providers publish</h1>
+    <p class="byline">By <a href="/author/oded-vilner/">Oded Vilner</a> · Updated {longDate(updated)} · <strong>Researched, not tested</strong> · Prices checked {checked}</p>
+    <p class="funding" data-boilerplate><strong>How this site is paid for:</strong> this page has no affiliate links today, so Liifu earns nothing if you hire any provider here. Providers cannot pay to be listed or to move up. If that changes, a disclosure will appear here, above the first paid link.</p>
+
+    <section class="slip" aria-labelledby="quick">
+      <h2 id="quick">Quick answer</h2>
+      <p>We found {nPriced} providers that state their own price in dollars, and {nUnpriced} provider page that states none. Among those {nPriced}, by pricing model (each provider counts once, at its lowest starting price in that model):</p>
+      <ul>
+        {stats.map((m) => (
+          <li><strong>{m.label}:</strong> {m.s.computable ? `${m.s.providers} providers; starting prices run from ${usd(m.s.lowest)} to ${usd(m.s.highest)}, median ${usd(m.s.median)} (${m.unit}).` : `not computable, ${m.s.reason}.`}</li>
+        ))}
+      </ul>
+      <p>This is a small sample found by search, not a survey of the market, and the prices are what providers say they charge, not what clients paid.</p>
+    </section>
+
+    <h2 id="prices">What each provider publishes</h2>
+    {stats.map((m) => (
+      <>
+        <h3>{m.label}</h3>
+        {m.rows.length ? (
+          <div class="table-wrap"><table>
+            <thead><tr><th scope="col">Provider</th><th scope="col">Service</th><th scope="col">Published price</th><th scope="col">Basis</th><th scope="col">What the provider says it covers</th></tr></thead>
+            <tbody>
+              {m.rows.map((r) => (
+                <tr>
+                  <th scope="row">{r.provider}</th>
+                  <td>{r.service}</td>
+                  <td><strong>{priceText(r)}</strong></td>
+                  <td>{r.unit}</td>
+                  <td>{r.includes}{r.in_range ? '' : <><br /><span class="muted">Not counted above. {r.note}</span></>}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table></div>
+        ) : <p>No provider in this sample states a price in this model.</p>}
+      </>
+    ))}
+    {allRows.filter((r) => !MODELS.some((m) => m.id === r.model)).length ? (
+      <>
+        <h3>Other pricing structures</h3>
+        <div class="table-wrap"><table>
+          <thead><tr><th scope="col">Provider</th><th scope="col">Service</th><th scope="col">Published price</th><th scope="col">Basis</th><th scope="col">What the provider says it covers</th></tr></thead>
+          <tbody>
+            {allRows.filter((r) => !MODELS.some((m) => m.id === r.model) && r.model !== 'capacity').map((r) => (
+              <tr><th scope="row">{r.provider}</th><td>{r.service}</td><td><strong>{priceText(r)}</strong></td><td>{r.unit}</td><td>{r.includes}<br /><span class="muted">Not counted above. {r.note}</span></td></tr>
+            ))}
+            {allRows.filter((r) => r.model === 'capacity').map((r) => (
+              <tr><th scope="row">{r.provider}</th><td>{r.service}</td><td><strong>{priceText(r)}</strong></td><td>{r.unit}</td><td>{r.includes}<br /><span class="muted">Not counted above. {r.note}</span></td></tr>
+            ))}
+          </tbody>
+        </table></div>
+      </>
+    ) : null}
+
+    <h2 id="sources">Sources and quotes</h2>
+    <p>Every price above is copied from the provider's own page. Open a provider to see the exact words, page and date.</p>
+    {providers.map((p) => (
+      <details>
+        <summary>{p.name}</summary>
+        <ul>
+          {p.rows.map((r) => (
+            <li>{r.service}: <q>{r.source.quote}</q> <a href={r.source.url} rel="nofollow">{new URL(r.source.url).host}</a>, read {longDate(r.source.date)}.</li>
+          ))}
+        </ul>
+      </details>
+    ))}
+    <details>
+      <summary>Page we opened that states no price</summary>
+      <ul>
+        {CONSULTANTS.unpriced.map((u) => (
+          <li>{u.name}: {u.what}. <a href={u.url} rel="nofollow">{new URL(u.url).host}</a>, read {longDate(u.date)}.</li>
+        ))}
+      </ul>
+    </details>
+
+    <h2 id="method">How we chose providers</h2>
+    <p>On {longDate(CONSULTANTS.providers[0].rows[0].source.date)} we searched Google (US) for: {CONSULTANTS.queries.map((q) => `"${q}"`).join(', ')}. We opened the provider pages in the results. A provider is in the table only if its own page states a price in US dollars. Market averages written by other people are not used. Services outside AI and workflow automation, such as phone answering, are left out. Ranges are computed by code: a pricing model gets a range only when at least {MIN_PROVIDERS} different providers state it.</p>
+    <p>We did not test these providers ourselves. If you are listed and want a price corrected or your row removed, tell us on the <a href="/contact/">contact page</a>; we act within 7 days. See <a href="/how-we-review/">how we review</a> and <a href="/affiliate-disclosure/">how Liifu makes money</a>. If you would rather build with software than hire, see <a href="/zapier-alternatives/">Zapier alternatives and what they cost</a>.</p>
+  </article>
+</Base>
