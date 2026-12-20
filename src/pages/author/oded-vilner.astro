@@ -1,6 +1,6 @@
 ---
-// Author page (playbook 7.2). Only facts already public on this site plus Oded's LinkedIn profile.
-// A longer bio and a real photo wait for Oded (Foundation 1.19: no invented credentials, no AI headshots).
+// Author page (playbook 7.2, Foundation 1.19). Photo and bio facts are Oded's own, taken from his approved Site A author page
+// (pickupfinch-site src/pages/author/oded-vilner.astro, D7) and reworded; Oded: "use site a's", 2026-12-20.
 import Base from '../../layouts/Base.astro';
 const url = 'https://liifu.com/author/oded-vilner/';
 const linkedin = 'https://www.linkedin.com/in/oded-vilner/';
@@ -12,6 +12,8 @@ const ld = {
     '@type': 'Person',
     name: 'Oded Vilner',
     url,
+    image: 'https://liifu.com/images/oded-vilner.webp',
+    jobTitle: 'Founder, Way2Media (W2M Limited)',
     worksFor: { '@type': 'Organization', name: 'W2M Limited', address: { '@type': 'PostalAddress', addressCountry: 'HK' } },
     sameAs: [linkedin],
   },
@@ -20,8 +22,9 @@ const ld = {
 <Base title="Oded Vilner, author at Liifu" description="Oded Vilner runs Liifu through W2M Limited (Hong Kong). Pages are researched from vendors' own pricing pages, not tested.">
   <script type="application/ld+json" slot="head" set:html={JSON.stringify(ld)} />
   <article data-dup-exempt>
+    <img class="author-photo" src="/images/oded-vilner.webp" alt="Oded Vilner" width="160" height="160" />
     <h1>Oded Vilner</h1>
-    <p>Oded Vilner runs Liifu through W2M Limited, a company in Hong Kong.</p>
+    <p>Oded Vilner founded Way2Media (W2M Limited), a Hong Kong company, and has worked in performance marketing and media buying for more than 15 years. He runs Liifu.</p>
     <h2>How his pages are made</h2>
     <p>Liifu pages are researched, not tested. Prices and plan terms come from the vendor's own website and are shown with the date they were checked. See <a href="/how-we-review/">how we review</a>.</p>
     <p><a href={linkedin}>Oded Vilner on LinkedIn</a></p>
