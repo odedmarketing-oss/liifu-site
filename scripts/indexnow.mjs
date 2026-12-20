@@ -9,7 +9,7 @@ import { readFileSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { parseArgs } from './lib/site.mjs';
 
-export const KEY = '995f45854b73e5e56c3301d6ddda944e';
+export const KEY = 'be5fcbf15d5d7a2acb15493a51749522';
 export const HOST = 'liifu.com';
 const ENDPOINT = 'https://api.indexnow.org/indexnow';
 
