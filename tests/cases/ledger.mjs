@@ -1,5 +1,5 @@
 // Rules in src/lib/ledger.mjs: cost engine, "not read" handling, cheaper-only-when-ranges-do-not-overlap, data guard.
-import { planCost, vendorCost, unitsPerRun, compare, validateLedger, money, range, LEDGER } from '../../src/lib/ledger.mjs';
+import { lowestGroup, planCost, vendorCost, unitsPerRun, compare, validateLedger, money, range, LEDGER } from '../../src/lib/ledger.mjs';
 const plan = (tiers, name = 'P') => ({ plan: name, tiers });
 export const ledger = {
   name: 'ledger',
@@ -25,6 +25,9 @@ export const ledger = {
     check('cheaper only when high < other low', compare(lo, 'USD', hi, 'USD') === 'cheaper' && compare(hi, 'USD', lo, 'USD') === 'dearer');
     check('overlapping ranges are similar', compare(lo, 'USD', mid, 'USD') === 'similar');
     check('different currencies are not compared', compare(lo, 'USD', hi, 'EUR') === 'not comparable');
+    const g = lowestGroup([{ name: 'A', currency: 'USD', cost: lo }, { name: 'B', currency: 'USD', cost: mid }, { name: 'C', currency: 'USD', cost: hi }, { name: 'D', currency: 'EUR', cost: hi }, { name: 'E', currency: 'USD', cost: { computable: false } }]);
+    check('lowest group keeps unbeaten ranges only', JSON.stringify(g.USD) === '["A","B"]');
+    check('lowest group is per currency and skips not computable', JSON.stringify(g.EUR) === '["D"]');
     check('money formats and range text', money(9, 'USD') === '$9' && money(10.59, 'USD') === '$10.59' && money(20, 'EUR') === '€20' && range(lo, 'USD') === '$10 to $20' && money(null, 'USD') === 'not read');
     check('real ledger data passes the guard', validateLedger(LEDGER).length === 0);
     const broken = JSON.parse(JSON.stringify(LEDGER));

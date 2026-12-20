@@ -67,6 +67,17 @@ export function compare(a, aCur, b, bCur) {
   return 'similar';
 }
 
+// Names whose cost range nobody beats (A beats B only when A.high < B.low), per currency.
+// entries: [{ name, currency, cost }]; only computable costs take part.
+export function lowestGroup(entries) {
+  const out = {};
+  for (const cur of new Set(entries.map((e) => e.currency))) {
+    const c = entries.filter((e) => e.currency === cur && e.cost.computable);
+    out[cur] = c.filter((e) => !c.some((o) => o !== e && o.cost.high < e.cost.low)).map((e) => e.name);
+  }
+  return out;
+}
+
 export const money = (n, cur) => {
   if (n == null) return 'not read';
   const sym = cur === 'EUR' ? '€' : '$';
