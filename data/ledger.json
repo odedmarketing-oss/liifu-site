@@ -33,7 +33,7 @@
      "sources": [
       {
        "field": "price and limit",
-       "quote": "$0 /month, 100 tasks",
+       "quote": "$0 /month 100 tasks",
        "url": "https://zapier.com/pricing",
        "date": "2026-12-20",
        "method": "read on the page"
