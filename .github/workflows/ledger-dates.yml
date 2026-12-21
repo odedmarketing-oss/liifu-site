@@ -1,0 +1,114 @@
+# Ledger date refresh. Copied from pickupfinch-site (playbook 8.2, coverage B17); Site A origin: Plan 213ic-8, Oded D2 2026-12-16.
+# Code only, no model.
+# Job "refresh" (Mondays + by hand): re-reads the source pages of stored quotes whose read date is at least 10 days
+# old, moves a date to today only when every quote under it is on its page word for word, runs the "dates only" test
+# and the full site build and checks on the result, then pushes ONE branch (ledger-dates) and opens ONE issue with
+# the label ledger-dates (or adds a note to the open one). It never opens a pull request, never merges and never
+# touches main. A chat opens the pull request from that branch (so CI and "Dates only" start by themselves) and
+# merges it only after both are green and the fact-checker has passed a sample of the re-dated rows.
+# Job "dates-only" (on the ledger-dates pull request): fails if anything but read dates changed.
+# Test run on a branch: Actions > Ledger date refresh > Run workflow > pick the branch. Off main it never pushes.
+name: Ledger date refresh
+on:
+  schedule:
+    - cron: '17 3 * * 1'   # weekly, Monday 03:17 UTC
+  workflow_dispatch:
+    inputs:
+      min_age_days:
+        description: Re-read dates at least this many days old
+        default: '10'
+      limit_pages:
+        description: Open at most this many pages (empty = all)
+        default: ''
+      dry_run:
+        description: Report only, write nothing
+        type: boolean
+        default: false
+  pull_request:
+    branches: [main]
+permissions:
+  contents: read
+concurrency:
+  group: ledger-dates-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  dates-only:
+    name: Dates only
+    if: github.event_name == 'pull_request' && github.head_ref == 'ledger-dates'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node scripts/check-dates-only.mjs --base "origin/${{ github.base_ref }}"
+
+  refresh:
+    name: Re-read and re-date
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    permissions:
+      contents: write
+      issues: write
+    env:
+      MIN_AGE: ${{ inputs.min_age_days || '10' }}
+      LIMIT: ${{ inputs.limit_pages }}
+      DRY: ${{ inputs.dry_run && '1' || '' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Install Playwright (Chromium) and pdftotext
+        run: |
+          npm install --no-save --no-audit --no-fund playwright@1.63.0
+          npx playwright install --with-deps chromium
+          sudo apt-get install -y --no-install-recommends poppler-utils
+      - name: Re-read pages and move matching dates
+        id: refresh
+        run: |
+          args=(--min-age-days "$MIN_AGE" --report "$RUNNER_TEMP/ledger-dates.md")
+          if [ -n "$LIMIT" ]; then args+=(--limit-pages "$LIMIT"); fi
+          if [ -n "$DRY" ] || [ "$GITHUB_REF" != "refs/heads/main" ]; then args+=(--dry-run); fi
+          node scripts/ledger-date-refresh.mjs "${args[@]}"
+      - name: Dates only test and full site checks on the result
+        if: steps.refresh.outputs.moved != '0'
+        run: |
+          node scripts/check-dates-only.mjs --base HEAD
+          npm run ci
+      - name: Push branch ledger-dates
+        if: steps.refresh.outputs.moved != '0'
+        run: |
+          test "$GITHUB_REF" = "refs/heads/main"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -B ledger-dates
+          git add data
+          git commit -m "Ledger dates: ${{ steps.refresh.outputs.moved }} read dates re-checked $(date -u +%F) (code only; quotes matched word for word)"
+          git push --force origin ledger-dates
+      - name: Open an issue that says the branch is ready (or add a note to the open one)
+        if: steps.refresh.outputs.moved != '0'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          {
+            echo "The code-only 'Ledger date refresh' workflow pushed branch \`ledger-dates\` ($(git rev-parse HEAD)) with ${{ steps.refresh.outputs.moved }} read dates moved to $(date -u +%F). It never merges (Plan 213ic-8)."
+            echo
+            echo "Before it pushed, the workflow ran the 'dates only' test and the full site build and checks on this exact content (run ${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID})."
+            echo
+            echo "What a chat does next: open the pull request (${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/compare/main...ledger-dates?expand=1; its text says 'do not merge until the fact-check reports' and 'Closes' this issue), wait for CI and 'Dates only' to be green on the head commit, have the fact-checker read a sample of the re-dated rows, and only then merge."
+            echo
+            head -c 55000 "$RUNNER_TEMP/ledger-dates.md"
+          } > "$RUNNER_TEMP/body.md"
+          gh label create ledger-dates --color 1d76db --description "Ledger date refresh: branch ledger-dates is ready for a chat" --force
+          open=$(gh issue list --label ledger-dates --state open --json number --jq '.[0].number // empty')
+          if [ -n "$open" ]; then
+            gh issue comment "$open" --body-file "$RUNNER_TEMP/body.md"
+          else
+            gh issue create --title "Ledger dates: branch ledger-dates is ready (read dates re-checked $(date -u +%F))" --label ledger-dates --body-file "$RUNNER_TEMP/body.md"
+          fi
