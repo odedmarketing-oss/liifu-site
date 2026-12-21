@@ -49,7 +49,7 @@ const ld = {
 
     <section class="slip" aria-labelledby="quick">
       <h2 id="quick">Quick answer</h2>
-      <p>We found {nPriced} providers that state their own price in dollars, and {nUnpriced} provider page that states none. Among those {nPriced}, by pricing model (each provider counts once, at its lowest starting price in that model):</p>
+      <p>We found {nPriced} providers that state their own price in dollars, and {nUnpriced} provider page{nUnpriced === 1 ? '' : 's'} that state{nUnpriced === 1 ? 's' : ''} none. Among those {nPriced}, by pricing model (each provider counts once, at its lowest starting price in that model):</p>
       <ul>
         {stats.map((m) => (
           <li><strong>{m.label}:</strong> {m.s.computable ? `${m.s.providers} providers; starting prices run from ${usd(m.s.lowest)} to ${usd(m.s.highest)}, median ${usd(m.s.median)} (${m.unit}).` : `not computable, ${m.s.reason}.`}</li>
@@ -110,7 +110,7 @@ const ld = {
       </details>
     ))}
     <details>
-      <summary>Page we opened that states no price</summary>
+      <summary>{nUnpriced === 1 ? 'Page' : 'Pages'} we opened that state{nUnpriced === 1 ? 's' : ''} no price</summary>
       <ul>
         {CONSULTANTS.unpriced.map((u) => (
           <li>{u.name}: {u.what}. <a href={u.url} rel="nofollow">{new URL(u.url).host}</a>, read {longDate(u.date)}.</li>
@@ -119,7 +119,7 @@ const ld = {
     </details>
 
     <h2 id="method">How we chose providers</h2>
-    <p>On {longDate(CONSULTANTS.providers[0].rows[0].source.date)} we searched Google (US) for: {CONSULTANTS.queries.map((q) => `"${q}"`).join(', ')}. We opened the provider pages in the results. A provider is in the table only if its own page states a price in US dollars. Market averages written by other people are not used. Services outside AI and workflow automation, such as phone answering, are left out. Ranges are computed by code: a pricing model gets a range only when at least {MIN_PROVIDERS} different providers state it.</p>
+    <p>On {longDate(CONSULTANTS.providers[0].rows[0].source.date)} we searched Google (US) for: {CONSULTANTS.queries.map((q) => `"${q}"`).join(', ')}. We opened the provider pages in the results. On December 21, 2026 we also searched "workflow automation consulting" and read the provider pages in those results the same way. A provider is in the table only if its own page states a price in US dollars. Market averages written by other people are not used. Services outside AI and workflow automation, such as phone answering, are left out. Ranges are computed by code: a pricing model gets a range only when at least {MIN_PROVIDERS} different providers state it.</p>
     <p>We did not test these providers ourselves. If you are listed and want a price corrected or your row removed, tell us on the <a href="/contact/">contact page</a>; we act within 7 days. See <a href="/how-we-review/">how we review</a> and <a href="/affiliate-disclosure/">how Liifu makes money</a>. If you would rather build with software than hire, see <a href="/zapier-alternatives/">Zapier alternatives and what they cost</a>.</p>
   </article>
 </Base>
