@@ -313,6 +313,29 @@
      }
     }
    ]
+  },
+  {
+   "id": "workflow-automation-consulting",
+   "name": "workflowautomationconsulting.com",
+   "rows": [
+    {
+     "model": "project",
+     "service": "Document workflow automation: implementation fee",
+     "low": 15000,
+     "high": 25000,
+     "unit": "one-time implementation fee",
+     "includes": "workflow mapping, configuration, ERP integration, testing and go-live for document automation; the same answer adds $30-55K a year for software and managed service",
+     "in_range": false,
+     "note": "A software plus managed-service package for document workflows, with a yearly fee on top; the scope is not comparable to the other project prices, so it is listed but not counted.",
+     "source": {
+      "field": "price",
+      "quote": "Engagements typically include a one-time implementation fee ($15-25K) plus ongoing software and managed service ($30-55K/year).",
+      "url": "https://www.workflowautomationconsulting.com/",
+      "date": "2026-12-21",
+      "method": "read on the page (FAQ answer to \"What does a typical engagement cost?\")"
+     }
+    }
+   ]
   }
  ],
  "unpriced": [
@@ -321,6 +344,12 @@
    "url": "https://aitomation.com/ai-automation-consulting-pricing/",
    "date": "2026-12-20",
    "what": "pricing page lists engagement models and budget drivers; no amount"
+  },
+  {
+   "name": "Makeitfuture",
+   "url": "https://www.makeitfuture.com/services/workflow-consulting",
+   "date": "2026-12-21",
+   "what": "workflow consulting service page; no price, rate or pricing model found in the full page text"
   }
  ],
  "queries": [

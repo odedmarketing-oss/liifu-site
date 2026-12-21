@@ -12,6 +12,16 @@ export const MODELS = [
 ];
 const ISO = /^\d{4}-\d{2}-\d{2}$/;
 
+// Dollar amounts in a quote. Handles "$5,000", "$15-25K" (both ends in thousands) and "$1.5K".
+export function amounts(quote) {
+  const out = [];
+  for (const m of quote.matchAll(/\$\s?(\d[\d,]*(?:\.\d+)?)(?:\s?[-\u2013]\s?\$?(\d[\d,]*(?:\.\d+)?))?\s?([Kk])?\b/g)) {
+    const mult = m[3] ? 1000 : 1;
+    for (const v of [m[1], m[2]]) if (v) out.push(Math.round(Number(v.replace(/,/g, '')) * mult));
+  }
+  return out;
+}
+
 const median = (a) => {
   const s = [...a].sort((x, y) => x - y), m = s.length >> 1;
   return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2;
@@ -52,7 +62,7 @@ export function validateConsultants(data = CONSULTANTS) {
       if (!ISO.test(s?.date ?? '')) bad.push(`${w}: source date must be YYYY-MM-DD`);
       // The quote must hold the number the row claims, so a typo in either shows up.
       if (s?.quote) {
-        const nums = [...s.quote.matchAll(/\$\s?([\d,]+)/g)].map((m) => Number(m[1].replace(/,/g, '')));
+        const nums = amounts(s.quote);
         if (!nums.includes(r.low)) bad.push(`${w}: low ${r.low} is not an amount in its quote`);
         if (r.high != null && !nums.includes(r.high)) bad.push(`${w}: high ${r.high} is not an amount in its quote`);
       }
