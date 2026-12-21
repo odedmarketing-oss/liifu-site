@@ -8,10 +8,11 @@ import { links } from './cases/links.mjs';
 import { indexnow } from './cases/indexnow.mjs';
 import { ledger } from './cases/ledger.mjs';
 import { consultants } from './cases/consultants.mjs';
+import { companies } from './cases/companies.mjs';
 import { ledgerdates } from './cases/ledgerdates.mjs';
 import { prepass } from './cases/prepass.mjs';
 
-const cases = [dist, schema, duplicates, links, indexnow, ledger, consultants, ledgerdates, prepass];
+const cases = [dist, schema, duplicates, links, indexnow, ledger, consultants, companies, ledgerdates, prepass];
 const only = process.argv[2];
 for (const c of cases) {
   if (only && c.name !== only) continue;

@@ -1,0 +1,194 @@
+{
+ "_about": "What AI agent development companies state on their own service pages (page 3). Only the company's own page is a source; directories and 'top companies' lists are never copied. A missing field means the page text read did not state it, not that the company has none. price.rows hold numeric figures in US dollars; price.text is a stated range with no figures. Raw reads: liifu-ops ledger/raw/companies-2026-12-21.md.",
+ "queries": [
+  "ai agent development company",
+  "ai agent development services"
+ ],
+ "collected": "2026-12-21",
+ "companies": [
+  {
+   "id": "agileengine",
+   "name": "AgileEngine",
+   "builds": {
+    "quote": "Deploy custom AI agents to streamline processes, reduce operational costs, and foster measurable improvements in business outcomes.",
+    "url": "https://agileengine.com/ai-ml/",
+    "date": "2026-12-21"
+   },
+   "price": null,
+   "stack": null,
+   "steps": null
+  },
+  {
+   "id": "centric-consulting",
+   "name": "Centric Consulting",
+   "builds": {
+    "quote": "We design custom-built AI agents that independently handle labor-intensive, multi-step workflows with accuracy and consistency.",
+    "url": "https://centricconsulting.com/services/artificial-intelligence-consulting/ai-agent-development-services/",
+    "date": "2026-12-21"
+   },
+   "price": null,
+   "stack": {
+    "quote": "Centric works across leading enterprise platforms, including Microsoft and Salesforce.",
+    "url": "https://centricconsulting.com/services/artificial-intelligence-consulting/ai-agent-development-services/",
+    "date": "2026-12-21",
+    "terms": [
+     "Microsoft",
+     "Salesforce"
+    ]
+   },
+   "steps": null
+  },
+  {
+   "id": "fresh-consulting",
+   "name": "Fresh Consulting",
+   "builds": {
+    "quote": "From internal process automation to customer-facing AI agents, we help organizations apply AI where it delivers the clearest business impact.",
+    "url": "https://www.freshconsulting.com/services/ai-ml/ai-agent-development-services/",
+    "date": "2026-12-21"
+   },
+   "price": null,
+   "stack": null,
+   "steps": {
+    "quote": "Build and integration connect the agent to real systems and data, followed by a pilot phase where the solution is tested in a controlled environment and refined based on real-world performance.",
+    "url": "https://www.freshconsulting.com/services/ai-ml/ai-agent-development-services/",
+    "date": "2026-12-21"
+   }
+  },
+  {
+   "id": "instinctools",
+   "name": "Instinctools",
+   "builds": {
+    "quote": "Engineers connect the agent to websites, CRMs, ERPs, and other enterprise legacy systems through APIs, webhooks, or custom scripts.",
+    "url": "https://www.instinctools.com/ai-agent-development-services/",
+    "date": "2026-12-21"
+   },
+   "price": {
+    "rows": [
+     {
+      "label": "Single-agent system",
+      "low": 5000,
+      "high": 25000,
+      "quote": "A single-agent system typically costs $5,000-$25,000, while a multi-agent system with predefined orchestration ranges from $15,000 to $50,000.",
+      "url": "https://www.instinctools.com/ai-agent-development-services/",
+      "date": "2026-12-21"
+     },
+     {
+      "label": "Multi-agent system, predefined orchestration",
+      "low": 15000,
+      "high": 50000,
+      "quote": "A single-agent system typically costs $5,000-$25,000, while a multi-agent system with predefined orchestration ranges from $15,000 to $50,000.",
+      "url": "https://www.instinctools.com/ai-agent-development-services/",
+      "date": "2026-12-21"
+     },
+     {
+      "label": "Multi-agent system, dynamic orchestration",
+      "low": 38000,
+      "high": 125000,
+      "quote": "More advanced multi-agent systems with dynamic orchestration can cost $38,000-$125,000+.",
+      "url": "https://www.instinctools.com/ai-agent-development-services/",
+      "date": "2026-12-21"
+     }
+    ]
+   },
+   "stack": {
+    "quote": "Open-source frameworks, such as CrewAI, LangChain and its extensions, etc., and software development kits for building AI agents, such as Microsoft AutoGen and Semantic Kernel",
+    "url": "https://www.instinctools.com/ai-agent-development-services/",
+    "date": "2026-12-21",
+    "terms": [
+     "CrewAI",
+     "LangChain",
+     "AutoGen"
+    ]
+   },
+   "steps": {
+    "quote": "A single AI agent can reach production in 2 to 4 weeks, while more complex multi-agent systems can take 3-6 months.",
+    "url": "https://www.instinctools.com/ai-agent-development-services/",
+    "date": "2026-12-21"
+   }
+  },
+  {
+   "id": "jada-squad",
+   "name": "JADA Squad",
+   "builds": {
+    "quote": "Custom AI Agent Development and Implementation",
+    "url": "https://www.jadasquad.com/services/custom-ai-agent-development",
+    "date": "2026-12-21"
+   },
+   "price": null,
+   "stack": null,
+   "steps": null
+  },
+  {
+   "id": "n-ix",
+   "name": "N-iX",
+   "builds": {
+    "quote": "N-iX builds and deploys AI agents for enterprises that automate complex workflows, improve decision-making, and scale AI-driven operations with confidence.",
+    "url": "https://www.n-ix.com/ai-agent-development-services/",
+    "date": "2026-12-21"
+   },
+   "price": null,
+   "stack": {
+    "quote": "Our architectures are built on modular, production-ready frameworks such as LangChain and LangGraph, enabling efficient orchestration of agent reasoning, tool usage, and inter-agent communication.",
+    "url": "https://www.n-ix.com/ai-agent-development-services/",
+    "date": "2026-12-21",
+    "terms": [
+     "LangChain",
+     "LangGraph"
+    ]
+   },
+   "steps": {
+    "quote": "General consultation APEX Assess (paid assessment) Fixed-scope pilot Team extension Managed service",
+    "url": "https://www.n-ix.com/ai-agent-development-services/",
+    "date": "2026-12-21"
+   }
+  },
+  {
+   "id": "nerdery",
+   "name": "Nerdery",
+   "builds": {
+    "quote": "We design AI agents around your specific goals, infrastructure, and workflows.",
+    "url": "https://www.nerdery.com/ai-agent-development-services/",
+    "date": "2026-12-21"
+   },
+   "price": {
+    "rows": [],
+    "text": {
+     "quote": "We offer custom quotes based on your specific business needs and project scope, with typical ranges from tens of thousands to hundreds of thousands of dollars, depending on the scale.",
+     "url": "https://www.nerdery.com/ai-agent-development-services/",
+     "date": "2026-12-21"
+    }
+   },
+   "stack": {
+    "quote": "As experts in Agentic AI, we partner with Google Gemini Enterprise to transform how you operate.",
+    "url": "https://www.nerdery.com/ai-agent-development-services/",
+    "date": "2026-12-21",
+    "terms": [
+     "Gemini"
+    ]
+   },
+   "steps": null
+  },
+  {
+   "id": "new-possibilities-group",
+   "name": "New Possibilities Group",
+   "builds": {
+    "quote": "We’ve built sophisticated, self-managed AI agents to handle automations to increase efficiency and delivery for our clients.",
+    "url": "https://www.npgroup.net/automation/ai-agent-development/",
+    "date": "2026-12-21"
+   },
+   "price": null,
+   "stack": {
+    "quote": "We build a production AI agent with advanced technologies, such as Python, Langchain, LLMs including OpenAi, Anthropic, Meta, and more.",
+    "url": "https://www.npgroup.net/automation/ai-agent-development/",
+    "date": "2026-12-21",
+    "terms": [
+     "Python",
+     "Langchain",
+     "OpenAi",
+     "Anthropic"
+    ]
+   },
+   "steps": null
+  }
+ ]
+}
