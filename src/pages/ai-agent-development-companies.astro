@@ -1,0 +1,102 @@
+---
+import Base from '../layouts/Base.astro';
+import { COMPANIES, counts, priceSummary, usd, MIN_COMPANIES } from '../lib/companies.mjs';
+
+const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+const longDate = (iso) => { const [y, m, d] = iso.split('-').map(Number); return `${MONTHS[m - 1]} ${d}, ${y}`; };
+const cs = COMPANIES.companies;
+const n = counts();
+const ps = priceSummary();
+const dates = cs.flatMap((c) => ['builds', 'steps', 'stack'].filter((f) => c[f]).map((f) => c[f].date).concat((c.price?.rows ?? []).map((r) => r.date), c.price?.text ? [c.price.text.date] : [])).sort();
+const checked = longDate(dates.at(-1));
+const published = '2026-12-21';
+const updated = dates.at(-1) > published ? dates.at(-1) : published;
+const host = (u) => new URL(u).host;
+const priced = cs.filter((c) => c.price?.rows?.length);
+const rangeText = cs.filter((c) => c.price && !c.price.rows?.length);
+const url = 'https://liifu.com/ai-agent-development-companies/';
+const ld = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Article',
+      '@id': `${url}#article`,
+      headline: 'AI agent development companies: what they state on their own pages',
+      datePublished: published,
+      dateModified: updated,
+      inLanguage: 'en-US',
+      mainEntityOfPage: url,
+      author: { '@type': 'Person', name: 'Oded Vilner', url: 'https://liifu.com/author/oded-vilner/' },
+      publisher: { '@id': 'https://liifu.com/#organization' },
+    },
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Liifu', item: 'https://liifu.com/' },
+        { '@type': 'ListItem', position: 2, name: 'Hire help', item: 'https://liifu.com/hire/' },
+        { '@type': 'ListItem', position: 3, name: 'AI agent development companies', item: url },
+      ],
+    },
+  ],
+};
+---
+<Base title="AI agent development companies: what they state | Liifu" description="What eight AI agent development companies say on their own pages: what they build, any price, tools named and delivery. Dated, with quotes.">
+  <script type="application/ld+json" slot="head" set:html={JSON.stringify(ld)} />
+  <article data-page-type="comparison">
+    <p class="crumbs"><a href="/">Liifu</a> / <a href="/hire/">Hire help</a></p>
+    <h1>AI agent development companies: what they state on their own pages</h1>
+    <p class="byline">By <a href="/author/oded-vilner/">Oded Vilner</a> · Updated {longDate(updated)} · <strong>Researched, not tested</strong> · Pages read {checked}</p>
+    <p class="funding" data-boilerplate><strong>How this site is paid for:</strong> this page has no affiliate links today, so Liifu earns nothing if you hire any company here. Companies cannot pay to be listed or to move up, and they are listed alphabetically, not ranked. If that changes, a disclosure will appear here, above the first paid link.</p>
+
+    <section class="slip" aria-labelledby="quick">
+      <h2 id="quick">Quick answer</h2>
+      <p>We read the own service pages of {n.total} companies that sell AI agent development. {n.statePrice} of {n.total} state a cost on the page, and {n.numericPrice} of those gives dollar figures. {n.nameStack} of {n.total} name the tools or platforms they build on. {n.total - n.statePrice} state no cost, so for most of them you must ask for a quote.</p>
+      <p>{ps.computable ? `Starting prices run from ${usd(ps.lowest)} to ${usd(ps.highest)} across ${ps.companies} companies.` : `We show no price range across companies: ${ps.reason}.`} This is a small sample found by search, not a survey of the market.</p>
+    </section>
+
+    <h2 id="companies">What each company states</h2>
+    <div class="table-wrap"><table>
+      <thead><tr><th scope="col">Company</th><th scope="col">Says it builds</th><th scope="col">Cost on the page</th><th scope="col">Tools it names</th><th scope="col">How it delivers</th></tr></thead>
+      <tbody>
+        {cs.map((c) => (
+          <tr>
+            <th scope="row">{c.name}</th>
+            <td>{c.builds ? <q>{c.builds.quote}</q> : 'not stated'}</td>
+            <td>{c.price?.rows?.length ? c.price.rows.map((r) => <>{r.label}: <strong>{usd(r.low)} to {usd(r.high)}</strong><br /></>) : c.price?.text ? 'A range in words, no figures' : 'not stated'}</td>
+            <td>{c.stack ? c.stack.terms.join(', ') : 'not stated'}</td>
+            <td>{c.steps ? <q>{c.steps.quote}</q> : 'not stated'}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table></div>
+    <p>"Not stated" means the page text we read did not say it. It does not mean the company has no such thing.</p>
+
+    <h2 id="questions">Questions to ask before you hire</h2>
+    <p>Built only from what the companies above state about themselves:</p>
+    <ul>
+      <li>Is the cost fixed, or a range that depends on scope? Only {n.statePrice} of {n.total} companies say anything about cost on their page.</li>
+      <li>Which tools or platforms will the agent run on, and who owns the accounts? {n.nameStack} of {n.total} name theirs.</li>
+      <li>Is there a pilot or a paid assessment before the full build? Some companies describe one, others do not say.</li>
+      <li>How long until a first agent is in production? One company states 2 to 4 weeks for a single agent and 3 to 6 months for a complex multi-agent system.</li>
+    </ul>
+
+    <h2 id="sources">Sources and quotes</h2>
+    <p>Every statement above is copied from the company's own page. Open a company to see the exact words, page and date.</p>
+    {cs.map((c) => (
+      <details>
+        <summary>{c.name}</summary>
+        <ul>
+          {c.builds ? <li>Builds: <q>{c.builds.quote}</q> <a href={c.builds.url} rel="nofollow">{host(c.builds.url)}</a>, read {longDate(c.builds.date)}.</li> : null}
+          {(c.price?.rows ?? []).map((r) => <li>Cost, {r.label}: <q>{r.quote}</q> <a href={r.url} rel="nofollow">{host(r.url)}</a>, read {longDate(r.date)}.</li>)}
+          {c.price?.text ? <li>Cost: <q>{c.price.text.quote}</q> <a href={c.price.text.url} rel="nofollow">{host(c.price.text.url)}</a>, read {longDate(c.price.text.date)}.</li> : null}
+          {c.stack ? <li>Tools: <q>{c.stack.quote}</q> <a href={c.stack.url} rel="nofollow">{host(c.stack.url)}</a>, read {longDate(c.stack.date)}.</li> : null}
+          {c.steps ? <li>Delivery: <q>{c.steps.quote}</q> <a href={c.steps.url} rel="nofollow">{host(c.steps.url)}</a>, read {longDate(c.steps.date)}.</li> : null}
+        </ul>
+      </details>
+    ))}
+
+    <h2 id="method">How we chose companies</h2>
+    <p>On {longDate(COMPANIES.collected)} we searched Google (US) for: {COMPANIES.queries.map((q) => `"${q}"`).join(', ')}. A company is listed if its own site presents AI agent development as a service and its page appeared in those results; we opened each company's own page, not directory or "top companies" lists. Phone-answering and receptionist services are out of scope. A price summary needs at least {MIN_COMPANIES} companies that state comparable dollar figures.</p>
+    <p>We did not test these companies ourselves. If you are listed and want a statement corrected or your row removed, tell us on the <a href="/contact/">contact page</a>; we act within 7 days. See <a href="/how-we-review/">how we review</a> and <a href="/affiliate-disclosure/">how Liifu makes money</a>. For smaller providers with published prices, see <a href="/ai-automation-consultant/">AI automation consultant cost</a>. To build with software instead, see <a href="/zapier-alternatives/">Zapier alternatives and what they cost</a>.</p>
+  </article>
+</Base>
