@@ -1,5 +1,6 @@
 # Accessibility scan (Oded's A1, 2026-12-21, Plan 213ip-99, work order S4). Target WCAG 2.2 AA.
-# WARN-ONLY until the Plan says it is blocking (S6): neither job can fail a pull request. Not a required check.
+# BLOCKING on pull requests since Oded's choice (2026-12-21, card "Yes, block on serious findings", ops issue #61, copied from Site A S6): the `scan` job fails on any
+# serious or critical axe finding or obscured focus. The weekly `live` job stays report-only (it opens an issue). Not a GitHub-required check; the merge rule requires this job green.
 #   scan: builds the site, opens every page at phone and desktop size with axe-core and a focus-not-obscured check,
 #         without a consent box (Liifu has none yet; when it does, set TERMLY=1 or the new banner host in the scan script and the workflow).
 #   live: weekly, the same scan on https://liifu.com; opens ONE issue (label a11y-live) when it finds a
@@ -34,9 +35,11 @@ jobs:
       - name: Scan
         id: scan
         run: |
-          node scripts/a11y-scan.mjs
+          set +e
+          A11Y_BLOCK=1 node scripts/a11y-scan.mjs
+          code=$?
           cat a11y-report.md >> "$GITHUB_STEP_SUMMARY"
-        continue-on-error: true
+          exit $code
       - uses: actions/upload-artifact@v4
         if: always()
         with:
