@@ -1,5 +1,5 @@
 {
-  "_about": "Daily code sync (playbook 3.6 v1.1, 2026-12-23) (Oded's M1 + U8, Liifu Plan 2026-12-19). Site A files Liifu shares. mode same = must stay byte-identical to Site A main; adapted = Liifu edited it for site facts, report when Site A changes it after 'baseline' (Site A blob SHA last reviewed); pending = shared but not adopted yet (add when a page needs it). A chat updates baseline after reviewing each upstream change. New-file check (playbook 3.6): every Site A file under watch_prefixes must be on the list or in site_a_only (exact path, or a prefix ending in /); an unclassified file alerts.",
+  "_about": "Daily code sync (playbook 3.6 v1.1, 2026-12-23) (Oded's M1 + U8, Liifu Plan 2026-12-19). Site A files Liifu shares. mode same = must stay byte-identical to Site A main; adapted = Liifu edited it for site facts, report when Site A changes it after 'baseline' (Site A blob SHA last reviewed); pending = shared but not adopted yet (add when a page needs it). A chat updates baseline after reviewing each upstream change. New-file check (playbook 3.6): every Site A file under watch_prefixes must be on the list or in site_a_only (exact path, or a prefix ending in /); an unclassified file alerts. 2026-12-23 (playbook 3.6): four pending files that equal Site A are now same; five that differ only by Liifu's own name or token are adapted (baselines = Site A blob now); src/lib/ledger.mjs is Liifu's own cost engine (site_a_only).",
   "upstream": "odedmarketing-oss/pickupfinch-site",
   "upstream_ref": "main",
   "baseline_commit": "60b9ad1c1cdcaf8e983698ce7acecf2230f2119c",
@@ -66,27 +66,27 @@
     },
     {
       "path": "scripts/factcheck-prepass.mjs",
-      "mode": "pending",
+      "mode": "same",
       "baseline": "6909a56adc739b8fa454f20dcc08c6b91694673e"
     },
     {
       "path": "scripts/lib/page-reader.mjs",
-      "mode": "pending",
+      "mode": "adapted",
       "baseline": "52b443ff3e7249f2e01fec4b1162b415d697e997"
     },
     {
       "path": "scripts/ledger-date-refresh.mjs",
-      "mode": "pending",
+      "mode": "adapted",
       "baseline": "caebc6d3d6ae7801ae9c5a7b9f44870a50277880"
     },
     {
       "path": "scripts/check-dates-only.mjs",
-      "mode": "pending",
+      "mode": "same",
       "baseline": "3769b3524bd803431f4d0156cccedd1b7569a185"
     },
     {
       "path": "scripts/lib/ledger-dates.mjs",
-      "mode": "pending",
+      "mode": "same",
       "baseline": "fa7e18b02b1e3ca9a15457f8b0e4227557ef38f9"
     },
     {
@@ -111,7 +111,7 @@
     },
     {
       "path": ".github/workflows/factcheck-prepass.yml",
-      "mode": "pending",
+      "mode": "same",
       "baseline": "9d5cfbfe5e36199ff88f27d660c8ce31607f655e"
     },
     {
@@ -126,7 +126,7 @@
     },
     {
       "path": ".github/workflows/ledger-dates.yml",
-      "mode": "pending",
+      "mode": "adapted",
       "baseline": "8db51aa4881b306524bcd2289054f155579510c1"
     },
     {
@@ -185,11 +185,6 @@
       "baseline": "9eaa6a6103aaa4a2ba9296135e76ca51519cc2fb"
     },
     {
-      "path": "src/lib/ledger.mjs",
-      "mode": "pending",
-      "baseline": "3ecf36d11abd35ee9e0440413912be5494b2a012"
-    },
-    {
       "path": "src/lib/dates.mjs",
       "mode": "pending",
       "baseline": "219540a4546efb51b1cef90ee9551bbf5edf5588"
@@ -246,12 +241,12 @@
     },
     {
       "path": "tests/cases/ledgerdates.mjs",
-      "mode": "pending",
+      "mode": "adapted",
       "baseline": "422b64f60c6e66faf08f6c4b4d1c83fe98998b5c"
     },
     {
       "path": "tests/cases/prepass.mjs",
-      "mode": "pending",
+      "mode": "adapted",
       "baseline": "6271f53f8424a687ebf48010eaeea55ee9a64d7a"
     },
     {
@@ -319,5 +314,7 @@
     "scripts/",
     ".github/workflows/"
   ],
-  "site_a_only": []
+  "site_a_only": [
+    "src/lib/ledger.mjs"
+  ]
 }
