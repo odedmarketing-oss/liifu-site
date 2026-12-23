@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { compare, report, blobSha } from './code-sync.mjs';
+import { compare, report, blobSha, unlisted } from './code-sync.mjs';
 
 const list = { upstream: 'o/r', baseline_commit: 'b0', files: [
   { path: 'a', mode: 'same', baseline: 's1' },
@@ -39,4 +39,13 @@ test('report lists review rows and pending', () => {
   const md = report(compare(list, { a: 's9', b: 's2', c: 's3' }, { a: 's1', b: 'x', c: null }), list, 'c1');
   assert.match(md, /\| \[a\]\(https:\/\/github.com\/o\/r\/blob\/c1\/a\) \| same \| DIFFERS/);
   assert.match(md, /## Not adopted yet\n\n- c/);
+});
+
+test('new-file check: unclassified Site A files under watched prefixes', () => {
+  const l = { ...list, watch_prefixes: ['scripts/', '.github/workflows/'], site_a_only: ['scripts/lib/', 'scripts/own.mjs'] };
+  const up = { a: 's1', 'scripts/x.mjs': 'h', 'scripts/lib/y.mjs': 'h', 'scripts/own.mjs': 'h', '.github/workflows/w.yml': 'h', 'notes.md': 'h' };
+  assert.deepEqual(unlisted(l, up), ['.github/workflows/w.yml', 'scripts/x.mjs']);
+  assert.deepEqual(unlisted({ ...l, files: [...l.files, { path: 'scripts/x.mjs', mode: 'pending' }] }, up), ['.github/workflows/w.yml']);
+  const md = report({ ...compare(l, { a: 's1', b: 's2', c: 's3' }, { a: 's1', b: 'x', c: null }), fresh: ['scripts/x.mjs'] }, l, 'c1');
+  assert.match(md, /## New Site A files nobody classified\n\n- \[scripts\/x.mjs\]/);
 });
