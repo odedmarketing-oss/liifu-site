@@ -1,5 +1,5 @@
 {
-  "_about": "Weekly code sync (Oded's M1 + U8, Liifu Plan 2026-12-19). Site A files Liifu shares. mode same = must stay byte-identical to Site A main; adapted = Liifu edited it for site facts, report when Site A changes it after 'baseline' (Site A blob SHA last reviewed); pending = shared but not adopted yet (add when a page needs it). A chat updates baseline after reviewing each upstream change.",
+  "_about": "Daily code sync (playbook 3.6 v1.1, 2026-12-23) (Oded's M1 + U8, Liifu Plan 2026-12-19). Site A files Liifu shares. mode same = must stay byte-identical to Site A main; adapted = Liifu edited it for site facts, report when Site A changes it after 'baseline' (Site A blob SHA last reviewed); pending = shared but not adopted yet (add when a page needs it). A chat updates baseline after reviewing each upstream change. New-file check (playbook 3.6): every Site A file under watch_prefixes must be on the list or in site_a_only (exact path, or a prefix ending in /); an unclassified file alerts.",
   "upstream": "odedmarketing-oss/pickupfinch-site",
   "upstream_ref": "main",
   "baseline_commit": "60b9ad1c1cdcaf8e983698ce7acecf2230f2119c",
@@ -314,5 +314,10 @@
       "mode": "adapted",
       "baseline": "78673a6312d102db423e6191ee85363307b0c13a"
     }
-  ]
+  ],
+  "watch_prefixes": [
+    "scripts/",
+    ".github/workflows/"
+  ],
+  "site_a_only": []
 }
