@@ -106,7 +106,7 @@
     },
     {
       "path": ".github/workflows/browsers.yml",
-      "mode": "same",
+      "mode": "adapted",
       "baseline": "55938c0110b2ca0f0dccbbfd3c504fa43f2f0d5e"
     },
     {
