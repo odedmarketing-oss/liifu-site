@@ -1,4 +1,4 @@
-# Lab checks (copied from Site A's method, playbook 8.2; the consent-box and ledger-age jobs come with the banner and the ledger). Deliberately NOT part of the required check "build-and-check": lab timings vary and
+# Lab checks (copied from Site A's method, playbook 8.2; the consent-box job came with the banner 2026-12-23, the ledger-age job comes with step 9.3). Deliberately NOT part of the required check "build-and-check": lab timings vary and
 # vendor sites go down, and neither should block a merge. Promote a job to required in the
 # protect-main ruleset only after pages #1, #3, #4 show stable results.
 name: Lab checks
@@ -38,6 +38,54 @@ jobs:
           # which is why no report was kept when the speed test failed.
           include-hidden-files: true
           if-no-files-found: ignore
+
+  # Size of our own consent box (Oded A2, 2026-12-08, Plan LATEST 213gm) and its behaviour (Oded's B, 2026-12-22, Plan
+  # 213ip-128): no Google request without an Accept, withdrawal deletes the cookies. Tested on a production build that is
+  # never deployed; every outside host is blocked.
+  consent-box:
+    name: Consent box
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      issues: write   # only used to open one issue when the weekly run fails
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: PUBLIC_ENV=production npm run build
+      # Pinned version, installed on its own (not a site dependency), as in browsers.yml.
+      - name: Install Playwright
+        run: npm install --no-save --no-audit --no-fund playwright@1.63.0
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+      - name: Check the consent box
+        run: REQUIRE_PROD=1 node scripts/consent-banner-check.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: consent-shots
+          path: consent-shots/
+          if-no-files-found: ignore
+          retention-days: 14
+      - name: Open or update an issue when the weekly run fails
+        if: failure() && github.event_name == 'schedule'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          run_url="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+          # Create the label on first use (an issue with an unknown label may lose the label, and the lookup below
+          # would then never find the open issue). Ignore the error when it already exists.
+          gh api "repos/$GITHUB_REPOSITORY/labels" -f name=consent-check -f color=d93f0b >/dev/null 2>&1 || true
+          existing=$(gh api "repos/$GITHUB_REPOSITORY/issues?state=open&labels=consent-check&per_page=1" --jq '.[0].number // empty')
+          if [ -n "$existing" ]; then
+            gh api "repos/$GITHUB_REPOSITORY/issues/$existing/comments" -f body="Weekly consent box check failed again: $run_url"
+          else
+            gh api "repos/$GITHUB_REPOSITORY/issues" -f title="Consent box check failed" -f 'labels[]=consent-check' \
+              -f body="The weekly consent box check failed (the box is too large, or a consent rule broke). Details in the job log: $run_url"
+          fi
 
   external-links:
     name: External link check

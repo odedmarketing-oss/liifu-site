@@ -1,15 +1,16 @@
 # Accessibility scan (Oded's A1, 2026-12-21, Plan 213ip-99, work order S4). Target WCAG 2.2 AA.
-# BLOCKING on pull requests since Oded's choice (2026-12-21, card "Yes, block on serious findings", ops issue #61, copied from Site A S6): the `scan` job fails on any
-# serious or critical axe finding or obscured focus. The weekly `live` job stays report-only (it opens an issue). Not a GitHub-required check; the merge rule requires this job green.
+# BLOCKING on pull requests since Oded's A (2026-12-21, Plan 213ip-116, S6): the `scan` job fails on any serious or critical axe finding or obscured focus
+# in our own code (the one known Termly link on /privacy/ is set aside in the script). The weekly `live` job stays report-only (it opens an issue).
+# The branch has no protection rules; the merge rule requires this job green.
 #   scan: builds the site, opens every page at phone and desktop size with axe-core and a focus-not-obscured check,
-#         without a consent box (Liifu has none yet; when it does, set TERMLY=1 or the new banner host in the scan script and the workflow).
+#         with the site's own consent box open and after Reject (every outside host is blocked).
 #   live: weekly, the same scan on https://liifu.com; opens ONE issue (label a11y-live) when it finds a
 #         critical or serious problem or an obscured focus, or comments on the open one.
 # The report (a11y-report.md and .json) is in the job summary and in the artifact. Nothing here edits the site.
 name: Accessibility scan
 on:
   pull_request:
-    paths: ['src/**', 'public/**', 'scripts/a11y-scan.mjs', '.github/workflows/a11y.yml', 'package.json']
+    paths: ['src/**', 'public/**', 'data/**', 'astro.config.mjs', 'scripts/build.mjs', 'scripts/a11y-scan.mjs', '.github/workflows/a11y.yml', 'package.json']
   workflow_dispatch:
   schedule:
     - cron: '23 6 * * 1'   # weekly, Monday 06:23 UTC
@@ -36,7 +37,7 @@ jobs:
         id: scan
         run: |
           set +e
-          A11Y_BLOCK=1 node scripts/a11y-scan.mjs
+          CONSENT=1 A11Y_BLOCK=1 node scripts/a11y-scan.mjs
           code=$?
           cat a11y-report.md >> "$GITHUB_STEP_SUMMARY"
           exit $code
@@ -72,7 +73,7 @@ jobs:
       - name: Scan the live site
         id: scan
         run: |
-          A11Y_BASE=https://liifu.com node scripts/a11y-scan.mjs
+          A11Y_BASE=https://liifu.com CONSENT=1 node scripts/a11y-scan.mjs
           cat a11y-report.md >> "$GITHUB_STEP_SUMMARY"
         continue-on-error: true
       - uses: actions/upload-artifact@v4
@@ -85,12 +86,12 @@ jobs:
           if-no-files-found: ignore
           retention-days: 30
       - name: Open or update the issue
-        if: steps.scan.outputs.blocking != '' && steps.scan.outputs.blocking != '0'
+        if: steps.scan.outputs.blocking != '0'   # also when the scan crashed and wrote no count
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           gh label create a11y-live --color 5319E7 --description "Weekly live accessibility scan found serious problems" 2>/dev/null || true
           run_url="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
-          { echo "Weekly live accessibility scan: ${{ steps.scan.outputs.blocking }} critical, serious or focus-obscured findings. Run: $run_url"; echo; head -c 6000 a11y-report.md; } > body.md
+          { echo "Weekly live accessibility scan: ${{ steps.scan.outputs.blocking }} critical, serious or focus-obscured findings. Run: $run_url"; echo; head -c 6000 a11y-report.md 2>/dev/null || echo 'The scan stopped before it wrote a report: read the run log.'; } > body.md
           num=$(gh issue list --label a11y-live --state open --json number --jq '.[0].number')
           if [ -n "$num" ]; then gh issue comment "$num" --body-file body.md; else gh issue create --label a11y-live --title "Accessibility: live scan found serious problems" --body-file body.md; fi

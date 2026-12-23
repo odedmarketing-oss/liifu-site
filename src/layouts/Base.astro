@@ -1,7 +1,11 @@
 ---
 // Site layout. Styling lives in src/styles/site.css (inlined at build time). Every page passes title (<=60 chars) and
-// description (<=155 chars); CI checks both. Consent (Termly) and analytics (GA4) are added in the foundation step,
-// after those accounts exist (Plan 2026-12-17); until then the page loads no external script.
+// description (<=155 chars); CI checks both.
+// Consent (Oded 2026-12-21, free open-source box; copied from Site A, Plan 213ip-128 to -137): the site's own consent box,
+// src/consent/box.mjs, in BASIC consent mode: the Google tag is not loaded at all until the visitor accepts analytics in the
+// box. No other third-party script is in the site's code (the Cloudflare Web Analytics beacon is cookieless and injected at
+// the edge); the loader below is the only way GA4 can start. Browsers sending Global Privacy Control never load GA4.
+// Preview builds only log what would load (no GA4 hits).
 import '../styles/site.css';
 const { title, description, noindex = false } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
@@ -15,12 +19,49 @@ const NAV = [
   ['/contact/', 'Contact'],
 ];
 const here = Astro.url.pathname;
+const GA4_ID = 'G-BGCN8HS4P9'; // Liifu GA4 property 571316896, web stream liifu.com (Plan 2026-12-22 ga4-property-created); not a secret
+// Own-visit marker (copied default, Site A Plan 213ip-74; this comment stays out of the built HTML): our own browsers carry the
+// first-party cookie pf_internal=1 so our visits are not counted. Opening any page with ?pf_internal=1 sets it (400 days);
+// ?pf_internal=0 removes it. Ordinary visitors never get it. With it, GA4 never loads. The Cloudflare rule that also keeps the
+// Web Analytics beacon off needs Oded's OK (playbook 4.4) and is not set yet.
 ---
 <!doctype html>
 <html lang="en">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script is:inline define:vars={{ GA4_ID, isProd }}>
+      try {
+        var pfm = /[?&]pf_internal=([01])(?:&|$)/.exec(location.search);
+        if (pfm) document.cookie = 'pf_internal=' + (pfm[1] === '1' ? '1; max-age=34560000' : '; max-age=0') + '; path=/; secure; samesite=lax';
+      } catch (e) {}
+      window.pfInternal = /(?:^|;\s*)pf_internal=1(?:;|$)/.test(document.cookie);
+      // The one switch for GA4. Called only by the consent box (src/consent/box.mjs) with the visitor's saved choice.
+      // Fail-closed: if the box never loads or never reports a choice, nothing calls this and GA4 stays off.
+      window.pfGA = function (granted) {
+        if (!granted) {
+          window['ga-disable-' + GA4_ID] = true;
+          if (window.gtag) window.gtag('consent', 'update', { analytics_storage: 'denied' });
+          return;
+        }
+        if (navigator.globalPrivacyControl === true) return;
+        if (window.pfInternal) { console.log('[pf] own-visit marker set: GA4 not loaded'); return; }
+        if (!isProd) { console.log('[pf] analytics consent given: GA4 would load in production'); return; }
+        window['ga-disable-' + GA4_ID] = false;
+        if (window.pfGALoaded) { window.gtag('consent', 'update', { analytics_storage: 'granted' }); return; }
+        window.pfGALoaded = true;
+        window.dataLayer = window.dataLayer || [];
+        window.gtag = function () { window.dataLayer.push(arguments); };
+        window.gtag('consent', 'default', { analytics_storage: 'granted', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' });
+        window.gtag('js', new Date());
+        // Analytics only: no Google signals, no ad personalization, whatever the visitor chose.
+        window.gtag('config', GA4_ID, { allow_google_signals: false, allow_ad_personalization_signals: false });
+        var s = document.createElement('script');
+        s.async = true;
+        s.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA4_ID;
+        document.head.appendChild(s);
+      };
+    </script>
     <title>{title}</title>
     <meta name="description" content={description} />
     <meta name="robots" content={robots} />
@@ -81,11 +122,23 @@ const here = Astro.url.pathname;
       <div class="bar-inner legal-bar">
         <nav aria-label="Policies">
           <a href="/privacy/">Privacy policy</a>
+          <button type="button" data-cc="show-preferencesModal">Cookie settings</button>
           <a href="/affiliate-disclosure/">Affiliate disclosure</a>
           <a href="/accessibility/">Accessibility</a>
         </nav>
         <p>&copy; {YEAR} Liifu. Run by Oded Vilner through W2M Limited (Hong Kong).</p>
       </div>
     </footer>
+    {/* affiliate_click (Site A Plan T13): one GA4 event per click on a paid button. It is sent only where GA4 already runs,
+        i.e. after the visitor accepted analytics (pfGA above); otherwise nothing is sent. */}
+    <script is:inline>
+      document.addEventListener('click', function (e) {
+        var a = e.target && e.target.closest ? e.target.closest('a[data-aff-vendor]') : null;
+        if (!a || !window.pfGALoaded || !window.gtag) return;
+        window.gtag('event', 'affiliate_click', { vendor: a.getAttribute('data-aff-vendor'), placement: a.getAttribute('data-aff-placement') || 'unknown', page_path: location.pathname, transport_type: 'beacon' });
+      });
+    </script>
+    {/* The consent box: one deferred file from our own host, after the page text, so it never delays the first paint. */}
+    <script>import '../consent/box.mjs';</script>
   </body>
 </html>

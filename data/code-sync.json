@@ -2,7 +2,7 @@
   "_about": "Weekly code sync (Oded's M1 + U8, Liifu Plan 2026-12-19). Site A files Liifu shares. mode same = must stay byte-identical to Site A main; adapted = Liifu edited it for site facts, report when Site A changes it after 'baseline' (Site A blob SHA last reviewed); pending = shared but not adopted yet (add when a page needs it). A chat updates baseline after reviewing each upstream change.",
   "upstream": "odedmarketing-oss/pickupfinch-site",
   "upstream_ref": "main",
-  "baseline_commit": "d6e96fc0ba0e53f87b49c65016fee0809a3c6d94",
+  "baseline_commit": "60b9ad1c1cdcaf8e983698ce7acecf2230f2119c",
   "files": [
     {
       "path": "scripts/build.mjs",
@@ -56,8 +56,8 @@
     },
     {
       "path": "scripts/consent-banner-check.mjs",
-      "mode": "pending",
-      "baseline": "e0d98d371e24fd4b79cb90ee64e471a39301622b"
+      "mode": "adapted",
+      "baseline": "3fb7a6a4a173b8a6ca94af3cc41054daba6f4e8f"
     },
     {
       "path": "scripts/check-ledger-age.mjs",
@@ -236,8 +236,8 @@
     },
     {
       "path": "tests/cases/consent.mjs",
-      "mode": "pending",
-      "baseline": "0121dec42043a1668fac4592ea36db8794b6ec77"
+      "mode": "adapted",
+      "baseline": "c1181df81e86b346a9c8a9cfa30a7df3c05ba561"
     },
     {
       "path": "tests/cases/ledgerage.mjs",
@@ -268,6 +268,51 @@
       "path": "scripts/ios-shots.sh",
       "mode": "adapted",
       "baseline": "4677408c22457beaaf6997f3ab479bbadff969da"
+    },
+    {
+      "path": "scripts/lib/consent-box.mjs",
+      "mode": "same",
+      "baseline": "aea0393a9c701576d55dd92119b2123629aca002"
+    },
+    {
+      "path": "src/consent/box.mjs",
+      "mode": "same",
+      "baseline": "e3a3dcccd6cfe9b363a198b7672bd809d395f1af"
+    },
+    {
+      "path": "src/consent/box.css",
+      "mode": "same",
+      "baseline": "57592dd5bd70c55009f754d3e16cd6db672f15f3"
+    },
+    {
+      "path": "src/consent/text.mjs",
+      "mode": "adapted",
+      "baseline": "fa87556185d895dcd07ad8f6149bf76d0973adc6"
+    },
+    {
+      "path": "scripts/a11y-scan.mjs",
+      "mode": "adapted",
+      "baseline": "9a9a40a6600607ad22c20837cc1d64964fb003c5"
+    },
+    {
+      "path": "scripts/layout-scan.mjs",
+      "mode": "adapted",
+      "baseline": "95cd0a939427a888ff5e650cdf6b14c8db796b1a"
+    },
+    {
+      "path": ".github/workflows/a11y.yml",
+      "mode": "adapted",
+      "baseline": "2c145d007d3dadee3283a48377b5bf81f5401443"
+    },
+    {
+      "path": ".github/workflows/layout.yml",
+      "mode": "adapted",
+      "baseline": "de741447c91d2403a1e8a4d40929cd4b23bdb53a"
+    },
+    {
+      "path": "src/pages/accessibility.astro",
+      "mode": "adapted",
+      "baseline": "78673a6312d102db423e6191ee85363307b0c13a"
     }
   ]
 }
