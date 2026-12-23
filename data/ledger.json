@@ -162,14 +162,14 @@
    "unit": "credit",
    "units_per_run": {
     "kind": "per_step",
-    "low_extra": 0,
+    "low_extra": 1,
     "high_extra": 1
    },
    "unit_rule": {
-    "text": "Each module action counts as one credit. The pages read do not say whether the trigger module counts, so the range runs from 5 to 6 credits per run.",
-    "quote": "Non-AI apps: 1 operation equals 1 credit.",
-    "url": "https://help.make.com/credits",
-    "date": "2026-12-20"
+    "text": "Each module action counts as one credit, and the trigger module counts one credit per run when it returns new data, so the fixed workflow uses 6 credits per run.",
+    "quote": "Trigger modules use 1 credit per run only when they return new data.",
+    "url": "https://help.make.com/how-features-use-credits",
+    "date": "2026-12-23"
    },
    "plans": [
     {
