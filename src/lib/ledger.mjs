@@ -19,34 +19,50 @@ export function unitsPerRun(vendor, steps) {
   throw new Error(`ledger: unknown units_per_run kind for ${vendor.id}`);
 }
 
-// Cost of one plan for `need` units a month under one billing view; { cost, tier } or { reason }.
+// Cost of one plan for `need` units a month under one billing view; { cost, tier, floor } or { reason }.
+// plan.extra: the vendor sells extra units at a published markup over the plan's own unit price (block, factor).
+// plan.extra_unpriced: the vendor sells extra units at a higher rate it does not publish. The cost shown is then
+// the next plan size, marked "up to": `floor` is the least a smaller size plus extras could cost.
 export function planCost(plan, need, billing) {
   const tiers = [...plan.tiers].sort((a, b) => a.units - b.units);
+  const cents = (n) => Math.round(n * 100) / 100;
+  const n = (x) => x.toLocaleString('en-US');
   const covering = tiers.find((t) => t.units >= need);
-  if (covering) {
-    const price = covering[billing];
-    if (price == null) return { reason: `${plan.plan}: ${billing} price at ${covering.units.toLocaleString('en-US')} units not read` };
-    return { cost: price, tier: `${plan.plan}, up to ${covering.units.toLocaleString('en-US')}` };
+  let best = covering && covering[billing] != null ? { cost: covering[billing], tier: `${plan.plan}, up to ${n(covering.units)}` } : null;
+  const below = tiers.filter((t) => t.units < need && t[billing] != null);
+  if (plan.extra) {
+    for (const t of below) {
+      const units = Math.ceil((need - t.units) / plan.extra.block) * plan.extra.block;
+      const cost = cents(t[billing] + units * (t[billing] / t.units) * plan.extra.factor);
+      if (!best || cost < best.cost) best = { cost, tier: `${plan.plan}, ${n(t.units)} included plus ${n(units)} extra` };
+    }
   }
+  if (best) {
+    const floors = plan.extra_unpriced ? below.map((t) => cents((t[billing] * need) / t.units)) : [];
+    return { ...best, floor: Math.min(best.cost, ...floors) };
+  }
+  if (covering) return { reason: `${plan.plan}: ${billing} price at ${n(covering.units)} units not read` };
   const top = tiers.at(-1);
   if (top.overage_per_unit != null && top[billing] != null) {
-    const over = need - top.units;
-    return { cost: Math.round((top[billing] + over * top.overage_per_unit) * 100) / 100, tier: `${plan.plan}, ${top.units.toLocaleString('en-US')} included plus overage` };
+    const cost = cents(top[billing] + (need - top.units) * top.overage_per_unit);
+    return { cost, floor: cost, tier: `${plan.plan}, ${n(top.units)} included plus overage` };
   }
   if (top[billing] == null) return { reason: `${plan.plan}: ${billing} price not read` };
-  return { reason: `${plan.plan}: more than ${top.units.toLocaleString('en-US')} units, overage rate not stated` };
+  return { reason: `${plan.plan}: more than ${n(top.units)} units, no extra-usage price` };
 }
 
 function cheapest(plans, need, billing) {
   let best = null;
+  let floor = Infinity;
   const reasons = [];
   // Self-hosted licences are not cloud prices (hosting cost is extra), so they never enter a cloud cost.
   for (const p of plans.filter((x) => (x.hosting ?? 'cloud') === 'cloud')) {
     const r = planCost(p, need, billing);
     if (r.cost == null) { reasons.push(r.reason); continue; }
+    floor = Math.min(floor, r.floor);
     if (!best || r.cost < best.cost) best = r;
   }
-  return best ? { ...best } : { reasons };
+  return best ? { ...best, floor } : { reasons };
 }
 
 // Cost of one vendor at `runs` workflow runs a month: { low, high, lowTier, highTier, computable, reasons }.
@@ -56,7 +72,7 @@ export function vendorCost(vendor, runs, billing, steps = ASSUMPTIONS.steps_per_
   const lo = cheapest(vendor.plans, runs * per.low, billing);
   const hi = cheapest(vendor.plans, runs * per.high, billing);
   if (lo.cost == null || hi.cost == null) return { low: null, high: null, computable: false, reasons: [...new Set([...(lo.reasons ?? []), ...(hi.reasons ?? [])])] };
-  return { low: lo.cost, high: hi.cost, lowTier: lo.tier, highTier: hi.tier, computable: true, reasons: [] };
+  return { low: lo.floor, high: hi.cost, lowTier: lo.tier, highTier: hi.tier, upTo: lo.floor < lo.cost || hi.floor < hi.cost, computable: true, reasons: [] };
 }
 
 // 'cheaper' only if same currency, both computable and a.high < b.low; otherwise 'similar' or 'not comparable'.
@@ -84,7 +100,7 @@ export const money = (n, cur) => {
   const dec = Number.isInteger(n) ? 0 : 2;
   return sym + n.toLocaleString('en-US', { minimumFractionDigits: dec, maximumFractionDigits: dec });
 };
-export const range = (c, cur) => (!c.computable ? 'not computable' : c.low === c.high ? money(c.low, cur) : `${money(c.low, cur)} to ${money(c.high, cur)}`);
+export const range = (c, cur) => (!c.computable ? 'not computable' : c.upTo ? `up to ${money(c.high, cur)}` : c.low === c.high ? money(c.low, cur) : `${money(c.low, cur)} to ${money(c.high, cur)}`);
 
 // Table for a page: one row per vendor, one cell per scenario and billing view.
 export function costTable(ledger = LEDGER, assumptions = ASSUMPTIONS) {

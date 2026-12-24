@@ -71,6 +71,7 @@ const ld = {
 
     <h2 id="cost">What each tool costs at three usage levels</h2>
     <p>Assumptions, printed once: {ASSUMPTIONS.notes.join(' ')}</p>
+    <p>Where a vendor sells extra usage at a published price, a smaller plan plus extras counts when it costs less. "Up to" means a smaller plan plus extras could cost less, at a rate the vendor does not publish.</p>
     {views.map((b) => (
       <>
         <h3>{ASSUMPTIONS.billing_labels[b][0].toUpperCase() + ASSUMPTIONS.billing_labels[b].slice(1)}</h3>
@@ -121,7 +122,7 @@ const ld = {
                   <td>{fmt(t.units)}</td>
                   <td>{t.monthly == null ? '—' : money(t.monthly, v.currency)}</td>
                   <td>{t.annual == null ? '—' : money(t.annual, v.currency)}</td>
-                  <td>{t.overage_per_unit == null ? 'not stated' : `${v.currency === 'EUR' ? '€' : '$'}${t.overage_per_unit} per unit`}</td>
+                  <td>{p.over_limit ?? (t.overage_per_unit == null ? 'not found on the pricing page' : `${v.currency === 'EUR' ? '€' : '$'}${t.overage_per_unit} per unit`)}</td>
                 </tr>
               )))}
             </tbody>
@@ -136,7 +137,8 @@ const ld = {
     ))}
 
     <h2 id="changes">Change log</h2>
-    <p>No changes yet. First read {longDate(allDates[0])}. When a price or limit changes, the old and new values are listed here with the date.</p>
+    <p>First read {longDate(allDates[0])}. No vendor price change recorded yet. When a price or limit changes, the old and new values are listed here with the date.</p>
+    <p>Our correction, December 24, 2026: we had missed Make's extra credits, n8n's 50,000-execution Pro size and Activepieces' annual prices. Make was shown at $16 and $99 (billed annually) for 2,000 and 20,000 runs, n8n as not computable at 20,000 runs, and Zapier's 200-run cost without "up to".</p>
 
     <h2 id="method">How we built this</h2>
     <p>We did not test these products ourselves. Every figure comes from the vendor's own pages, with the page and date next to it, and every cost is computed by code from those figures. See <a href="/how-we-review/">how we review</a> and <a href="/affiliate-disclosure/">how Liifu makes money</a>. Spotted a wrong price? Tell us on the <a href="/contact/">contact page</a>.</p>
