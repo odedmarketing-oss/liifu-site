@@ -1,0 +1,87 @@
+---
+import { checkTile } from '../lib/tilefrom.mjs';
+import Base from '../layouts/Base.astro';
+import Toc from '../components/Toc.astro';
+import Sources from '../components/Sources.astro';
+import { compare } from '../lib/ledger.mjs';
+import Finder from '../components/Finder.astro';
+import RunsTable from '../components/RunsTable.astro';
+import FactCards from '../components/FactCards.astro';
+import { ASSUMPTIONS } from '../lib/ledger.mjs';
+import { cardsFor, runs, views } from '../lib/cards.mjs';
+import { fmt, cost, show, vendor, checkedSpan, articleLd, longDate } from '../lib/versus.mjs';
+
+const IDS = ['make', 'zapier'];
+const span = checkedSpan(IDS);
+checkTile('/make-vs-zapier/', span.text);
+const published = '2026-12-28';
+const updated = span.lastIso > published ? span.lastIso : published;
+const RUNS = [200, 2000, 20000], STEPS = [1, 3, 5, 10];
+const VIEWS = [['annual', 'Billed annually (price per month)'], ['monthly', 'Billed monthly']];
+const verdict = (m, z) => { const r = compare(m, 'USD', z, 'USD'); return r === 'cheaper' ? 'Make costs less' : r === 'dearer' ? 'Zapier costs less' : r === 'similar' ? 'Similar' : 'Not comparable'; };
+const grid = VIEWS.map(([b, label]) => ({ b, label, rows: RUNS.flatMap((r) => STEPS.map((s) => { const m = cost('make', r, s, b), z = cost('zapier', r, s, b); return { r, s, m, z, v: verdict(m, z) }; })) }));
+const all = grid.flatMap((g) => g.rows);
+const count = (t) => all.filter((x) => x.v === t).length;
+const H1 = 'Make vs Zapier: what the same workflow costs on each';
+const url = 'https://liifu.com/make-vs-zapier/';
+const crumb = { '@type': 'ListItem', position: 3, name: 'Make vs Zapier', item: url };
+const TOC = [
+  { id: 'cards-h', text: 'Pick your monthly runs' },
+  { id: 'side', text: 'Compare the two side by side' },
+  { id: 'grid', text: 'How your workflow length changes it' },
+  { id: 'units', text: 'Why your two bills differ' },
+  { id: 'method', text: 'How we built this' },
+  { id: 'sources', text: 'Sources and change log' },
+];
+---
+<Base title="Make vs Zapier: Monthly Cost Compared | Liifu" description="Make and Zapier monthly cost for the same workflow at 200, 2,000 and 20,000 runs and 1 to 10 steps, from dated vendor prices.">
+  <script type="application/ld+json" slot="head" set:html={JSON.stringify(articleLd(H1, published, updated, crumb))} />
+  <article data-page-type="comparison">
+    <p class="crumbs"><a href="/">Liifu</a> / <a href="/software/">Software</a></p>
+    <h1>{H1}</h1>
+    <p class="byline">By <a href="/author/oded-vilner/">Oded Vilner</a> · Updated {longDate(updated)} · <strong>Researched, not tested</strong> · Prices checked {span.text}</p>
+    <p class="funding" data-boilerplate><strong>How this site is paid for:</strong> this page has no affiliate links today, so Liifu earns nothing if you sign up with either vendor. Vendors cannot pay to be listed or to move up. If that changes, a disclosure will appear here, above the first paid link.</p>
+
+    <section class="slip" aria-labelledby="quick">
+      <h2 id="quick">Quick answer</h2>
+      <p>Your monthly price for a {STEPS[2]}-step workflow, billed annually:</p>
+      <ul>
+        {RUNS.map((r) => <li><strong>{fmt(r)} runs:</strong> Make {show('make', cost('make', r, STEPS[2]))}, Zapier {show('zapier', cost('zapier', r, STEPS[2]))}.</li>)}
+      </ul>
+      <p>We compare {all.length} cases below ({STEPS.length} workflow lengths, {RUNS.length} volumes, {VIEWS.length} ways to pay): {[['Make costs less', 'Make comes out cheaper'], ['Zapier costs less', 'Zapier comes out cheaper'], ['Similar', 'the two cost about the same'], ['Not comparable', 'one price cannot be computed']].filter(([k]) => count(k)).map(([k, t]) => `${t} in ${count(k)}`).join(', ')}. A lower price does not mean a better tool for you: features, limits and support differ.</p>
+    </section>
+
+    <Toc items={TOC} />
+
+    <Finder runs={runs} views={views} viewLabels={ASSUMPTIONS.billing_labels} defaultRuns={runs[1]} defaultView="annual" cards={cardsFor(IDS)}>
+      <p class="note">These cards price {ASSUMPTIONS.workflow}. "Up to" means a smaller plan plus extra usage could cost you less, at a rate the vendor does not publish.</p>
+    </Finder>
+
+    <section aria-labelledby="side">
+      <h2 id="side">Compare the two side by side</h2>
+      <RunsTable ids={IDS} />
+    </section>
+
+    <section aria-labelledby="grid">
+      <h2 id="grid">How your workflow length changes it</h2>
+      <p>A step is one app action after the trigger. Billed annually, price per month; open the monthly list if you pay by the month.</p>
+      {grid.map((g) => {
+        const items = RUNS.map((r) => ({ name: `${fmt(r)} runs a month`, facts: g.rows.filter((x) => x.r === r).map((x) => ({ label: `${x.s} ${x.s === 1 ? 'step' : 'steps'}`, value: `Make ${show('make', x.m)}, Zapier ${show('zapier', x.z)}. ${x.v}.` })) }));
+        return g.b === 'annual' ? <FactCards items={items} /> : <details class="big"><summary>{g.label}</summary><FactCards items={items} /></details>;
+      })}
+    </section>
+
+    <section aria-labelledby="units">
+      <h2 id="units">Why your two bills differ</h2>
+      <p>Zapier counts a task for each app action. Make counts a credit for each module action and one more for the trigger. So one run of your {STEPS[2]}-step workflow uses {STEPS[2]} Zapier tasks or {STEPS[2] + 1} Make credits. The units are not priced the same, so counting units alone does not tell you which bill is lower.</p>
+      <p>Zapier's Free plan runs two-step Zaps only (one trigger and one action), so for longer workflows your estimate starts at a paid plan. Make sells extra credits on paid plans at {Math.round((vendor('make').plans.find((p) => p.extra).extra.factor - 1) * 100)}% above the plan's price per credit. You can see every plan and size we recorded in the <a href="/zapier-alternatives/#ledger">price ledger</a>.</p>
+    </section>
+
+    <section class="method" data-boilerplate aria-labelledby="method">
+      <h2 id="method">How we built this</h2>
+      <p>We did not test these products ourselves. Each cost is computed by code from the vendor's published prices and counting rule: the cheapest way we can price to cover the runs. One tool is called cheaper only when its whole range is below the other's. Taxes and feature differences are not counted. See <a href="/how-we-review/">how we review</a>, or enter your own numbers in the <a href="/workflow-automation-cost/">cost calculator</a>.</p>
+    </section>
+
+    <Sources ids={IDS} />
+  </article>
+</Base>
