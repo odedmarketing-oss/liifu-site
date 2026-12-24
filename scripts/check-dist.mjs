@@ -46,6 +46,32 @@ for (const [path, html] of pages) {
     else if (canon !== `https://liifu.com${path}`) fail(path, `canonical mismatch: ${canon}`);
   }
   if (isProd && !is404 && /noindex/.test(robots)) fail(path, 'noindex on a production page');
+  // Link-preview tags (C1, Plan 213ip-30; Ahrefs 'Open Graph tags missing' / 'X (Twitter) card missing'): every page but
+  // the 404 carries og:title, og:description, og:url (= its canonical), og:type, og:image and twitter:card.
+  if (!is404) {
+    const og = (k) => (html.match(new RegExp(`<meta property="og:${k}" content="([^"]*)"`)) || [])[1];
+    for (const k of ['title', 'description', 'url', 'type', 'image']) if (!og(k)) fail(path, `missing og:${k}`);
+    if (og('url') && canon && og('url') !== canon) fail(path, `og:url ${og('url')} differs from the canonical`);
+    if (!/<meta name="twitter:card" content="[^"]+"/.test(html)) fail(path, 'missing twitter:card');
+    // og:type matches the page (polish, Plan 213ip-32): author byline = article; author page = profile; else website.
+    const isArticle = /class="byline"[^>]*>[^<]*By <a href="\/author\//.test(html);
+    const wantType = isArticle ? 'article' : path.startsWith('/author/') ? 'profile' : 'website';
+    if (og('type') && og('type') !== wantType) fail(path, `og:type "${og('type')}" should be "${wantType}"`);
+    // og:image is a site file of at least 200x200 px when it is a PNG (X summary card minimum 144x144; Facebook prefers 200x200).
+    const img = og('image');
+    if (img && img.startsWith('https://liifu.com/')) {
+      const f = join(DIST, new URL(img).pathname);
+      if (!existsSync(f)) fail(path, `og:image file not in the build: ${img}`);
+      else if (/\.png$/i.test(f)) {
+        const b = readFileSync(f);
+        const w = b.readUInt32BE(16), h = b.readUInt32BE(20);
+        if (w < 200 || h < 200) fail(path, `og:image ${w}x${h} px (needs at least 200x200)`);
+      }
+    }
+  } else if (/<meta property="og:/.test(html)) fail(path, '404 page carries Open Graph tags');
+  // A page with an author byline ('By <a href="/author/...">') is an article: it carries Article JSON-LD
+  // (C1, Plan 213ip-30; Ahrefs 'Article schema missing').
+  if (/class="byline"[^>]*>[^<]*By <a href="\/author\//.test(html) && !/"@type":"Article"/.test(html.replace(/\s/g, ''))) fail(path, 'author byline but no Article JSON-LD');
   if (!isProd && !/noindex/.test(robots)) fail(path, 'preview build must be noindex');
 
   if (BANNED.test(html) && !/data-track="tested"/.test(html)) fail(path, 'experience phrase on a page not marked data-track="tested"');
@@ -133,6 +159,16 @@ for (const [path, html] of pages) {
     if (text.length > textHost.length && text.endsWith('/')) fail(path, `link text ends with a slash: ${text}`);
   }
 
+  // Internal links that would redirect (C1, Plan 213ip-30; Ahrefs '3XX redirect'): http://, www., or a page path
+  // without its trailing slash. Write the final address: https://liifu.com/<path>/ or a /<path>/ link.
+  for (const m of html.matchAll(/<a\s[^>]*href="((?:https?:)?\/\/(?:www\.)?liifu\.com[^"]*)"/g)) {
+    const u = m[1].replace(/&amp;/g, '&');
+    let url; try { url = new URL(u, 'https://liifu.com'); } catch { continue; }
+    const pth = url.pathname;
+    const fileLike = /\.[a-z0-9]{2,5}$/i.test(pth);
+    if (!u.startsWith('https://liifu.com')) fail(path, `internal link points at a redirect (http or www): ${u}`);
+    else if (!fileLike && !pth.endsWith('/')) fail(path, `internal link without trailing slash (redirects): ${u}`);
+  }
   // internal links must resolve to a built page
   for (const m of html.matchAll(/<a\s[^>]*href="(\/[^"#?]*)"/g)) {
     const target = m[1];
