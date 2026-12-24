@@ -110,8 +110,8 @@ for (const path of pages) {
       if (size.interact && await page.locator('.cmp').count()) {
         const columns = () => page.evaluate(() => [...document.querySelectorAll('.cmp thead th[data-col]')].filter((e) => getComputedStyle(e).display !== 'none').length);
         const before = await columns();
-        await page.locator('.cmp-pick input[data-name]:not(:checked) + label').first().click();
-        check(await columns() === before + 1, where, `compare: ticking a tool did not add a column (${before} before)`);
+        await page.locator('.cmp-pick input[data-name]:checked + label').first().click();
+        check(await columns() === before - 1, where, `compare: unticking a tool did not remove its column (${before} before)`);
       }
       if (size.shot) {
         await page.evaluate(() => window.scrollTo(0, 0));

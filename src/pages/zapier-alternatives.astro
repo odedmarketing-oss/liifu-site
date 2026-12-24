@@ -37,10 +37,10 @@ const cardBy = (row) => Object.fromEntries(runs.flatMap((r, i) => views.map((b) 
   const sorted = [...rows].sort((a, c) => { const A = rank(a), C = rank(c); return A[0] - C[0] || A[1] - C[1] || A[2] - C[2]; });
   return [`${r}-${b}`, {
     order: sorted.indexOf(row),
-    ribbon: lowest ? 'Lowest dollar price' : null,
+    ribbon: lowest ? 'Lowest dollar price we could compute' : null,
     computable: x.computable,
     amount: range(x, row.vendor.currency),
-    suffix: x.computable ? `a month at ${fmt(r)} runs` : `at ${fmt(r)} runs`,
+    suffix: x.computable ? `a month at ${fmt(r)} runs, billed ${b === 'annual' ? 'annually' : 'monthly'}` : `at ${fmt(r)} runs, billed ${b === 'annual' ? 'annually' : 'monthly'}`,
     how: x.computable ? `Plan: ${tierText(x)}` : x.reasons.join('; '),
   }];
 })));
@@ -51,8 +51,9 @@ const cards = rows.map((row) => {
     id: v.id, name: v.name, by: cardBy(row),
     url: v.plans[0]?.sources[0]?.url ?? v.unit_rule.url,
     facts: [
-      { label: 'Counts', text: `${v.unit}s` },
-      { label: 'Free plan', text: free ? `${fmt(free.units)} ${v.unit}s a month` : 'not read' },
+      ...(v.not_computable_reason ? [] : [{ label: 'Counts', text: `${v.unit}s` }]),
+      // only when the ledger has a free cloud plan row; nothing is said about tools without one
+      ...(free ? [{ label: 'Free plan', text: `${fmt(free.units)} ${v.unit}s a month` }] : []),
       { label: 'Currency', text: v.currency === 'EUR' ? 'euros, not converted' : 'US dollars' },
     ],
   };
@@ -100,7 +101,7 @@ const ld = {
           <li><strong>{fmt(q.runs)} runs a month:</strong> billed annually, {q.by.annual.length ? q.by.annual.join(' and ') : 'not computable'}; billed monthly, {q.by.monthly.length ? q.by.monthly.join(' and ') : 'not computable'}.</li>
         ))}
       </ul>
-      <p>The ranges and the plan behind each one are in the tables below. A tool with a price we did not read is left out of that comparison and shows as not computable. Euro prices (n8n) are never converted, so n8n is never ranked against the dollar tools. Lower price is not the same as better: plans differ in features, limits and support.</p>
+      <p>The plan behind each price is in the cards and the comparison below. A tool with a price we did not read is left out of that comparison and shows as not computable. Euro prices (n8n) are never converted, so n8n is never ranked against the dollar tools. Lower price is not the same as better: plans differ in features, limits and support.</p>
     </section>
 
     <Finder runs={runs} views={views} viewLabels={ASSUMPTIONS.billing_labels} defaultRuns={runs[1]} defaultView="annual" cards={cards}>
@@ -109,7 +110,7 @@ const ld = {
 
     <h2 id="cost">Compare the tools side by side</h2>
     <p>Assumptions, printed once: {ASSUMPTIONS.notes.join(' ')}</p>
-    <Compare id="compare" legend="Tools to compare">
+    <Compare id="compare" legend="Tools to compare" pick={rows.length}>
       <table>
         <thead><tr><th scope="col">Tool</th>{views.flatMap((b) => runs.map((r) => <th scope="col">{fmt(r)} runs, {b} billing</th>))}<th scope="col">Counts</th></tr></thead>
         <tbody>
