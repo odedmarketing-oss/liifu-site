@@ -862,3 +862,14 @@ html { scroll-padding-bottom: max(40vh, 16rem); }
 .lfinder:has(#r20000:checked):has(#b-monthly:checked) [data-k='2000-annual'] { display: none; }
 .lfinder:has(#r20000:checked):has(#b-monthly:checked) .price[data-k='20000-monthly'], .lfinder:has(#r20000:checked):has(#b-monthly:checked) .ribbon-slot .ribbon[data-k='20000-monthly'] { display: block; }
 .lfinder:has(#r20000:checked):has(#b-monthly:checked) .cards > .card { order: var(--o20000-monthly); }
+
+/* Fact cards (playbook 7.7): text lists as cards, one column on a phone, two from 54rem; no sideways scroll */
+.cards.fcards { max-width: none; }
+.fcards > .card { display: block; grid-row: auto; margin: 0; }
+.fcards .card-name { margin-bottom: 0.3rem; }
+.fcards .fsub { margin: 0 0 0.6rem; }
+.fcards dl { margin: 0; max-width: none; }
+.fcards dl > div { padding: 0.5rem 0; border-top: 1px solid var(--line); }
+.fcards dt { font-family: var(--sans); font-size: 0.8rem; font-weight: 650; color: var(--ink-soft); }
+.fcards dd { margin: 0.15rem 0 0; font-size: 1.02rem; line-height: 1.45; }
+.fcards .muted { margin: 0.6rem 0 0; font-size: 0.95rem; }

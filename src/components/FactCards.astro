@@ -1,0 +1,19 @@
+---
+// One card per row for text-heavy lists (playbook 7.7): the same words a table would hold, without sideways scrolling.
+// items: [{ name, sub?, facts: [{ label, value?, quote? }], note? }]; every word is handed in by the page.
+const { items } = Astro.props;
+---
+<ul class="cards fcards">
+  {items.map((c) => (
+    <li class="card">
+      <p class="card-name">{c.name}</p>
+      {c.sub && <p class="fsub">{c.sub}</p>}
+      <dl>
+        {c.facts.map((f) => (
+          <div><dt>{f.label}</dt><dd>{f.quote ? <q>{f.quote}</q> : f.value}</dd></div>
+        ))}
+      </dl>
+      {c.note && <p class="muted">{c.note}</p>}
+    </li>
+  ))}
+</ul>

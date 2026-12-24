@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import FactCards from '../components/FactCards.astro';
 import { COMPANIES, counts, priceSummary, usd, MIN_COMPANIES } from '../lib/companies.mjs';
 
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
@@ -55,20 +56,12 @@ const ld = {
     </section>
 
     <h2 id="companies">What each company states</h2>
-    <div class="table-wrap"><table>
-      <thead><tr><th scope="col">Company</th><th scope="col">Says it builds</th><th scope="col">Cost on the page</th><th scope="col">Tools it names</th><th scope="col">How it delivers</th></tr></thead>
-      <tbody>
-        {cs.map((c) => (
-          <tr>
-            <th scope="row">{c.name}</th>
-            <td>{c.builds ? <q>{c.builds.quote}</q> : 'not stated'}</td>
-            <td>{c.price?.rows?.length ? c.price.rows.map((r) => <>{r.label}: <strong>{usd(r.low)} to {usd(r.high)}</strong><br /></>) : c.price?.text ? 'A range in words, no figures' : 'not stated'}</td>
-            <td>{c.stack ? c.stack.terms.join(', ') : 'not stated'}</td>
-            <td>{c.steps ? <q>{c.steps.quote}</q> : 'not stated'}</td>
-          </tr>
-        ))}
-      </tbody>
-    </table></div>
+    <FactCards items={cs.map((c) => ({ name: c.name, facts: [
+      { label: 'Says it builds', quote: c.builds?.quote, value: 'not stated' },
+      { label: 'Cost on the page', value: c.price?.rows?.length ? c.price.rows.map((r) => `${r.label}: ${usd(r.low)} to ${usd(r.high)}`).join('; ') : c.price?.text ? 'A range in words, no figures' : 'not stated' },
+      { label: 'Tools it names', value: c.stack ? c.stack.terms.join(', ') : 'not stated' },
+      { label: 'How it delivers', quote: c.steps?.quote, value: 'not stated' },
+    ] }))} />
     <p>"Not stated" means the page text we read did not say it. It does not mean the company has no such thing.</p>
 
     <h2 id="questions">Questions to ask before you hire</h2>
