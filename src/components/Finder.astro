@@ -1,0 +1,43 @@
+---
+// Usage picker + one card per tool (Liifu's own, playbook 7.7; layout classes shared with Site A's cards).
+// Works without JavaScript: radio buttons + CSS :has() choose the price shown and the card order (site.css).
+// Every word and number on a card is handed in by the page from the ledger; nothing is typed here.
+const { runs, views, viewLabels, defaultRuns, defaultView, cards } = Astro.props;
+const fmt = (n) => n.toLocaleString('en-US');
+const keys = runs.flatMap((r) => views.map((b) => `${r}-${b}`));
+---
+<section class="finder lfinder" aria-labelledby="cards-h">
+  <h2 id="cards-h">Pick your monthly runs</h2>
+  <form class="picker" id="picker" onsubmit="return false">
+    <fieldset class="seg">
+      <legend>Workflow runs a month</legend>
+      {runs.map((r) => <Fragment><input type="radio" name="runs" id={`r${r}`} value={r} checked={r === defaultRuns} /><label for={`r${r}`}>{fmt(r)}</label></Fragment>)}
+    </fieldset>
+    <fieldset class="seg">
+      <legend>Billing</legend>
+      {views.map((b) => <Fragment><input type="radio" name="billing" id={`b-${b}`} value={b} checked={b === defaultView} /><label for={`b-${b}`}>{viewLabels[b]}</label></Fragment>)}
+    </fieldset>
+  </form>
+  <ol class="cards cards-6">
+    {cards.map((c) => (
+      <li class="card" data-vendor={c.id} style={keys.map((k) => `--o${k}:${c.by[k].order}`).join(';')}>
+        <div class="ribbon-slot">{keys.map((k) => c.by[k].ribbon && <p class="ribbon" data-k={k}>{c.by[k].ribbon}</p>)}</div>
+        <div class="card-head"><p class="card-name">{c.name}</p></div>
+        <div class="price-slot">
+          {keys.map((k) => (
+            <div class="price" data-k={k}>
+              <p class={`amount${c.by[k].computable ? '' : ' amount-none'}`}>{c.by[k].amount}<span> {c.by[k].suffix}</span></p>
+              <p class="how">{c.by[k].how}</p>
+            </div>
+          ))}
+        </div>
+        <div class="suits-none"></div>
+        <ul class="chipfacts">
+          {c.facts.map((f) => <li data-s="info"><b>{f.label}</b><span>{f.text}</span></li>)}
+        </ul>
+        <div class="card-act"><p class="card-links"><a class="btn btn-quiet" href={c.url} rel="nofollow" aria-label={`${c.name} pricing page`}>Pricing page</a></p></div>
+      </li>
+    ))}
+  </ol>
+  <slot />
+</section>

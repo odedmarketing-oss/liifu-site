@@ -1,5 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
+import Finder from '../components/Finder.astro';
+import Compare from '../components/Compare.astro';
 import { LEDGER, ASSUMPTIONS, costTable, range, money, lowestGroup } from '../lib/ledger.mjs';
 
 const rows = costTable();
@@ -23,6 +25,39 @@ const quick = runs.map((r, i) => ({
     return [b, names.map((n) => { const row = rows.find((x) => x.vendor.name === n); return `${n} (${range(row.cells[i][b], 'USD')})`; })];
   })),
 }));
+
+// Cards: per tool and picker choice, the price, how it adds up, and its place in cost order. Dollar tools come
+// first by cost, then euro prices (never ranked against dollars), then tools with no computable price.
+const tierText = (x) => (x.lowTier === x.highTier ? x.lowTier : `${x.lowTier} to ${x.highTier}`);
+const cardBy = (row) => Object.fromEntries(runs.flatMap((r, i) => views.map((b) => {
+  const x = row.cells[i][b];
+  const group = (cur) => rows.filter((o) => o.vendor.currency === cur).map((o) => ({ name: o.vendor.name, currency: cur, cost: o.cells[i][b] }));
+  const lowest = row.vendor.currency === 'USD' && (lowestGroup(group('USD')).USD ?? []).includes(row.vendor.name);
+  const rank = (o) => { const c = o.cells[i][b]; return [!c.computable ? 2 : o.vendor.currency === 'USD' ? 0 : 1, c.computable ? c.high : 0, c.computable ? c.low : 0]; };
+  const sorted = [...rows].sort((a, c) => { const A = rank(a), C = rank(c); return A[0] - C[0] || A[1] - C[1] || A[2] - C[2]; });
+  return [`${r}-${b}`, {
+    order: sorted.indexOf(row),
+    ribbon: lowest ? 'Lowest dollar price we could compute' : null,
+    computable: x.computable,
+    amount: range(x, row.vendor.currency),
+    suffix: x.computable ? `a month at ${fmt(r)} runs, billed ${b === 'annual' ? 'annually' : 'monthly'}` : `at ${fmt(r)} runs, billed ${b === 'annual' ? 'annually' : 'monthly'}`,
+    how: x.computable ? `Plan: ${tierText(x)}` : x.reasons.join('; '),
+  }];
+})));
+const cards = rows.map((row) => {
+  const v = row.vendor;
+  const free = v.plans.find((p) => p.plan === 'Free')?.tiers[0];
+  return {
+    id: v.id, name: v.name, by: cardBy(row),
+    url: v.plans[0]?.sources[0]?.url ?? v.unit_rule.url,
+    facts: [
+      ...(v.not_computable_reason ? [] : [{ label: 'Counts', text: `${v.unit}s` }]),
+      // only when the ledger has a free cloud plan row; nothing is said about tools without one
+      ...(free ? [{ label: 'Free plan', text: `${fmt(free.units)} ${v.unit}s a month` }] : []),
+      { label: 'Currency', text: v.currency === 'EUR' ? 'euros, not converted' : 'US dollars' },
+    ],
+  };
+});
 
 const url = 'https://liifu.com/zapier-alternatives/';
 const ld = {
@@ -66,35 +101,32 @@ const ld = {
           <li><strong>{fmt(q.runs)} runs a month:</strong> billed annually, {q.by.annual.length ? q.by.annual.join(' and ') : 'not computable'}; billed monthly, {q.by.monthly.length ? q.by.monthly.join(' and ') : 'not computable'}.</li>
         ))}
       </ul>
-      <p>The ranges and the plan behind each one are in the tables below. A tool with a price we did not read is left out of that comparison and shows as not computable. Euro prices (n8n) are never converted, so n8n is never ranked against the dollar tools. Lower price is not the same as better: plans differ in features, limits and support.</p>
+      <p>The plan behind each price is in the cards and the comparison below. A tool with a price we did not read is left out of that comparison and shows as not computable. Euro prices (n8n) are never converted, so n8n is never ranked against the dollar tools. Lower price is not the same as better: plans differ in features, limits and support.</p>
     </section>
 
-    <h2 id="cost">What each tool costs at three usage levels</h2>
+    <Finder runs={runs} views={views} viewLabels={ASSUMPTIONS.billing_labels} defaultRuns={runs[1]} defaultView="annual" cards={cards}>
+      <p class="note">Where a vendor sells extra usage at a published price, a smaller plan plus extras counts when it costs less. "Up to" means a smaller plan plus extras could cost less, at a rate the vendor does not publish.</p>
+    </Finder>
+
+    <h2 id="cost">Compare the tools side by side</h2>
     <p>Assumptions, printed once: {ASSUMPTIONS.notes.join(' ')}</p>
-    <p>Where a vendor sells extra usage at a published price, a smaller plan plus extras counts when it costs less. "Up to" means a smaller plan plus extras could cost less, at a rate the vendor does not publish.</p>
-    {views.map((b) => (
-      <>
-        <h3>{ASSUMPTIONS.billing_labels[b][0].toUpperCase() + ASSUMPTIONS.billing_labels[b].slice(1)}</h3>
-        <div class="table-wrap"><table>
-          <thead><tr><th scope="col">Tool</th>{runs.map((r) => <th scope="col">{fmt(r)} runs a month</th>)}</tr></thead>
-          <tbody>
-            {rows.map((row) => (
-              <tr>
-                <th scope="row">{row.vendor.name}<br /><span class="muted">{row.vendor.currency}</span></th>
-                {row.cells.map((c) => {
-                  const x = c[b];
-                  return (
-                    <td>
-                      {x.computable ? <><strong>{range(x, row.vendor.currency)}</strong><br /><span class="muted">{x.lowTier === x.highTier ? x.lowTier : `${x.lowTier} to ${x.highTier}`}</span></> : <><strong>not computable</strong><br /><span class="muted">{x.reasons.join('; ')}</span></>}
-                    </td>
-                  );
-                })}
-              </tr>
-            ))}
-          </tbody>
-        </table></div>
-      </>
-    ))}
+    <Compare id="compare" legend="Tools to compare" pick={rows.length}>
+      <table>
+        <thead><tr><th scope="col">Tool</th>{views.flatMap((b) => runs.map((r) => <th scope="col">{fmt(r)} runs a month, {ASSUMPTIONS.billing_labels[b]}</th>))}<th scope="col">Counts</th></tr></thead>
+        <tbody>
+          {rows.map((row) => (
+            <tr>
+              <th scope="row">{row.vendor.name}</th>
+              {views.flatMap((b) => row.cells.map((c) => {
+                const x = c[b];
+                return <td>{x.computable ? <Fragment><strong>{range(x, row.vendor.currency)}</strong><span class="sub">{tierText(x)}</span></Fragment> : <Fragment><strong>not computable</strong><span class="sub">{x.reasons.join('; ')}</span></Fragment>}</td>;
+              }))}
+              <td>{row.vendor.unit}s</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </Compare>
     <p class="note">n8n Business is a self-hosted licence and is left out of the cloud figures, because hosting costs extra. Self-hosting any of these tools adds server and upkeep costs that are not in this table.</p>
 
     <h2 id="units">What each tool counts as one unit of usage</h2>

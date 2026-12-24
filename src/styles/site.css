@@ -837,3 +837,28 @@ article:has(#c30:checked) .tiles .from[data-c='30'], article:has(#c200:checked) 
 
 /* Keyboard focus: the browser scrolls a focused control up to this far from the bottom edge, clear of the consent box while it is open and of the last screen edge after it closes. WCAG 2.4.11; accessibility scan 2026-12-21 (Plan 213ip-116) and 2026-12-22. */
 html { scroll-padding-bottom: max(40vh, 16rem); }
+
+/* Liifu usage picker + cards (playbook 7.7): the radio pair picks the price, ribbon and card order.
+   A browser without :has() shows the 2,000-runs annual figures. */
+.lfinder .cards > .card { order: var(--o2000-annual); }
+.lfinder .price[data-k], .lfinder .ribbon[data-k] { display: none; }
+.lfinder .price[data-k='2000-annual'] { display: block; }
+.lfinder .ribbon-slot .ribbon[data-k='2000-annual'] { display: block; }
+.lfinder .how { margin: 0.3rem 0 0.9rem; font-family: var(--sans); font-size: 0.86rem; color: var(--ink-soft); }
+.lfinder:has(#r200:checked):has(#b-annual:checked) [data-k='2000-annual'] { display: none; }
+.lfinder:has(#r200:checked):has(#b-annual:checked) .price[data-k='200-annual'], .lfinder:has(#r200:checked):has(#b-annual:checked) .ribbon-slot .ribbon[data-k='200-annual'] { display: block; }
+.lfinder:has(#r200:checked):has(#b-annual:checked) .cards > .card { order: var(--o200-annual); }
+.lfinder:has(#r200:checked):has(#b-monthly:checked) [data-k='2000-annual'] { display: none; }
+.lfinder:has(#r200:checked):has(#b-monthly:checked) .price[data-k='200-monthly'], .lfinder:has(#r200:checked):has(#b-monthly:checked) .ribbon-slot .ribbon[data-k='200-monthly'] { display: block; }
+.lfinder:has(#r200:checked):has(#b-monthly:checked) .cards > .card { order: var(--o200-monthly); }
+.lfinder:has(#r2000:checked):has(#b-annual:checked) .price[data-k='2000-annual'], .lfinder:has(#r2000:checked):has(#b-annual:checked) .ribbon-slot .ribbon[data-k='2000-annual'] { display: block; }
+.lfinder:has(#r2000:checked):has(#b-annual:checked) .cards > .card { order: var(--o2000-annual); }
+.lfinder:has(#r2000:checked):has(#b-monthly:checked) [data-k='2000-annual'] { display: none; }
+.lfinder:has(#r2000:checked):has(#b-monthly:checked) .price[data-k='2000-monthly'], .lfinder:has(#r2000:checked):has(#b-monthly:checked) .ribbon-slot .ribbon[data-k='2000-monthly'] { display: block; }
+.lfinder:has(#r2000:checked):has(#b-monthly:checked) .cards > .card { order: var(--o2000-monthly); }
+.lfinder:has(#r20000:checked):has(#b-annual:checked) [data-k='2000-annual'] { display: none; }
+.lfinder:has(#r20000:checked):has(#b-annual:checked) .price[data-k='20000-annual'], .lfinder:has(#r20000:checked):has(#b-annual:checked) .ribbon-slot .ribbon[data-k='20000-annual'] { display: block; }
+.lfinder:has(#r20000:checked):has(#b-annual:checked) .cards > .card { order: var(--o20000-annual); }
+.lfinder:has(#r20000:checked):has(#b-monthly:checked) [data-k='2000-annual'] { display: none; }
+.lfinder:has(#r20000:checked):has(#b-monthly:checked) .price[data-k='20000-monthly'], .lfinder:has(#r20000:checked):has(#b-monthly:checked) .ribbon-slot .ribbon[data-k='20000-monthly'] { display: block; }
+.lfinder:has(#r20000:checked):has(#b-monthly:checked) .cards > .card { order: var(--o20000-monthly); }
