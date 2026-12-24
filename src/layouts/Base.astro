@@ -19,6 +19,9 @@ const NAV = [
   ['/contact/', 'Contact'],
 ];
 const here = Astro.url.pathname;
+// og:type (copied from Site A, Plan 213ip-32): author page = profile; pages with an author byline = article; else website.
+const ARTICLES = new Set(['/zapier-alternatives/', '/ai-automation-consultant/', '/ai-agent-development-companies/']);
+const ogType = here.startsWith('/author/') ? 'profile' : ARTICLES.has(here) ? 'article' : 'website';
 const GA4_ID = 'G-BGCN8HS4P9'; // Liifu GA4 property 571316896, web stream liifu.com (Plan 2026-12-22 ga4-property-created); not a secret
 // Own-visit marker (copied default, Site A Plan 213ip-74; this comment stays out of the built HTML): our own browsers carry the
 // first-party cookie pf_internal=1 so our visits are not counted. Opening any page with ?pf_internal=1 sets it (400 days);
@@ -71,7 +74,7 @@ const GA4_ID = 'G-BGCN8HS4P9'; // Liifu GA4 property 571316896, web stream liifu
     <link rel="icon" href="/icon-192.png" type="image/png" sizes="192x192" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <meta property="og:site_name" content="Liifu" />
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content={ogType} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
