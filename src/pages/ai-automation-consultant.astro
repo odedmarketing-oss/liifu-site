@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import Toc from '../components/Toc.astro';
 import FactCards from '../components/FactCards.astro';
 import { CONSULTANTS, MODELS, modelStats, priceText, usd, MIN_PROVIDERS } from '../lib/consultants.mjs';
 
@@ -41,6 +42,11 @@ const ld = {
     },
   ],
 };
+const TOC = [
+  { id: 'prices', text: 'What each provider publishes' },
+  { id: 'sources', text: 'Sources and quotes' },
+  { id: 'method', text: 'How we chose providers' },
+];
 ---
 <Base title="AI automation consultant cost, as published | Liifu" description="What AI and workflow automation consultants publish for their own prices: hourly, fixed-price projects and monthly plans, with source and date.">
   <script type="application/ld+json" slot="head" set:html={JSON.stringify(ld)} />
@@ -60,6 +66,8 @@ const ld = {
       </ul>
       <p>This is a small sample found by search, not a survey of the market, and the prices are what providers say they charge, not what clients paid.</p>
     </section>
+
+    <Toc items={TOC} />
 
     <h2 id="prices">What each provider publishes</h2>
     {stats.map((m) => (

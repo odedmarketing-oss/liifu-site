@@ -883,3 +883,8 @@ html { scroll-padding-bottom: max(40vh, 16rem); }
 .fcards dt { font-family: var(--sans); font-size: 0.8rem; font-weight: 650; color: var(--ink-soft); }
 .fcards dd { margin: 0.15rem 0 0; font-size: 1.02rem; line-height: 1.45; }
 .fcards .muted { margin: 0.6rem 0 0; font-size: 0.95rem; }
+
+/* Liifu home answer box: the same switch as Site A's, keyed on workflow runs */
+article:has(#h200) .answer [data-c] { display: none; }
+article:has(#h200:checked) .answer [data-c='200'], article:has(#h2000:checked) .answer [data-c='2000'], article:has(#h20000:checked) .answer [data-c='20000'], article:has(#hx:checked) .answer [data-c='x'] { display: block; }
+.seg:has(#hx:checked) input.cnum { display: inline-block; }

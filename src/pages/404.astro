@@ -12,14 +12,20 @@ const PAGES = [
 // The build stops if a page with a byline is missing from this list.
 const missing = articlesFrom(import.meta.glob('./*.astro', { query: '?raw', import: 'default', eager: true })).filter((a) => !PAGES.some(([href]) => href === a.href));
 if (missing.length) throw new Error(`404 page list misses ${missing.map((a) => a.href).join(', ')}`);
+const FILTER = `(function(){var i=document.getElementById('q'),l=document.getElementById('pages'),m=document.getElementById('none');if(!i||!l)return;
+i.addEventListener('input',function(){var q=i.value.trim().toLowerCase(),n=0;[].forEach.call(l.children,function(li){var hit=!q||li.textContent.toLowerCase().indexOf(q)!==-1;li.hidden=!hit;if(hit)n++;});m.hidden=n!==0;});})();`;
 ---
 <Base title="Page not found | Liifu" description="This page does not exist." noindex={true}>
-  <article data-dup-exempt>
+  <article class="notfound" data-dup-exempt>
     <h1>Page not found</h1>
-    <p class="lede">There is no page at this address.</p>
-    <p><a href="/">Go to the home page</a>, or pick a page:</p>
-    <ul>
+    <p class="lede">There is no page at this address. Search this list, or pick a page.</p>
+    <form role="search" onsubmit="return false">
+      <p><label for="q">Search pages</label> <input id="q" type="search" autocomplete="off" /></p>
+    </form>
+    <ul class="directory" id="pages">
       {PAGES.map(([href, label]) => <li><a href={href}>{label}</a></li>)}
     </ul>
+    <p id="none" hidden>No page title matches that search. <a href="/">Go to the home page</a>.</p>
   </article>
+  <script is:inline set:html={FILTER} />
 </Base>
