@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import Toc from '../components/Toc.astro';
 import FactCards from '../components/FactCards.astro';
 import { COMPANIES, counts, priceSummary, usd, MIN_COMPANIES } from '../lib/companies.mjs';
 
@@ -40,6 +41,12 @@ const ld = {
     },
   ],
 };
+const TOC = [
+  { id: 'companies', text: 'What each company states' },
+  { id: 'questions', text: 'Questions to ask before you hire' },
+  { id: 'sources', text: 'Sources and quotes' },
+  { id: 'method', text: 'How we chose companies' },
+];
 ---
 <Base title="AI agent development companies: what they state | Liifu" description="What eight AI agent development companies say on their own pages: what they build, any price, tools named and delivery. Dated, with quotes.">
   <script type="application/ld+json" slot="head" set:html={JSON.stringify(ld)} />
@@ -54,6 +61,8 @@ const ld = {
       <p>We read the own service pages of {n.total} companies that sell AI agent development. {n.statePrice} of {n.total} state a cost on the page, and {n.numericPrice} of those gives dollar figures. {n.nameStack} of {n.total} name the tools or platforms they build on. {n.total - n.statePrice} state no cost, so for most of them you must ask for a quote.</p>
       <p>{ps.computable ? `Starting prices run from ${usd(ps.lowest)} to ${usd(ps.highest)} across ${ps.companies} companies.` : `We show no price range across companies: ${ps.reason}.`} This is a small sample found by search, not a survey of the market.</p>
     </section>
+
+    <Toc items={TOC} />
 
     <h2 id="companies">What each company states</h2>
     <FactCards items={cs.map((c) => ({ name: c.name, facts: [

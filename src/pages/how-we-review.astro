@@ -1,15 +1,36 @@
 ---
 import Base from '../layouts/Base.astro';
+const url = 'https://liifu.com/how-we-review/';
+const ld = [
+  { '@context': 'https://schema.org', '@type': 'Article', headline: 'How we review', author: { '@type': 'Person', name: 'Oded Vilner', url: 'https://liifu.com/author/oded-vilner/' }, datePublished: '2026-12-17', dateModified: '2026-12-24', mainEntityOfPage: url },
+  { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Liifu', item: 'https://liifu.com/' },
+    { '@type': 'ListItem', position: 2, name: 'How we review', item: url },
+  ] },
+];
 ---
 <Base title="How we review | Liifu" description="How Liifu builds its comparisons: published vendor prices and limits, a checked-on date for every figure, and costs computed by code.">
+  <script type="application/ld+json" slot="head" set:html={JSON.stringify(ld)} />
   <article data-dup-exempt>
     <h1>How we review</h1>
-    <p>We did not test these products ourselves. Each comparison is built from what the vendor publishes on its own pages.</p>
-    <h2>What we record</h2>
-    <p>For each plan we record the price, the usage limits and the source page, with the date we checked it. A figure that cannot be read from a vendor's own page is left out or marked as not available.</p>
-    <h2>How costs are computed</h2>
-    <p>Costs at fixed usage scenarios are computed by code from the recorded prices, never typed by hand. The assumptions behind each scenario are printed on the page.</p>
-    <h2>Corrections</h2>
-    <p>If a price or limit is wrong, tell us on the <a href="/contact/">contact page</a> with a link to the vendor page that shows the right value.</p>
+    <p class="byline">By <a href="/author/oded-vilner/">Oded Vilner</a> · Updated December 24, 2026</p>
+
+    <h2>Researched, not tested</h2>
+    <p>Every page on Liifu today is research-based. We did not test these products ourselves. If a page later includes test results, it will say so on the page and explain how the test was run.</p>
+
+    <h2>Where the facts come from</h2>
+    <p>Prices, plan limits and statements come from each vendor's or provider's own website. We record the source page and the date we read it. A figure that cannot be read from a vendor's own page is left out or marked as not available.</p>
+
+    <h2>How costs are calculated</h2>
+    <p>Costs at fixed usage scenarios are computed by code from the recorded prices, never typed by hand. The assumptions behind each scenario are printed on the page. When a vendor's terms do not allow a clean calculation, the page says "not computable" and gives the reason.</p>
+
+    <h2>Which products and providers are included</h2>
+    <p>Each hiring page explains how its providers or companies were chosen. Vendors cannot pay to be included, to be ranked higher or to change what we write. See our <a href="/affiliate-disclosure/">affiliate disclosure</a>.</p>
+
+    <h2>How AI is involved</h2>
+    <p>Pages are drafted with the help of AI tools. Before a page goes live, a separate check, run in a fresh session that did not write the page, re-reads every quoted price and term on the vendor's live page. A single mismatch stops the page from publishing until it is fixed.</p>
+
+    <h2>Changes and corrections</h2>
+    <p>If a price or limit is wrong, email <a href="mailto:hello@liifu.com">hello@liifu.com</a> or use the <a href="/contact/">contact page</a>, with the page and the vendor page that shows the correct value.</p>
   </article>
 </Base>

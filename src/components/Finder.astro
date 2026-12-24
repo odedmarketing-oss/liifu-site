@@ -41,3 +41,10 @@ const keys = runs.flatMap((r) => views.map((b) => `${r}-${b}`));
   </ol>
   <slot />
 </section>
+
+<script>
+  // #runs=N from the home page picks that number (a fragment is never sent to the server).
+  const m = /^#runs=(\d+)$/.exec(location.hash);
+  const r = m && (document.getElementById(`r${m[1]}`) as HTMLInputElement | null);
+  if (r) r.checked = true;
+</script>

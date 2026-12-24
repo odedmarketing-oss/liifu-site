@@ -1,11 +1,39 @@
 ---
+// Home page, structured section by section like Site A's (Oded 2026-12-20: Liifu follows Site A on everything except content).
+// Every figure is computed from the data files; nothing is typed. No tool is named as a winner.
 import Base from '../layouts/Base.astro';
+import { costTable, ASSUMPTIONS, LEDGER, money } from '../lib/ledger.mjs';
+import CONSULTANTS from '../../data/consultants.json';
+import COMPANIES from '../../data/companies.json';
+
 const site = 'https://liifu.com/';
-// Home tiles (Site A layout): one per content page. Sublines repeat each page's own headline, so the home page makes no new claims.
+const runs = ASSUMPTIONS.scenarios_runs_per_month;
+const DEFAULT = runs[1];
+const fmt = (n) => n.toLocaleString('en-US');
+const rows = costTable();
+const VIEWS = [['annual', 'Billed annually'], ['monthly', 'Billed monthly']];
+const usdRows = rows.filter((r) => r.vendor.currency === 'USD');
+const ranges = runs.map((r, i) => {
+  const out = VIEWS.map(([b, label]) => {
+    const c = usdRows.map((x) => x.cells[i][b]).filter((x) => x.computable);
+    return { label, n: c.length, low: Math.min(...c.map((x) => x.low)), high: Math.max(...c.map((x) => x.high)) };
+  });
+  const max = Math.max(...out.map((o) => o.high));
+  return { runs: r, out: out.map((o) => ({ ...o, from: (o.low / max) * 100, width: Math.max(1.5, ((o.high - o.low) / max) * 100) })) };
+});
+const counted = ranges.find((r) => r.runs === DEFAULT).out[0].n;
+const euro = rows.filter((r) => r.vendor.currency !== 'USD').map((r) => r.vendor.name);
+const unpriced = usdRows.filter((r) => r.vendor.not_computable_reason).map((r) => r.vendor.name);
+const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+const longDate = (iso) => { const [y, m, d] = iso.split('-').map(Number); return `${MONTHS[m - 1]} ${d}, ${y}`; };
+const checked = longDate(LEDGER.vendors.flatMap((v) => v.plans.map((p) => p.checked_on)).sort().at(-1));
+// Tile figure: the lowest dollar price for the fixed workflow, billed annually, that is above zero.
+const lowest = Math.min(...usdRows.map((r) => r.cells[1].annual).filter((c) => c.computable && c.high > 0).map((c) => c.high));
+
 const TILES = [
-  ['/zapier-alternatives/', 'Zapier alternatives', 'What they cost at 200, 2,000 and 20,000 runs a month', 'M6 8h13v26H6zM23 8h13v26H23zM9 12v18h7V12zm18 4h5v2h-5zm0 5h5v2h-5zm0 5h5v2h-5z'],
-  ['/ai-automation-consultant/', 'AI automation consultants', 'What providers publish for prices', 'M10 5h22a2 2 0 0 1 2 2v28a2 2 0 0 1-2 2H10a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2zm2 4v7h18V9zm0 11v4h4v-4zm7 0v4h4v-4zm7 0v13h4V20zm-14 7v4h4v-4zm7 0v4h4v-4z'],
-  ['/ai-agent-development-companies/', 'AI agent development companies', 'What they state on their own pages', 'M21 4l3.5 11.5L36 19l-11.5 3.5L21 34l-3.5-11.5L6 19l11.5-3.5zM33 28l1.4 3.6L38 33l-3.6 1.4L33 38l-1.4-3.6L28 33l3.6-1.4z'],
+  ['/zapier-alternatives/', 'Zapier alternatives', `${rows.length} tools compared on price and limits`, `from ${money(lowest, 'USD')} a month at ${fmt(DEFAULT)} runs`, 'M6 8h13v26H6zM23 8h13v26H23zM9 12v18h7V12zm18 4h5v2h-5zm0 5h5v2h-5zm0 5h5v2h-5z'],
+  ['/ai-automation-consultant/', 'AI automation consultants', 'What providers publish for prices', `${CONSULTANTS.providers.length} providers with prices`, 'M10 5h22a2 2 0 0 1 2 2v28a2 2 0 0 1-2 2H10a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2zm2 4v7h18V9zm0 11v4h4v-4zm7 0v4h4v-4zm7 0v13h4V20zm-14 7v4h4v-4zm7 0v4h4v-4z'],
+  ['/ai-agent-development-companies/', 'AI agent development companies', 'What they state on their own pages', `${COMPANIES.companies.length} companies read`, 'M21 4l3.5 11.5L36 19l-11.5 3.5L21 34l-3.5-11.5L6 19l11.5-3.5zM33 28l1.4 3.6L38 33l-3.6 1.4L33 38l-1.4-3.6L28 33l3.6-1.4z'],
 ];
 const ld = {
   '@context': 'https://schema.org',
@@ -20,32 +48,113 @@ const ld = {
       description: "Comparisons of workflow automation software, built from prices and terms published on each vendor's own website.",
       parentOrganization: { '@type': 'Organization', name: 'W2M Limited', address: { '@type': 'PostalAddress', addressCountry: 'HK' } },
     },
-    {
-      '@type': 'WebSite',
-      '@id': `${site}#website`,
-      name: 'Liifu',
-      url: site,
-      inLanguage: 'en-US',
-      publisher: { '@id': `${site}#organization` },
-    },
+    { '@type': 'WebSite', '@id': `${site}#website`, name: 'Liifu', url: site, inLanguage: 'en-US', publisher: { '@id': `${site}#organization` } },
   ],
 };
 ---
-<Base title="Liifu | Workflow automation tools compared" description="Liifu compares workflow automation software and hiring help, using what vendors and providers publish on their own pages, with checked-on dates.">
+<Base title="Liifu | Workflow automation tools compared" description="Compare workflow automation tools by real monthly cost, plus guides to hiring help, using what vendors and providers publish on their own pages.">
   <script type="application/ld+json" slot="head" set:html={JSON.stringify(ld)} />
   <article class="home" data-dup-exempt>
     <div class="home-hero">
-      <h1>Workflow automation tools, compared on real prices</h1>
-      <p class="sub">Liifu is an independent comparison of workflow automation software, with guides to hiring automation and AI help. Prices and limits come from each vendor's own website, with the date each was checked.</p>
+      <h1>What would your workflows cost each month?</h1>
+      <img class="mascot" src="/logo-mark.svg" alt="" width="480" height="480" />
+      <p class="sub">Pick your monthly runs. You get the monthly cost range across the {counted} dollar-priced tools we could price, from each vendor's own published prices.</p>
+
+      <section class="answer" aria-labelledby="answer-h">
+        <h2 id="answer-h" class="sr">Monthly cost of workflow automation at your number of runs</h2>
+        <form class="picker" onsubmit="return false">
+          <fieldset class="seg">
+            <legend>How many workflow runs a month?</legend>
+            {runs.map((r) => <Fragment><input type="radio" name="runs" id={`h${r}`} value={r} checked={r === DEFAULT} /><label for={`h${r}`}>{fmt(r)}</label></Fragment>)}
+            <input type="radio" name="runs" id="hx" value="x" /><label for="hx">Other</label>
+            <input type="number" class="cnum" id="hnum" min="1" max="100000" step="1" value="1000" inputmode="numeric" aria-label="Workflow runs a month, 1 to 100000" />
+          </fieldset>
+        </form>
+        {ranges.map((g) => (
+          <dl class="ranges" data-c={g.runs}>
+            {g.out.map((r) => (
+              <div>
+                <dt>{r.label} <span>{r.n} tools</span></dt>
+                <dd><b>{money(r.low, 'USD')} to {money(r.high, 'USD')}</b> a month<span class="rbar" aria-hidden="true"><i style={`margin-left:${r.from}%;width:${r.width}%`}></i></span></dd>
+              </div>
+            ))}
+          </dl>
+        ))}
+        <dl class="ranges" data-c="x" aria-live="polite">
+          {VIEWS.map(([b, label]) => (
+            <div data-view={b}>
+              <dt>{label} <span class="xn"></span></dt>
+              <dd><b class="xv">Enter a number of runs</b> a month<span class="rbar" aria-hidden="true"><i></i></span></dd>
+            </div>
+          ))}
+        </dl>
+        <p><a class="btn" href="/zapier-alternatives/">See which tools</a></p>
+        <p class="finder-note">Estimates for {ASSUMPTIONS.workflow}, billed annually shown as a price per month, before taxes. Prices checked {checked}. Not counted: {euro.join(', ')} (priced in euros){unpriced.length ? ` and ${unpriced.join(', ')} (no price we could compute)` : ''}. Liifu has no affiliate links today. Vendors can’t pay for their place or rating.</p>
+      </section>
+
+      <p class="chips-h">Popular</p>
+      <ul class="chips">
+        <li><a href="/zapier-alternatives/">Zapier alternatives</a></li>
+        <li><a href="/ai-automation-consultant/">Consultant cost</a></li>
+        <li><a href="/ai-agent-development-companies/">AI agent companies</a></li>
+      </ul>
     </div>
-    <section aria-labelledby="pages">
-      <h2 id="pages">Start here</h2>
+
+    <section aria-labelledby="by">
+      <h2 id="by">Find your comparison</h2>
       <ul class="tiles">
-        {TILES.map(([href, name, sub, icon]) => (
-          <li><a href={href}><svg viewBox="0 0 42 42" aria-hidden="true"><path d={icon} fill="currentColor" fill-rule="evenodd" /></svg><b>{name}</b><span>{sub}</span></a></li>
+        {TILES.map(([href, name, sub, from, icon]) => (
+          <li><a href={href}><svg viewBox="0 0 42 42" aria-hidden="true"><path d={icon} fill="currentColor" fill-rule="evenodd" /></svg><b>{name}</b><span>{sub}</span><em class="from">{from}</em></a></li>
         ))}
       </ul>
     </section>
-    <p class="home-foot">See <a href="/how-we-review/">how we review</a> and <a href="/affiliate-disclosure/">how Liifu makes money</a>.</p>
+
+    <section class="band" aria-labelledby="how">
+      <h2 id="how">How we get the numbers</h2>
+      <ol class="steps">
+        <li><b>We read the vendor's own pages</b>Every price and plan limit comes from the vendor's or provider's own website.</li>
+        <li><b>We work out the monthly cost</b>Tool costs are computed by code at fixed run counts, so you can compare tools on the same terms.</li>
+        <li><b>We show where it came from</b>Comparison pages show the date they were checked, with the source page for each figure.</li>
+      </ol>
+    </section>
+
+    <section class="home-foot">
+      <h2>How Liifu works</h2>
+      <p>Liifu compares workflow automation software, with guides to hiring automation and AI help. Pages are researched, not tested: see <a href="/how-we-review/">how we review</a>. Liifu is run by Oded Vilner through W2M Limited (Hong Kong); read <a href="/about/">about the site</a>. Liifu may earn a commission when you sign up through some links, and vendors can’t pay for their place or rating: see our <a href="/affiliate-disclosure/">affiliate disclosure</a>.</p>
+    </section>
   </article>
+  <script>
+    // "Other": the same cost function the build uses, run for the typed number of runs.
+    import { costTable, ASSUMPTIONS, money } from '../lib/ledger.mjs';
+    const num = document.getElementById('hnum') as HTMLInputElement;
+    const box = document.querySelector('.ranges[data-c="x"]');
+    const render = () => {
+      const n = Number(num.value);
+      const ok = Number.isInteger(n) && n >= 1 && n <= 100000;
+      const table = ok ? costTable(undefined, { ...ASSUMPTIONS, scenarios_runs_per_month: [n] }) : [];
+      const got = ['annual', 'monthly'].map((b) => {
+        const c = table.filter((r) => r.vendor.currency === 'USD').map((r) => (r.cells[0] as any)[b]).filter((x) => x.computable);
+        return c.length ? { n: c.length, low: Math.min(...c.map((x) => x.low)), high: Math.max(...c.map((x) => x.high)) } : null;
+      });
+      const max = Math.max(0, ...got.map((g) => g?.high ?? 0));
+      box!.querySelectorAll('div').forEach((row, i) => {
+        const g = got[i], bar = row.querySelector('.rbar i') as HTMLElement;
+        row.querySelector('.xv')!.textContent = g ? `${money(g.low, 'USD')} to ${money(g.high, 'USD')}` : ok ? 'not computable' : 'Enter a whole number from 1 to 100000';
+        row.querySelector('.xn')!.textContent = g ? `${g.n} tools` : '';
+        bar.style.marginLeft = g && max ? `${(g.low / max) * 100}%` : '0';
+        bar.style.width = g && max ? `${Math.max(1.5, ((g.high - g.low) / max) * 100)}%` : '0';
+      });
+    };
+    num.addEventListener('input', () => { (document.getElementById('hx') as HTMLInputElement).checked = true; render(); });
+    document.getElementById('hx')!.addEventListener('change', () => { render(); num.focus(); });
+    render();
+    // Carry a preset number to the comparison page (#runs=N).
+    const btn = document.querySelector('.answer a.btn')!;
+    const link = () => {
+      const r = document.querySelector('input[name="runs"]:checked') as HTMLInputElement;
+      btn.setAttribute('href', '/zapier-alternatives/' + (r && r.value !== 'x' ? `#runs=${r.value}` : ''));
+    };
+    document.querySelector('.answer .picker')!.addEventListener('change', link);
+    link();
+  </script>
 </Base>
