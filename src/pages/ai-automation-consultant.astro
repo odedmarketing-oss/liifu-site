@@ -58,13 +58,13 @@ const TOC = [
 
     <section class="slip" aria-labelledby="quick">
       <h2 id="quick">Quick answer</h2>
-      <p>We found {nPriced} providers that state their own price in dollars, and {nUnpriced} provider page{nUnpriced === 1 ? '' : 's'} that state{nUnpriced === 1 ? 's' : ''} none. Among those {nPriced}, by pricing model (each provider counts once, at its lowest starting price in that model):</p>
+      <p>Starting prices you can expect to see, by how you pay:</p>
       <ul>
-        {stats.map((m) => (
-          <li><strong>{m.label}:</strong> {m.s.computable ? `${m.s.providers} providers; starting prices run from ${usd(m.s.lowest)} to ${usd(m.s.highest)}, median ${usd(m.s.median)} (${m.unit}).` : `not computable, ${m.s.reason}.`}</li>
+        {[...stats].sort((a, b) => Number(b.s.computable) - Number(a.s.computable)).map((m) => (
+          <li><strong>{m.label}:</strong> {m.s.computable ? `starting from ${usd(m.s.lowest)} to ${usd(m.s.highest)}, median ${usd(m.s.median)} (${m.unit}; ${m.s.providers} providers).` : `not computable, ${m.s.reason}.`}</li>
         ))}
       </ul>
-      <p>This is a small sample found by search, not a survey of the market, and the prices are what providers say they charge, not what clients paid.</p>
+      <p>Each provider counts once in a pricing model, at its lowest starting price there, so you will also see higher figures below. Rows that do not compare like for like are listed below and left out of these ranges. We found {nPriced} providers that state their own price in dollars; {nUnpriced} provider page{nUnpriced === 1 ? '' : 's'} you might open state{nUnpriced === 1 ? 's' : ''} none. This is a small sample found by search, not a survey of the market, and it shows what providers say you would pay, not what their clients paid.</p>
     </section>
 
     <Toc items={TOC} />

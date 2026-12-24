@@ -70,7 +70,7 @@ const GA4_ID = 'G-BGCN8HS4P9'; // Liifu GA4 property 571316896, web stream liifu
     <title>{title}</title>
     <meta name="description" content={description} />
     <meta name="robots" content={robots} />
-    <link rel="canonical" href={canonical} />
+    {!/^\/404\b/.test(Astro.url.pathname) && <link rel="canonical" href={canonical} />}
     <link rel="icon" href="/favicon.ico" sizes="48x48" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="icon" href="/icon-192.png" type="image/png" sizes="192x192" />
@@ -122,6 +122,8 @@ const GA4_ID = 'G-BGCN8HS4P9'; // Liifu GA4 property 571316896, web stream liifu
     <footer class="site-footer">
       <div class="bar-inner">
         <nav aria-label="Site information">
+          <a href="/software/">Software</a>
+          <a href="/hire/">Hire help</a>
           <a href="/about/">About</a>
           <a href="/how-we-review/">How we review</a>
           <a href="/contact/">Contact</a>
