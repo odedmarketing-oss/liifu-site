@@ -105,7 +105,7 @@ const TOC = [
     </dl>
 
     <h2 id="ledger">Plans, prices and sources we recorded</h2>
-    <p>One row per plan and size. A dash means the price was not read, and we do not estimate it. Open a tool to see the quote, page and date behind each figure.</p>
+    <p>One row per plan and size we recorded; Make and n8n Business also sell larger sizes that are not listed. A dash means the price was not read, and we do not estimate it. Open a tool to see the quote, page and date behind each figure.</p>
     {LEDGER.vendors.map((v) => (
       <details>
         <summary>{v.name} ({v.currency})</summary>
@@ -136,7 +136,7 @@ const TOC = [
     <h2 id="changes">Change log</h2>
     <p>First read {longDate(allDates[0])}. No vendor price change recorded yet. When a price or limit changes, the old and new values are listed here with the date.</p>
     <p>Our correction, December 24, 2026: we had missed Make's extra credits, n8n's 50,000-execution Pro size and Activepieces' annual prices. Make was shown at $16 and $99 (billed annually) for 2,000 and 20,000 runs, n8n as not computable at 20,000 runs, and Zapier's 200-run cost without "up to".</p>
-    <p>Our correction, December 24, 2026: we had recorded only some of the plan sizes that Zapier and Make sell. For some run and step counts, the cost calculator could show a higher price than the plan you need, or no price. The missing sizes are now recorded. The figures at 200, 2,000 and 20,000 runs with 5 app steps did not change.</p>
+    <p>Our correction, December 24, 2026: we had recorded only some of the plan sizes that Zapier and Make sell. For some run and step counts, the cost calculator could show a higher price than the plan you need, no price, or a price without "up to". The sizes these calculations can need are now recorded. The figures at 200, 2,000 and 20,000 runs with 5 app steps did not change.</p>
 
     <h2 id="method">How we built this</h2>
     <p>We did not test these products ourselves. Every figure comes from the vendor's own pages, with the page and date next to it, and every cost is computed by code from those figures. See <a href="/how-we-review/">how we review</a> and <a href="/affiliate-disclosure/">how Liifu makes money</a>. Spotted a wrong price? Tell us on the <a href="/contact/">contact page</a>.</p>
