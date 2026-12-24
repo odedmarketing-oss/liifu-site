@@ -12,7 +12,7 @@
     {
       "path": "scripts/check-dist.mjs",
       "mode": "adapted",
-      "baseline": "ef771648b0cc252de2bfeb40023829d2dd0b811f"
+      "baseline": "2d37cb18c70ed380a9e893b8202a3c4c9c0e9f7d"
     },
     {
       "path": "scripts/check-duplicates.mjs",
@@ -92,7 +92,7 @@
     {
       "path": "scripts/browser-check.mjs",
       "mode": "adapted",
-      "baseline": "6c39e5f5dbe167bf6a8df0af929609eac5a86ac0"
+      "baseline": "8880b810cbb5473715d15f88ae85630c560e0738"
     },
     {
       "path": "scripts/lh-summary.mjs",
@@ -157,12 +157,12 @@
     {
       "path": "src/layouts/Base.astro",
       "mode": "adapted",
-      "baseline": "9f1e472478957a1b48b2633927df9532d75807b0"
+      "baseline": "bdf25613aab6939e007e164ff2e58e2fcdcc1f25"
     },
     {
       "path": "src/styles/site.css",
       "mode": "adapted",
-      "baseline": "bce53d281b7e4871d4080b966edfbd30f1891241"
+      "baseline": "15c00e40090f69f4f30c9a9c9a2a92c139939bf0"
     },
     {
       "path": "src/components/Toc.astro",
@@ -197,17 +197,17 @@
     {
       "path": "tests/run.mjs",
       "mode": "adapted",
-      "baseline": "e0e0a70f83cb5097798db97d8609071fccbbc2c1"
+      "baseline": "666eafe66308aa43273be26992904c7e41c661d1"
     },
     {
       "path": "tests/lib.mjs",
       "mode": "adapted",
-      "baseline": "36032706849dca79df961f257f9a4cdb1565d664"
+      "baseline": "c52f021e6052c56af4512242a0bded483761fbfc"
     },
     {
       "path": "tests/cases/dist.mjs",
       "mode": "adapted",
-      "baseline": "993049e63badb5cff29fa92b94c0ad27ac58cc23"
+      "baseline": "7a75bfd58c64ab8f93ac283e7464202696324994"
     },
     {
       "path": "tests/cases/duplicates.mjs",

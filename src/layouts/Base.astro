@@ -73,13 +73,15 @@ const GA4_ID = 'G-BGCN8HS4P9'; // Liifu GA4 property 571316896, web stream liifu
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="icon" href="/icon-192.png" type="image/png" sizes="192x192" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-    <meta property="og:site_name" content="Liifu" />
-    <meta property="og:type" content={ogType} />
-    <meta property="og:title" content={title} />
-    <meta property="og:description" content={description} />
-    <meta property="og:url" content={canonical} />
-    <meta property="og:image" content={new URL('/og-image.png', Astro.site).href} />
-    <meta name="twitter:card" content="summary_large_image" />
+    {!here.startsWith('/404') && <Fragment>
+      <meta property="og:site_name" content="Liifu" />
+      <meta property="og:type" content={ogType} />
+      <meta property="og:title" content={title} />
+      <meta property="og:description" content={description} />
+      <meta property="og:url" content={canonical} />
+      <meta property="og:image" content={new URL('/og-image.png', Astro.site).href} />
+      <meta name="twitter:card" content="summary_large_image" />
+    </Fragment>}
     <slot name="head" />
   </head>
   <body>
