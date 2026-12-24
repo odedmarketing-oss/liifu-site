@@ -497,12 +497,18 @@
        "url": "https://support.n8n.io/article/can-i-add-more-executions",
        "date": "2026-12-24",
        "method": "read on the page"
+      },
+      {
+       "field": "no overages",
+       "quote": "Starter and Pro are capped and have no overages",
+       "url": "https://n8n.io/pricing/",
+       "date": "2026-12-24",
+       "method": "\"Overage fees\" row help text"
       }
      ],
      "checked_on": "2026-12-20",
      "change_log": [],
-     "note": "Overage fees are capped; the cap was not read.",
-     "over_limit": "no extra executions listed; move up to Pro"
+     "over_limit": "capped, no extra executions; move up to Pro"
     },
     {
      "plan": "Pro",
@@ -542,6 +548,13 @@
        "url": "https://support.n8n.io/article/can-i-add-more-executions",
        "date": "2026-12-24",
        "method": "read on the page"
+      },
+      {
+       "field": "next size",
+       "quote": "If you're on Cloud Pro-1, you can upgrade to Cloud Pro-2 for 50,000 executions.",
+       "url": "https://support.n8n.io/article/can-i-add-more-executions",
+       "date": "2026-12-24",
+       "method": "read on the page"
       }
      ],
      "checked_on": "2026-12-24",
@@ -569,7 +582,7 @@
       },
       {
        "field": "extra executions",
-       "quote": "€4,000 / $4,800 PER 300K",
+       "quote": "€4,000 / $4,800 per 300k",
        "url": "https://n8n.io/pricing/",
        "date": "2026-12-24",
        "method": "Self-hosted tab, \"Overage fees\" row"
@@ -614,11 +627,18 @@
        "url": "https://www.activepieces.com/pricing",
        "date": "2026-12-20",
        "method": "read on the page (values as displayed, joined; not one sentence on the page)"
+      },
+      {
+       "field": "over the quota",
+       "quote": "On Free, your flows stay switched on but any runs past your quota do not go through until your credits refresh next month.",
+       "url": "https://www.activepieces.com/pricing",
+       "date": "2026-12-24",
+       "method": "read on the page"
       }
      ],
      "checked_on": "2026-12-20",
      "change_log": [],
-     "over_limit": "runs wait for next month"
+     "over_limit": "runs past the quota do not go through until next month"
     },
     {
      "plan": "Plus",

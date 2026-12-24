@@ -1,10 +1,25 @@
 ---
 import Base from '../layouts/Base.astro';
+import { articlesFrom } from '../lib/articles.mjs';
+const PAGES = [
+  ['/zapier-alternatives/', 'Zapier alternatives'],
+  ['/ai-automation-consultant/', 'AI automation consultant cost'],
+  ['/ai-agent-development-companies/', 'AI agent development companies'],
+  ['/how-we-review/', 'How we review'],
+  ['/about/', 'About'],
+  ['/contact/', 'Contact'],
+];
+// The build stops if a page with a byline is missing from this list.
+const missing = articlesFrom(import.meta.glob('./*.astro', { query: '?raw', import: 'default', eager: true })).filter((a) => !PAGES.some(([href]) => href === a.href));
+if (missing.length) throw new Error(`404 page list misses ${missing.map((a) => a.href).join(', ')}`);
 ---
 <Base title="Page not found | Liifu" description="This page does not exist." noindex={true}>
   <article data-dup-exempt>
     <h1>Page not found</h1>
     <p class="lede">There is no page at this address.</p>
-    <p><a href="/">Go to the home page</a>.</p>
+    <p><a href="/">Go to the home page</a>, or pick a page:</p>
+    <ul>
+      {PAGES.map(([href, label]) => <li><a href={href}>{label}</a></li>)}
+    </ul>
   </article>
 </Base>
