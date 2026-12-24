@@ -133,7 +133,7 @@
      "checked_on": "2026-12-24",
      "change_log": [],
      "extra_unpriced": true,
-     "over_limit": "billed per extra task, at a higher rate shown only in your account"
+     "over_limit": "billed per extra task while pay-per-task is on, at a higher rate shown in your billing settings"
     },
     {
      "plan": "Team",
@@ -205,7 +205,7 @@
      "checked_on": "2026-12-24",
      "change_log": [],
      "extra_unpriced": true,
-     "over_limit": "billed per extra task, at a higher rate shown only in your account"
+     "over_limit": "billed per extra task while pay-per-task is on, at a higher rate shown in your billing settings"
     }
    ]
   },
@@ -546,7 +546,7 @@
      ],
      "checked_on": "2026-12-24",
      "change_log": [],
-     "over_limit": "on the 50,000 size billed monthly: €2 per 1,000 extra executions; otherwise move up a size"
+     "over_limit": "on the 50,000 size billed monthly: €2 per 1,000 extra executions; on 10,000 move up a size"
     },
     {
      "plan": "Business",
@@ -566,10 +566,18 @@
        "url": "https://n8n.io/pricing/",
        "date": "2026-12-20",
        "method": "read on the page (values as displayed, joined; not one sentence on the page)"
+      },
+      {
+       "field": "extra executions",
+       "quote": "€4,000 / $4,800 PER 300K",
+       "url": "https://n8n.io/pricing/",
+       "date": "2026-12-24",
+       "method": "Self-hosted tab, \"Overage fees\" row"
       }
      ],
      "checked_on": "2026-12-20",
-     "change_log": []
+     "change_log": [],
+     "over_limit": "€4,000 per extra 300,000 executions"
     }
    ]
   },

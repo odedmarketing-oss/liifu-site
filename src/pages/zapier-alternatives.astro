@@ -60,7 +60,7 @@ const ld = {
 
     <section class="slip" aria-labelledby="quick">
       <h2 id="quick">Quick answer</h2>
-      <p>Pricing is not like for like: Zapier counts steps, n8n and Activepieces count runs, and Make counts steps with a range. So we price one fixed workflow ({ASSUMPTIONS.workflow}) at {runs.map(fmt).join(', ')} runs a month. Among the dollar-priced tools whose price we could compute, these are the ones nobody beats on price:</p>
+      <p>Pricing is not like for like: Zapier counts steps, n8n and Activepieces count runs, and Make counts steps and the trigger. So we price one fixed workflow ({ASSUMPTIONS.workflow}) at {runs.map(fmt).join(', ')} runs a month. Among the dollar-priced tools whose price we could compute, these are the ones nobody beats on price:</p>
       <ul>
         {quick.map((q) => (
           <li><strong>{fmt(q.runs)} runs a month:</strong> billed annually, {q.by.annual.length ? q.by.annual.join(' and ') : 'not computable'}; billed monthly, {q.by.monthly.length ? q.by.monthly.join(' and ') : 'not computable'}.</li>
