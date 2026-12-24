@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import FactCards from '../components/FactCards.astro';
 import { CONSULTANTS, MODELS, modelStats, priceText, usd, MIN_PROVIDERS } from '../lib/consultants.mjs';
 
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
@@ -14,6 +15,8 @@ const stats = MODELS.map((m) => ({ ...m, s: modelStats(CONSULTANTS, m.id), rows:
 const nPriced = providers.length;
 const nUnpriced = CONSULTANTS.unpriced.length;
 const url = 'https://liifu.com/ai-automation-consultant/';
+const card = (r, note) => ({ name: r.provider, sub: r.service, note, facts: [{ label: 'Published price', value: priceText(r) }, { label: 'Basis', value: r.unit }, { label: 'What the provider says it covers', value: r.includes }] });
+const other = allRows.filter((r) => !MODELS.some((m) => m.id === r.model));
 const ld = {
   '@context': 'https://schema.org',
   '@graph': [
@@ -62,38 +65,15 @@ const ld = {
     {stats.map((m) => (
       <>
         <h3>{m.label}</h3>
-        {m.rows.length ? (
-          <div class="table-wrap"><table>
-            <thead><tr><th scope="col">Provider</th><th scope="col">Service</th><th scope="col">Published price</th><th scope="col">Basis</th><th scope="col">What the provider says it covers</th></tr></thead>
-            <tbody>
-              {m.rows.map((r) => (
-                <tr>
-                  <th scope="row">{r.provider}</th>
-                  <td>{r.service}</td>
-                  <td><strong>{priceText(r)}</strong></td>
-                  <td>{r.unit}</td>
-                  <td>{r.includes}{r.in_range ? '' : <><br /><span class="muted">Not counted above. {r.note}</span></>}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table></div>
-        ) : <p>No provider in this sample states a price in this model.</p>}
+        {m.rows.length
+          ? <FactCards items={m.rows.map((r) => card(r, r.in_range ? '' : `Not counted above. ${r.note}`))} />
+          : <p>No provider in this sample states a price in this model.</p>}
       </>
     ))}
-    {allRows.filter((r) => !MODELS.some((m) => m.id === r.model)).length ? (
+    {other.length ? (
       <>
         <h3>Other pricing structures</h3>
-        <div class="table-wrap"><table>
-          <thead><tr><th scope="col">Provider</th><th scope="col">Service</th><th scope="col">Published price</th><th scope="col">Basis</th><th scope="col">What the provider says it covers</th></tr></thead>
-          <tbody>
-            {allRows.filter((r) => !MODELS.some((m) => m.id === r.model) && r.model !== 'capacity').map((r) => (
-              <tr><th scope="row">{r.provider}</th><td>{r.service}</td><td><strong>{priceText(r)}</strong></td><td>{r.unit}</td><td>{r.includes}<br /><span class="muted">Not counted above. {r.note}</span></td></tr>
-            ))}
-            {allRows.filter((r) => r.model === 'capacity').map((r) => (
-              <tr><th scope="row">{r.provider}</th><td>{r.service}</td><td><strong>{priceText(r)}</strong></td><td>{r.unit}</td><td>{r.includes}<br /><span class="muted">Not counted above. {r.note}</span></td></tr>
-            ))}
-          </tbody>
-        </table></div>
+        <FactCards items={[...other.filter((r) => r.model !== 'capacity'), ...other.filter((r) => r.model === 'capacity')].map((r) => card(r, `Not counted above. ${r.note}`))} />
       </>
     ) : null}
 
