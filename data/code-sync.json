@@ -106,8 +106,8 @@
     },
     {
       "path": ".github/workflows/browsers.yml",
-      "mode": "adapted",
-      "baseline": "55938c0110b2ca0f0dccbbfd3c504fa43f2f0d5e"
+      "mode": "same",
+      "baseline": "eb3044343c4462adc1842c4131fdad8d93f2051d"
     },
     {
       "path": ".github/workflows/factcheck-prepass.yml",
