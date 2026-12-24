@@ -888,3 +888,11 @@ html { scroll-padding-bottom: max(40vh, 16rem); }
 article:has(#h200) .answer [data-c] { display: none; }
 article:has(#h200:checked) .answer [data-c='200'], article:has(#h2000:checked) .answer [data-c='2000'], article:has(#h20000:checked) .answer [data-c='20000'], article:has(#hx:checked) .answer [data-c='x'] { display: block; }
 .seg:has(#hx:checked) input.cnum { display: inline-block; }
+/* calculator: plain cards (no six-row subgrid), and the two number boxes */
+.cards.cards-calc > .card { display: flex; flex-direction: column; grid-row: auto; }
+.cards.cards-calc .card-act { margin-top: auto; }
+.cnum-wide { min-height: 2.75rem; width: 9rem; padding: 0 0.6rem; font: inherit; border: 1px solid var(--ink); background: var(--paper-hi); }
+.picker input.cnum-wide { position: static; opacity: 1; width: 9rem; height: auto; min-height: 2.75rem; display: inline-block; margin: 0; padding: 0 0.6rem; border: 1px solid var(--ink); font: inherit; }
+.picker p > label { position: static; display: block; min-height: 0; padding: 0; margin: 0 0 0.3rem; border: 0; background: none; font-family: var(--sans); font-size: 0.86rem; font-weight: 650; cursor: auto; }
+.picker p { margin: 0; }
+.picker p.cmsg { flex-basis: 100%; }

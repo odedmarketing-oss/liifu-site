@@ -44,8 +44,16 @@
        "url": "https://help.zapier.com/hc/en-us/articles/15279018245901-How-pay-per-task-billing-works-in-Zapier",
        "date": "2026-12-24",
        "method": "read on the page"
+      },
+      {
+       "field": "step limit",
+       "quote": "Two-step Zaps",
+       "url": "https://zapier.com/pricing",
+       "date": "2026-12-24",
+       "method": "read on the page"
       }
      ],
+     "max_steps": 1,
      "checked_on": "2026-12-20",
      "change_log": [],
      "over_limit": "no extra tasks sold (paid plans only)"
@@ -220,7 +228,7 @@
     "high_extra": 1
    },
    "unit_rule": {
-    "text": "Each module action counts as one credit, and the trigger module counts one credit per run when it returns new data, so the fixed workflow uses 6 credits per run.",
+    "text": "Each module action counts as one credit, and the trigger module counts one credit per run when it returns new data, so a workflow with 5 app steps uses 6 credits per run.",
     "quote": "Trigger modules use 1 credit per run only when they return new data.",
     "url": "https://help.make.com/how-features-use-credits",
     "date": "2026-12-23"
