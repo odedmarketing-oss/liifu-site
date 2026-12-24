@@ -112,7 +112,7 @@ const ld = {
     <p>Assumptions, printed once: {ASSUMPTIONS.notes.join(' ')}</p>
     <Compare id="compare" legend="Tools to compare" pick={rows.length}>
       <table>
-        <thead><tr><th scope="col">Tool</th>{views.flatMap((b) => runs.map((r) => <th scope="col">{fmt(r)} runs, {b} billing</th>))}<th scope="col">Counts</th></tr></thead>
+        <thead><tr><th scope="col">Tool</th>{views.flatMap((b) => runs.map((r) => <th scope="col">{fmt(r)} runs a month, {ASSUMPTIONS.billing_labels[b]}</th>))}<th scope="col">Counts</th></tr></thead>
         <tbody>
           {rows.map((row) => (
             <tr>
