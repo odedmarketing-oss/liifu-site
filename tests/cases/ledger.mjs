@@ -8,7 +8,7 @@ export const ledger = {
     check('smallest covering tier is used', planCost(t1, 150, 'monthly').cost === 50);
     check('exact tier limit is covered', planCost(t1, 100, 'annual').cost === 8);
     check('missing price gives a reason, not a number', planCost(plan([{ units: 100, monthly: 10, annual: null }]), 50, 'annual').cost == null);
-    check('above the top tier with no overage rate is not computable', /overage rate not stated/.test(planCost(t1, 5000, 'monthly').reason));
+    check('above the top tier with no overage rate is not computable', /no extra-usage price/.test(planCost(t1, 5000, 'monthly').reason));
     const over = plan([{ units: 10000, monthly: 20, annual: null, overage_per_unit: 0.007 }]);
     check('overage is added above the top tier', planCost(over, 20000, 'monthly').cost === 90);
     check('overage needs the billed price', planCost(over, 20000, 'annual').cost == null);
@@ -29,6 +29,14 @@ export const ledger = {
     check('lowest group keeps unbeaten ranges only', JSON.stringify(g.USD) === '["A","B"]');
     check('lowest group is per currency and skips not computable', JSON.stringify(g.EUR) === '["D"]');
     check('money formats and range text', money(9, 'USD') === '$9' && money(10.59, 'USD') === '$10.59' && money(20, 'EUR') === '€20' && range(lo, 'USD') === '$10 to $20' && money(null, 'USD') === 'not read');
+    const ex = { ...plan([{ units: 10000, monthly: 10, annual: 8 }, { units: 20000, monthly: 20, annual: 16 }]), extra: { block: 1000, factor: 1.25 } };
+    check('published extras beat the next size when cheaper', planCost(ex, 12000, 'annual').cost === 10);
+    check('next size wins when extras cost more', planCost(ex, 19000, 'annual').cost === 16);
+    check('extras are bought in whole blocks', planCost(ex, 10001, 'monthly').cost === 11.25);
+    const un = { ...plan([{ units: 750, monthly: 30, annual: 20 }, { units: 1500, monthly: 59, annual: 39 }]), extra_unpriced: true };
+    const u = vendorCost({ id: 'u', units_per_run: { kind: 'per_run' }, plans: [un] }, 1000, 'annual', 5);
+    check('unpriced extras give an "up to" cost with a floor', u.upTo === true && u.high === 39 && u.low === 26.67 && range(u, 'USD') === 'up to $39');
+    check('no "up to" when a smaller size cannot be cheaper', vendorCost({ id: 'u2', units_per_run: { kind: 'per_run' }, plans: [un] }, 1500, 'annual', 5).upTo === false);
     check('real ledger data passes the guard', validateLedger(LEDGER).length === 0);
     const broken = JSON.parse(JSON.stringify(LEDGER));
     broken.vendors[0].plans[0].sources[0].quote = '';

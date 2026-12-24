@@ -37,10 +37,18 @@
        "url": "https://zapier.com/pricing",
        "date": "2026-12-20",
        "method": "read on the page"
+      },
+      {
+       "field": "extra tasks",
+       "quote": "This feature is only available on paid Zapier plans.",
+       "url": "https://help.zapier.com/hc/en-us/articles/15279018245901-How-pay-per-task-billing-works-in-Zapier",
+       "date": "2026-12-24",
+       "method": "read on the page"
       }
      ],
      "checked_on": "2026-12-20",
-     "change_log": []
+     "change_log": [],
+     "over_limit": "no extra tasks sold (paid plans only)"
     },
     {
      "plan": "Professional",
@@ -48,7 +56,7 @@
      "tiers": [
       {
        "units": 750,
-       "monthly": null,
+       "monthly": 29.99,
        "annual": 19.99,
        "overage_per_unit": null
       },
@@ -99,10 +107,33 @@
        "url": "https://zapier.com/pricing",
        "date": "2026-12-20",
        "method": "price shown after moving the task slider on the pricing page (values as displayed, joined; not one sentence on the page)"
+      },
+      {
+       "field": "extra tasks",
+       "quote": "If pay-per-task billing is enabled, your workflows will keep running at a higher per-task rate than your included tasks.",
+       "url": "https://zapier.com/pricing",
+       "date": "2026-12-24",
+       "method": "read on the page"
+      },
+      {
+       "field": "extra task rate",
+       "quote": "Your pay-per-task rate depends on your plan and billing cycle type. Check your Billing settings for the exact rate.",
+       "url": "https://help.zapier.com/hc/en-us/articles/15279018245901-How-pay-per-task-billing-works-in-Zapier",
+       "date": "2026-12-24",
+       "method": "read on the page"
+      },
+      {
+       "field": "monthly price at 750 tasks",
+       "quote": "$29.99 /month 750 tasks",
+       "url": "https://zapier.com/pricing",
+       "date": "2026-12-24",
+       "method": "price shown after switching to Pay monthly (values as displayed, joined; not one sentence on the page)"
       }
      ],
-     "checked_on": "2026-12-20",
-     "change_log": []
+     "checked_on": "2026-12-24",
+     "change_log": [],
+     "extra_unpriced": true,
+     "over_limit": "billed per extra task while pay-per-task is on, at a higher rate shown in your billing settings"
     },
     {
      "plan": "Team",
@@ -116,7 +147,7 @@
       },
       {
        "units": 10000,
-       "monthly": null,
+       "monthly": 253.5,
        "annual": 169,
        "overage_per_unit": null
       },
@@ -148,10 +179,33 @@
        "url": "https://zapier.com/pricing",
        "date": "2026-12-20",
        "method": "price shown after moving the task slider on the pricing page (values as displayed, joined; not one sentence on the page)"
+      },
+      {
+       "field": "extra tasks",
+       "quote": "If pay-per-task billing is enabled, your workflows will keep running at a higher per-task rate than your included tasks.",
+       "url": "https://zapier.com/pricing",
+       "date": "2026-12-24",
+       "method": "read on the page"
+      },
+      {
+       "field": "extra task rate",
+       "quote": "Your pay-per-task rate depends on your plan and billing cycle type. Check your Billing settings for the exact rate.",
+       "url": "https://help.zapier.com/hc/en-us/articles/15279018245901-How-pay-per-task-billing-works-in-Zapier",
+       "date": "2026-12-24",
+       "method": "read on the page"
+      },
+      {
+       "field": "monthly price at 10K tasks",
+       "quote": "$253.50 /month 10,000 tasks",
+       "url": "https://zapier.com/pricing",
+       "date": "2026-12-24",
+       "method": "price shown after moving the task slider with Pay monthly selected (values as displayed, joined; not one sentence on the page)"
       }
      ],
-     "checked_on": "2026-12-20",
-     "change_log": []
+     "checked_on": "2026-12-24",
+     "change_log": [],
+     "extra_unpriced": true,
+     "over_limit": "billed per extra task while pay-per-task is on, at a higher rate shown in your billing settings"
     }
    ]
   },
@@ -190,10 +244,18 @@
        "url": "https://www.make.com/pricing",
        "date": "2026-12-20",
        "method": "read on the page"
+      },
+      {
+       "field": "extra credits",
+       "quote": "Extra credits purchasing is available to users on paid plans.",
+       "url": "https://help.make.com/extra-credits",
+       "date": "2026-12-24",
+       "method": "read on the page"
       }
      ],
      "checked_on": "2026-12-20",
-     "change_log": []
+     "change_log": [],
+     "over_limit": "no extra credits sold (paid plans only)"
     },
     {
      "plan": "Core",
@@ -237,10 +299,29 @@
        "url": "https://www.make.com/pricing",
        "date": "2026-12-20",
        "method": "price shown after moving the credits slider and switching Monthly/Annual billing (values as displayed, joined; not one sentence on the page)"
+      },
+      {
+       "field": "extra credit price",
+       "quote": "Manually purchased extra credits include a 25% additional cost compared to the credits in your plan.",
+       "url": "https://help.make.com/extra-credits",
+       "date": "2026-12-24",
+       "method": "read on the page"
+      },
+      {
+       "field": "extra credit blocks",
+       "quote": "Use the + and - buttons to adjust the number of extra credits in units of 1,000.",
+       "url": "https://help.make.com/extra-credits",
+       "date": "2026-12-24",
+       "method": "read on the page"
       }
      ],
      "checked_on": "2026-12-20",
-     "change_log": []
+     "change_log": [],
+     "extra": {
+      "block": 1000,
+      "factor": 1.25
+     },
+     "over_limit": "extra credits at 25% above the plan price per credit, in blocks of 1,000"
     },
     {
      "plan": "Pro",
@@ -284,10 +365,29 @@
        "url": "https://www.make.com/pricing",
        "date": "2026-12-20",
        "method": "price shown after moving the credits slider and switching Monthly/Annual billing (values as displayed, joined; not one sentence on the page)"
+      },
+      {
+       "field": "extra credit price",
+       "quote": "Manually purchased extra credits include a 25% additional cost compared to the credits in your plan.",
+       "url": "https://help.make.com/extra-credits",
+       "date": "2026-12-24",
+       "method": "read on the page"
+      },
+      {
+       "field": "extra credit blocks",
+       "quote": "Use the + and - buttons to adjust the number of extra credits in units of 1,000.",
+       "url": "https://help.make.com/extra-credits",
+       "date": "2026-12-24",
+       "method": "read on the page"
       }
      ],
      "checked_on": "2026-12-20",
-     "change_log": []
+     "change_log": [],
+     "extra": {
+      "block": 1000,
+      "factor": 1.25
+     },
+     "over_limit": "extra credits at 25% above the plan price per credit, in blocks of 1,000"
     },
     {
      "plan": "Teams",
@@ -331,10 +431,29 @@
        "url": "https://www.make.com/pricing",
        "date": "2026-12-20",
        "method": "price shown after moving the credits slider and switching Monthly/Annual billing (values as displayed, joined; not one sentence on the page)"
+      },
+      {
+       "field": "extra credit price",
+       "quote": "Manually purchased extra credits include a 25% additional cost compared to the credits in your plan.",
+       "url": "https://help.make.com/extra-credits",
+       "date": "2026-12-24",
+       "method": "read on the page"
+      },
+      {
+       "field": "extra credit blocks",
+       "quote": "Use the + and - buttons to adjust the number of extra credits in units of 1,000.",
+       "url": "https://help.make.com/extra-credits",
+       "date": "2026-12-24",
+       "method": "read on the page"
       }
      ],
      "checked_on": "2026-12-20",
-     "change_log": []
+     "change_log": [],
+     "extra": {
+      "block": 1000,
+      "factor": 1.25
+     },
+     "over_limit": "extra credits at 25% above the plan price per credit, in blocks of 1,000"
     }
    ]
   },
@@ -371,11 +490,19 @@
        "url": "https://n8n.io/pricing/",
        "date": "2026-12-20",
        "method": "read on the page (values as displayed, joined; not one sentence on the page)"
+      },
+      {
+       "field": "over the limit",
+       "quote": "If you're on Cloud Starter you will get 2,500 executions, you can upgrade to the Cloud Pro-1 plan for 10,000 executions.",
+       "url": "https://support.n8n.io/article/can-i-add-more-executions",
+       "date": "2026-12-24",
+       "method": "read on the page"
       }
      ],
      "checked_on": "2026-12-20",
      "change_log": [],
-     "note": "Overage fees are capped; the cap was not read."
+     "note": "Overage fees are capped; the cap was not read.",
+     "over_limit": "no extra executions listed; move up to Pro"
     },
     {
      "plan": "Pro",
@@ -386,6 +513,12 @@
        "monthly": 60,
        "annual": 50,
        "overage_per_unit": null
+      },
+      {
+       "units": 50000,
+       "monthly": 144,
+       "annual": 120,
+       "overage_per_unit": null
       }
      ],
      "sources": [
@@ -395,11 +528,25 @@
        "url": "https://n8n.io/pricing/",
        "date": "2026-12-20",
        "method": "read on the page (values as displayed, joined; not one sentence on the page)"
+      },
+      {
+       "field": "price at 50K executions",
+       "quote": "50K executions 144€/month (monthly view); 50K executions 120€/month (annual view)",
+       "url": "https://n8n.io/pricing/",
+       "date": "2026-12-24",
+       "method": "read in the Pro plan's execution dropdown (values as displayed, joined; not one sentence on the page)"
+      },
+      {
+       "field": "extra executions",
+       "quote": "If you're on Cloud Pro-2 Monthly, you can add a custom number of extra executions, up to a total of 500,000, using the self-serve option, paying an extra 2€/$/£ (or 12.5R$) plus sales tax per 1,000 extra monthly executions.",
+       "url": "https://support.n8n.io/article/can-i-add-more-executions",
+       "date": "2026-12-24",
+       "method": "read on the page"
       }
      ],
-     "checked_on": "2026-12-20",
+     "checked_on": "2026-12-24",
      "change_log": [],
-     "note": "Overage fees are capped; the cap was not read."
+     "over_limit": "on the 50,000 size billed monthly: €2 per 1,000 extra executions; on 10,000 move up a size"
     },
     {
      "plan": "Business",
@@ -419,10 +566,18 @@
        "url": "https://n8n.io/pricing/",
        "date": "2026-12-20",
        "method": "read on the page (values as displayed, joined; not one sentence on the page)"
+      },
+      {
+       "field": "extra executions",
+       "quote": "€4,000 / $4,800 PER 300K",
+       "url": "https://n8n.io/pricing/",
+       "date": "2026-12-24",
+       "method": "Self-hosted tab, \"Overage fees\" row"
       }
      ],
      "checked_on": "2026-12-20",
-     "change_log": []
+     "change_log": [],
+     "over_limit": "€4,000 per extra 300,000 executions"
     }
    ]
   },
@@ -462,7 +617,8 @@
       }
      ],
      "checked_on": "2026-12-20",
-     "change_log": []
+     "change_log": [],
+     "over_limit": "runs wait for next month"
     },
     {
      "plan": "Plus",
@@ -471,7 +627,7 @@
       {
        "units": 10000,
        "monthly": 20,
-       "annual": null,
+       "annual": 16,
        "overage_per_unit": 0.007
       }
      ],
@@ -481,10 +637,24 @@
        "quote": "$20/mo; 10,000 a month; $0.007/credit",
        "url": "https://www.activepieces.com/pricing",
        "date": "2026-12-20",
-       "method": "monthly view; annual view not read (values as displayed, joined; not one sentence on the page)"
+       "method": "monthly view (values as displayed, joined; not one sentence on the page)"
+      },
+      {
+       "field": "price billed annually",
+       "quote": "$16 flat per month, billed yearly",
+       "url": "https://www.activepieces.com/pricing",
+       "date": "2026-12-24",
+       "method": "annual view (values as displayed)"
+      },
+      {
+       "field": "extra credits",
+       "quote": "On Plus and Team they keep running and you pay for the extra at $0.007 per credit.",
+       "url": "https://www.activepieces.com/pricing",
+       "date": "2026-12-24",
+       "method": "read on the page"
       }
      ],
-     "checked_on": "2026-12-20",
+     "checked_on": "2026-12-24",
      "change_log": []
     },
     {
@@ -494,7 +664,7 @@
       {
        "units": 50000,
        "monthly": 200,
-       "annual": null,
+       "annual": 166,
        "overage_per_unit": 0.007
       }
      ],
@@ -504,10 +674,24 @@
        "quote": "$200/mo; 50,000 a month; $0.007/credit",
        "url": "https://www.activepieces.com/pricing",
        "date": "2026-12-20",
-       "method": "monthly view; annual view not read (values as displayed, joined; not one sentence on the page)"
+       "method": "monthly view (values as displayed, joined; not one sentence on the page)"
+      },
+      {
+       "field": "price billed annually",
+       "quote": "$166 flat per month, billed yearly",
+       "url": "https://www.activepieces.com/pricing",
+       "date": "2026-12-24",
+       "method": "annual view (values as displayed)"
+      },
+      {
+       "field": "extra credits",
+       "quote": "On Plus and Team they keep running and you pay for the extra at $0.007 per credit.",
+       "url": "https://www.activepieces.com/pricing",
+       "date": "2026-12-24",
+       "method": "read on the page"
       }
      ],
-     "checked_on": "2026-12-20",
+     "checked_on": "2026-12-24",
      "change_log": []
     }
    ]
