@@ -51,12 +51,13 @@ export function planCost(plan, need, billing) {
   return { reason: `${plan.plan}: more than ${n(top.units)} units, no extra-usage price` };
 }
 
-function cheapest(plans, need, billing) {
+function cheapest(plans, need, billing, steps) {
   let best = null;
   let floor = Infinity;
   const reasons = [];
   // Self-hosted licences are not cloud prices (hosting cost is extra), so they never enter a cloud cost.
-  for (const p of plans.filter((x) => (x.hosting ?? 'cloud') === 'cloud')) {
+  // A plan with a step limit (plan.max_steps: action steps per workflow) cannot run a longer workflow at any price.
+  for (const p of plans.filter((x) => (x.hosting ?? 'cloud') === 'cloud' && !(x.max_steps < steps))) {
     const r = planCost(p, need, billing);
     if (r.cost == null) { reasons.push(r.reason); continue; }
     floor = Math.min(floor, r.floor);
@@ -69,8 +70,8 @@ function cheapest(plans, need, billing) {
 export function vendorCost(vendor, runs, billing, steps = ASSUMPTIONS.steps_per_run) {
   if (vendor.not_computable_reason) return { low: null, high: null, computable: false, reasons: [vendor.not_computable_reason] };
   const per = unitsPerRun(vendor, steps);
-  const lo = cheapest(vendor.plans, runs * per.low, billing);
-  const hi = cheapest(vendor.plans, runs * per.high, billing);
+  const lo = cheapest(vendor.plans, runs * per.low, billing, steps);
+  const hi = cheapest(vendor.plans, runs * per.high, billing, steps);
   if (lo.cost == null || hi.cost == null) return { low: null, high: null, computable: false, reasons: [...new Set([...(lo.reasons ?? []), ...(hi.reasons ?? [])])] };
   return { low: lo.floor, high: hi.cost, lowTier: lo.tier, highTier: hi.tier, upTo: lo.floor < lo.cost || hi.floor < hi.cost, computable: true, reasons: [] };
 }

@@ -54,7 +54,7 @@ const cards = rows.map((row) => {
     facts: [
       ...(v.not_computable_reason ? [] : [{ label: 'Counts', text: `${v.unit}s` }]),
       // only when the ledger has a free cloud plan row; nothing is said about tools without one
-      ...(free ? [{ label: 'Free plan', text: `${fmt(free.units)} ${v.unit}s a month` }] : []),
+      ...(free ? [{ label: 'Free plan', text: `${fmt(free.units)} ${v.unit}s a month${v.plans.find((p) => p.plan === 'Free').max_steps === 1 ? ', two-step Zaps only' : ''}` }] : []),
       { label: 'Currency', text: v.currency === 'EUR' ? 'euros, not converted' : 'US dollars' },
     ],
   };
