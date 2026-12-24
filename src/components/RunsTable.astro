@@ -1,0 +1,29 @@
+---
+// The compare tool for a set of tools: cost at each fixed volume and billing view (Compare.astro turns the table
+// into tools-as-columns). Figures come from the ledger through cards.mjs.
+import Compare from './Compare.astro';
+import { ASSUMPTIONS, range } from '../lib/ledger.mjs';
+import { rowsFor, runs, views, tierText } from '../lib/cards.mjs';
+const { ids, id = 'compare' } = Astro.props;
+const rows = rowsFor(ids);
+const fmt = (n) => n.toLocaleString('en-US');
+const short = { annual: 'annual billing', monthly: 'monthly billing' };
+---
+<Compare id={id} legend="Tools to compare" pick={rows.length}>
+  <table>
+    <thead><tr><th scope="col">Tool</th>{views.flatMap((b) => runs.map((r) => <th scope="col">{fmt(r)} runs, {short[b]}</th>))}<th scope="col">Counts</th></tr></thead>
+    <tbody>
+      {rows.map((row) => (
+        <tr>
+          <th scope="row">{row.vendor.name}</th>
+          {views.flatMap((b) => row.cells.map((c) => {
+            const x = c[b];
+            return <td>{x.computable ? <Fragment><strong>{range(x, row.vendor.currency)}</strong><span class="sub">{tierText(x)}</span></Fragment> : <Fragment><strong>not computable</strong><span class="sub">{x.reasons.join('; ').length > 60 ? 'the card says why' : x.reasons.join('; ')}</span></Fragment>}</td>;
+          }))}
+          <td>{row.vendor.unit}s</td>
+        </tr>
+      ))}
+    </tbody>
+  </table>
+</Compare>
+<p class="note">Price per month for {ASSUMPTIONS.workflow}.</p>

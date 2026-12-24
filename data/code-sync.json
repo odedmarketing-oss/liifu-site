@@ -61,7 +61,7 @@
     },
     {
       "path": "scripts/check-ledger-age.mjs",
-      "mode": "pending",
+      "mode": "same",
       "baseline": "b09fb3c0509aebe7c5bafcd2789d29384bf5c8b4"
     },
     {
@@ -166,7 +166,7 @@
     },
     {
       "path": "src/components/Toc.astro",
-      "mode": "pending",
+      "mode": "same",
       "baseline": "337c1aac9dc90a6584965ee1dafcfb77c8e87536"
     },
     {
@@ -236,7 +236,7 @@
     },
     {
       "path": "tests/cases/ledgerage.mjs",
-      "mode": "pending",
+      "mode": "same",
       "baseline": "5d180724cc68e60a07241c3236c0e691908be140"
     },
     {

@@ -3,6 +3,7 @@
 // Every figure comes from data/ledger.json and data/assumptions.json; nothing is typed here.
 import Base from '../layouts/Base.astro';
 import Toc from '../components/Toc.astro';
+import FactCards from '../components/FactCards.astro';
 import { LEDGER, ASSUMPTIONS, vendorCost, range } from '../lib/ledger.mjs';
 
 const fmt = (n) => n.toLocaleString('en-US');
@@ -34,7 +35,6 @@ const byStep = vendors.filter((v) => v.units_per_run.kind === 'per_step').map((v
 const listAnd = (a) => (a.length > 1 ? `${a.slice(0, -1).join(', ')} and ${a.at(-1)}` : `${a[0]}`);
 
 const TOC = [
-  { id: 'calc', text: 'Your monthly bill' },
   { id: 'grid', text: 'Cost at fixed volumes' },
   { id: 'steps', text: 'How the number of steps changes the bill' },
   { id: 'units', text: 'How each tool counts usage' },
@@ -48,18 +48,18 @@ const ld = { '@context': 'https://schema.org', '@graph': [
   { '@type': 'Article', '@id': `${url}#article`, headline: H1, datePublished: published, dateModified: updated, inLanguage: 'en-US', mainEntityOfPage: url, author: { '@type': 'Person', name: 'Oded Vilner', url: 'https://liifu.com/author/oded-vilner/' }, publisher: { '@id': 'https://liifu.com/#organization' } },
   { '@type': 'BreadcrumbList', itemListElement: [
     { '@type': 'ListItem', position: 1, name: 'Liifu', item: 'https://liifu.com/' },
-    { '@type': 'ListItem', position: 2, name: 'Cost calculator', item: url },
+    { '@type': 'ListItem', position: 2, name: 'Software', item: 'https://liifu.com/software/' },
+    { '@type': 'ListItem', position: 3, name: 'Cost calculator', item: url },
   ] },
 ] };
 ---
 <Base title="Workflow Automation Cost Calculator | Liifu" description="Enter your runs and steps to see what Zapier, Make, Activepieces and n8n would cost a month, from dated vendor prices.">
   <script type="application/ld+json" slot="head" set:html={JSON.stringify(ld)} />
   <article data-page-type="list">
+    <p class="crumbs"><a href="/">Liifu</a> / <a href="/software/">Software</a></p>
     <h1>{H1}</h1>
     <p class="byline">By <a href="/author/oded-vilner/">Oded Vilner</a> · Updated {longDate(updated)} · <strong>Researched, not tested</strong> · Prices checked {checked}</p>
     <p class="funding" data-boilerplate><strong>How this site is paid for:</strong> this page has no affiliate links today, so Liifu earns nothing if you sign up with any vendor here. Vendors cannot pay to be listed or to move up. If that changes, a disclosure will appear here, above the first paid link.</p>
-
-    <Toc items={TOC} />
 
     <section class="finder lfinder" aria-labelledby="calc">
       <h2 id="calc">Your monthly bill</h2>
@@ -87,6 +87,8 @@ const ld = { '@context': 'https://schema.org', '@graph': [
       <p class="note">Lowest dollar price first. Euro prices (n8n) are not converted, so they are listed after the dollar tools. "Up to" means a smaller plan plus extra usage could cost less, at a rate the vendor does not publish. Taxes, hosting for self-hosted plans and differences in features are not counted.</p>
     </section>
 
+    <Toc items={TOC} />
+
     <section aria-labelledby="grid">
       <h2 id="grid">Cost at fixed volumes</h2>
       <p>One workflow with 1 trigger and {S0} app steps, billed annually (price per month). Among the dollar tools we could price, nobody beats these on price:</p>
@@ -105,10 +107,7 @@ const ld = { '@context': 'https://schema.org', '@graph': [
     <section aria-labelledby="steps">
       <h2 id="steps">How the number of steps changes the bill</h2>
       <p>{listAnd(byStep)} charge by the step, so a longer workflow costs more. {listAnd(byRun)} charge by the run, so the number of steps does not change their estimate. At {fmt(R0)} runs a month, billed annually:</p>
-      <div class="table-wrap"><table>
-        <thead><tr><th scope="col">Tool</th>{STEPS.map((s) => <th scope="col">{s} {s === 1 ? 'step' : 'steps'}</th>)}</tr></thead>
-        <tbody>{vendors.map((v) => <tr><th scope="row">{v.name}</th>{STEPS.map((s) => <td>{range(at(v, R0, 'annual', s), v.currency)}</td>)}</tr>)}</tbody>
-      </table></div>
+      <FactCards items={vendors.map((v) => ({ name: v.name, facts: STEPS.map((st) => ({ label: `${st} ${st === 1 ? 'step' : 'steps'}`, value: range(at(v, R0, 'annual', st), v.currency) })) }))} />
     </section>
 
     <section aria-labelledby="units">

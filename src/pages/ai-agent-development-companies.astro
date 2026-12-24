@@ -58,8 +58,9 @@ const TOC = [
 
     <section class="slip" aria-labelledby="quick">
       <h2 id="quick">Quick answer</h2>
-      <p>We read the own service pages of {n.total} companies that sell AI agent development. {n.statePrice} of {n.total} state a cost on the page, and {n.numericPrice} of those gives dollar figures. {n.nameStack} of {n.total} name the tools or platforms they build on. {n.total - n.statePrice} state no cost, so for most of them you must ask for a quote.</p>
-      <p>{ps.computable ? `Starting prices run from ${usd(ps.lowest)} to ${usd(ps.highest)} across ${ps.companies} companies.` : `We show no price range across companies: ${ps.reason}.`} This is a small sample found by search, not a survey of the market.</p>
+      {priced.map((c) => <p><strong>{usd(c.price.rows[0].low)} to {usd(c.price.rows[0].high)}</strong>: what {c.name} states for {`a ${c.price.rows[0].label.toLowerCase()}`}{c.price.rows.slice(1).map((r) => `, ${usd(r.low)} to ${usd(r.high)} for ${r.label.toLowerCase()}`)}.</p>)}
+      <p>You will not find a price on most of these pages: {n.statePrice} of {n.total} companies state a cost, and {n.numericPrice} of those give{n.numericPrice === 1 ? 's' : ''} dollar figures, so ask for a quote. {n.nameStack} of {n.total} name the tools or platforms they build on.</p>
+      <p>{ps.computable ? `Starting prices run from ${usd(ps.lowest)} to ${usd(ps.highest)} across ${ps.companies} companies.` : `You get no price range across companies from us: ${ps.reason}.`} This is a small sample found by search, not a survey of the market.</p>
     </section>
 
     <Toc items={TOC} />
