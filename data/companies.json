@@ -84,6 +84,7 @@
       "label": "Multi-agent system, dynamic orchestration",
       "low": 38000,
       "high": 125000,
+      "open_ended": true,
       "quote": "More advanced multi-agent systems with dynamic orchestration can cost $38,000-$125,000+.",
       "url": "https://www.instinctools.com/ai-agent-development-services/",
       "date": "2026-12-21"

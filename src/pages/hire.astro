@@ -12,7 +12,7 @@ const n = counts();
     <h1>Hiring automation help</h1>
     <p>Guides to hiring consultants and agencies for workflow automation and AI, built from prices the providers publish themselves. Each page shows the date every figure was checked.</p>
     <ul>
-      <li><a href="/ai-automation-consultant/">AI automation consultant cost: what providers publish</a><br />{hourly.computable ? `${hourly.providers} providers state an hourly price: ${usd(hourly.lowest)} to ${usd(hourly.highest)}, median ${usd(hourly.median)}.` : project.computable ? `${project.providers} providers state a fixed project price: starting prices from ${usd(project.lowest)} to ${usd(project.highest)}.` : `${CONSULTANTS.providers.length} providers state their own price in dollars.`}</li>
+      <li><a href="/ai-automation-consultant/">AI automation consultant cost: what providers publish</a><br />{hourly.computable ? `${hourly.providers} providers state an hourly price: ${usd(hourly.lowest)} to ${usd(hourly.highest)}, median ${usd(hourly.median)}.` : project.computable ? `${project.providers} fixed-price offers we could compare start from ${usd(project.lowest)} to ${usd(project.highest)}.` : `${CONSULTANTS.providers.length} providers state their own price in dollars.`}</li>
       <li><a href="/ai-agent-development-companies/">AI agent development companies: what they state on their own pages</a><br />{n.statePrice} of {n.total} companies state a cost on the page; {n.numericPrice} of them in dollars.</li>
     </ul>
     <p>See <a href="/how-we-review/">how we review</a> and <a href="/affiliate-disclosure/">how Liifu makes money</a>.</p>
