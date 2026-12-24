@@ -475,7 +475,7 @@ article:has(#c30:checked) .answer [data-c='30'], article:has(#c200:checked) .ans
 .chips a { display: inline-flex; align-items: center; min-height: 2.5rem; padding: 0 0.95rem; border: 1px solid var(--ink); border-radius: 2rem; background: var(--paper-hi); font-family: var(--sans); font-size: 0.92rem; font-weight: 600; text-decoration: none; }
 .chips a:hover { background: var(--slip); }
 .chips-h { font-family: var(--sans); font-size: 0.86rem; font-weight: 650; margin: 0 0 0.45rem; }
-.tiles { list-style: none; padding: 0; margin: 1rem 0 0; max-width: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(15.5rem, 1fr)); gap: 1.1rem 1.3rem; }
+.tiles { list-style: none; padding: 0; margin: 1rem 0 0; max-width: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(15.5rem, 100%), 1fr)); gap: 1.1rem 1.3rem; }
 .tiles li { margin: 0; }
 .tiles a { display: grid; grid-template-columns: 2.6rem minmax(0, 1fr); gap: 0.15rem 0.85rem; align-items: center; height: 100%; padding: 0.95rem 1rem; background: var(--paper-hi); border: 1px solid var(--ink); box-shadow: 3px 3px 0 var(--ink); text-decoration: none; }
 .tiles a:hover { background: var(--slip); }
@@ -485,7 +485,7 @@ article:has(#c30:checked) .answer [data-c='30'], article:has(#c200:checked) .ans
 .band { margin: 3.5rem calc(-1 * var(--gutter)) 0; padding: 2.4rem var(--gutter) 2.6rem; background: var(--ink); color: var(--paper-hi); }
 .band > * { max-width: var(--wide); margin-left: auto; margin-right: auto; }
 .band h2 { margin-top: 0; color: var(--paper-hi); }
-.steps { list-style: none; counter-reset: s; padding: 0; margin-top: 1.2rem; margin-bottom: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 1.5rem 2.5rem; }
+.steps { list-style: none; counter-reset: s; padding: 0; margin-top: 1.2rem; margin-bottom: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(15rem, 100%), 1fr)); gap: 1.5rem 2.5rem; }
 .steps li { counter-increment: s; margin: 0; padding-top: 0.8rem; border-top: 3px solid var(--mustard); font-size: 1.08rem; line-height: 1.45; }
 .steps li::before { content: counter(s); display: block; font-family: var(--sans); font-size: 2rem; font-weight: 700; line-height: 1; color: var(--mustard); margin-bottom: 0.4rem; }
 .steps b { display: block; font-size: 1.22rem; font-weight: 640; margin-bottom: 0.2rem; }

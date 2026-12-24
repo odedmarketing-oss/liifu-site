@@ -27,7 +27,7 @@
     {
       "path": "scripts/indexnow.mjs",
       "mode": "adapted",
-      "baseline": "5b654d9eac38c005140a8b13f5721c9b6285b69b"
+      "baseline": "3135f79f6b72bfe34ac5627fbfbe21881dce1f0e"
     },
     {
       "path": "scripts/prune-css.mjs",
@@ -117,12 +117,12 @@
     {
       "path": ".github/workflows/indexnow.yml",
       "mode": "same",
-      "baseline": "e56dcd0ad77128009af702d16c7fcd76d75ae124"
+      "baseline": "1d96f8eb1bdf6ddf5ffa5d8058d305ed0e01ff06"
     },
     {
       "path": ".github/workflows/lab.yml",
       "mode": "adapted",
-      "baseline": "49cea2a0b5cfc4b8844befc521ccdf1de9c77c26"
+      "baseline": "321ce8c933fa8ba78faaab897a98a9bd11238457"
     },
     {
       "path": ".github/workflows/ledger-dates.yml",
@@ -152,7 +152,7 @@
     {
       "path": "package.json",
       "mode": "adapted",
-      "baseline": "ed34c9b689173ff41632581ed0732d4b246cc6fa"
+      "baseline": "a23ffcb24a6d9de9f41c057068ea80ce43cebbbe"
     },
     {
       "path": "src/layouts/Base.astro",
@@ -217,7 +217,7 @@
     {
       "path": "tests/cases/indexnow.mjs",
       "mode": "adapted",
-      "baseline": "e806ea5c778a88c0d0d36f36ba447d60980ecb10"
+      "baseline": "2db2653a3710167406418727f349fa3ee65eb4b7"
     },
     {
       "path": "tests/cases/links.mjs",
@@ -262,7 +262,7 @@
     {
       "path": "scripts/ios-shots.sh",
       "mode": "adapted",
-      "baseline": "4677408c22457beaaf6997f3ab479bbadff969da"
+      "baseline": "2439f9568fec292d60ae2cf245187cee9da3a2c7"
     },
     {
       "path": "scripts/lib/consent-box.mjs",
@@ -287,17 +287,17 @@
     {
       "path": "scripts/a11y-scan.mjs",
       "mode": "adapted",
-      "baseline": "9a9a40a6600607ad22c20837cc1d64964fb003c5"
+      "baseline": "633bf0dd625bdf22d951aa0262f48e451b6543c6"
     },
     {
       "path": "scripts/layout-scan.mjs",
       "mode": "adapted",
-      "baseline": "95cd0a939427a888ff5e650cdf6b14c8db796b1a"
+      "baseline": "c5f995dcab82b9aa85b2f0da3c307e27fadc90da"
     },
     {
       "path": ".github/workflows/a11y.yml",
       "mode": "adapted",
-      "baseline": "2c145d007d3dadee3283a48377b5bf81f5401443"
+      "baseline": "c8bcea002041cb172f0dd3a7608a5abb95fe62ae"
     },
     {
       "path": ".github/workflows/layout.yml",
@@ -308,6 +308,11 @@
       "path": "src/pages/accessibility.astro",
       "mode": "adapted",
       "baseline": "78673a6312d102db423e6191ee85363307b0c13a"
+    },
+    {
+      "path": "scripts/lib/scan-pages.mjs",
+      "mode": "same",
+      "baseline": "f4155cc313f0bf79721680edbbf496b18d7dcf13"
     }
   ],
   "watch_prefixes": [
