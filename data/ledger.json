@@ -75,15 +75,93 @@
        "overage_per_unit": null
       },
       {
+       "units": 2000,
+       "monthly": 73.5,
+       "annual": 49,
+       "overage_per_unit": null
+      },
+      {
+       "units": 5000,
+       "monthly": 133.5,
+       "annual": 89,
+       "overage_per_unit": null
+      },
+      {
        "units": 10000,
        "monthly": 193.5,
        "annual": 129,
        "overage_per_unit": null
       },
       {
+       "units": 20000,
+       "monthly": 283.5,
+       "annual": 189,
+       "overage_per_unit": null
+      },
+      {
+       "units": 50000,
+       "monthly": 433.5,
+       "annual": 289,
+       "overage_per_unit": null
+      },
+      {
        "units": 100000,
        "monthly": 733.5,
        "annual": 489,
+       "overage_per_unit": null
+      },
+      {
+       "units": 200000,
+       "monthly": 1149,
+       "annual": 769,
+       "overage_per_unit": null
+      },
+      {
+       "units": 300000,
+       "monthly": 1599,
+       "annual": 1069,
+       "overage_per_unit": null
+      },
+      {
+       "units": 400000,
+       "monthly": 1899,
+       "annual": 1269,
+       "overage_per_unit": null
+      },
+      {
+       "units": 500000,
+       "monthly": 2199,
+       "annual": 1499,
+       "overage_per_unit": null
+      },
+      {
+       "units": 750000,
+       "monthly": 2999,
+       "annual": 1999,
+       "overage_per_unit": null
+      },
+      {
+       "units": 1000000,
+       "monthly": 3299,
+       "annual": 2199,
+       "overage_per_unit": null
+      },
+      {
+       "units": 1500000,
+       "monthly": 4499,
+       "annual": 2999,
+       "overage_per_unit": null
+      },
+      {
+       "units": 1750000,
+       "monthly": 4799,
+       "annual": 3199,
+       "overage_per_unit": null
+      },
+      {
+       "units": 2000000,
+       "monthly": 5099,
+       "annual": 3389,
        "overage_per_unit": null
       }
      ],
@@ -136,6 +214,13 @@
        "url": "https://zapier.com/pricing",
        "date": "2026-12-24",
        "method": "price shown after switching to Pay monthly (values as displayed, joined; not one sentence on the page)"
+      },
+      {
+       "field": "Professional prices at the other task amounts",
+       "quote": "2K tasks: $49 annual, $73.50 monthly; 5K tasks: $89 annual, $133.50 monthly; 20K tasks: $189 annual, $283.50 monthly; 50K tasks: $289 annual, $433.50 monthly; 200K tasks: $769 annual, $1,149 monthly; 300K tasks: $1,069 annual, $1,599 monthly; 400K tasks: $1,269 annual, $1,899 monthly; 500K tasks: $1,499 annual, $2,199 monthly; 750K tasks: $1,999 annual, $2,999 monthly; 1M tasks: $2,199 annual, $3,299 monthly; 1.5M tasks: $2,999 annual, $4,499 monthly; 1.75M tasks: $3,199 annual, $4,799 monthly; 2M tasks: $3,389 annual, $5,099 monthly",
+       "url": "https://zapier.com/pricing",
+       "date": "2026-12-24",
+       "method": "each amount picked in the task list on the pricing page, billed yearly then monthly (values as displayed, joined; not one sentence on the page)"
       }
      ],
      "checked_on": "2026-12-24",
@@ -154,15 +239,87 @@
        "overage_per_unit": null
       },
       {
+       "units": 5000,
+       "monthly": 178.5,
+       "annual": 119,
+       "overage_per_unit": null
+      },
+      {
        "units": 10000,
        "monthly": 253.5,
        "annual": 169,
        "overage_per_unit": null
       },
       {
+       "units": 20000,
+       "monthly": 373.5,
+       "annual": 249,
+       "overage_per_unit": null
+      },
+      {
+       "units": 50000,
+       "monthly": 598.5,
+       "annual": 399,
+       "overage_per_unit": null
+      },
+      {
        "units": 100000,
        "monthly": 898.5,
        "annual": 599,
+       "overage_per_unit": null
+      },
+      {
+       "units": 200000,
+       "monthly": 1499,
+       "annual": 999,
+       "overage_per_unit": null
+      },
+      {
+       "units": 300000,
+       "monthly": 1799,
+       "annual": 1199,
+       "overage_per_unit": null
+      },
+      {
+       "units": 400000,
+       "monthly": 2099,
+       "annual": 1399,
+       "overage_per_unit": null
+      },
+      {
+       "units": 500000,
+       "monthly": 2699,
+       "annual": 1799,
+       "overage_per_unit": null
+      },
+      {
+       "units": 750000,
+       "monthly": 3299,
+       "annual": 2199,
+       "overage_per_unit": null
+      },
+      {
+       "units": 1000000,
+       "monthly": 3749,
+       "annual": 2499,
+       "overage_per_unit": null
+      },
+      {
+       "units": 1500000,
+       "monthly": 5099,
+       "annual": 3399,
+       "overage_per_unit": null
+      },
+      {
+       "units": 1750000,
+       "monthly": 5699,
+       "annual": 3799,
+       "overage_per_unit": null
+      },
+      {
+       "units": 2000000,
+       "monthly": 5999,
+       "annual": 3999,
        "overage_per_unit": null
       }
      ],
@@ -208,6 +365,13 @@
        "url": "https://zapier.com/pricing",
        "date": "2026-12-24",
        "method": "price shown after moving the task slider with Pay monthly selected (values as displayed, joined; not one sentence on the page)"
+      },
+      {
+       "field": "Team prices at the other task amounts",
+       "quote": "5K tasks: $119 annual, $178.50 monthly; 20K tasks: $249 annual, $373.50 monthly; 50K tasks: $399 annual, $598.50 monthly; 200K tasks: $999 annual, $1,499 monthly; 300K tasks: $1,199 annual, $1,799 monthly; 400K tasks: $1,399 annual, $2,099 monthly; 500K tasks: $1,799 annual, $2,699 monthly; 750K tasks: $2,199 annual, $3,299 monthly; 1M tasks: $2,499 annual, $3,749 monthly; 1.5M tasks: $3,399 annual, $5,099 monthly; 1.75M tasks: $3,799 annual, $5,699 monthly; 2M tasks: $3,999 annual, $5,999 monthly",
+       "url": "https://zapier.com/pricing",
+       "date": "2026-12-24",
+       "method": "each amount picked in the task list on the pricing page, billed yearly then monthly (values as displayed, joined; not one sentence on the page)"
       }
      ],
      "checked_on": "2026-12-24",
@@ -298,6 +462,12 @@
        "monthly": 116.47,
        "annual": 99,
        "overage_per_unit": null
+      },
+      {
+       "units": 300000,
+       "monthly": 214.31,
+       "annual": 182.16,
+       "overage_per_unit": null
       }
      ],
      "sources": [
@@ -321,9 +491,16 @@
        "url": "https://help.make.com/extra-credits",
        "date": "2026-12-24",
        "method": "read on the page"
+      },
+      {
+       "field": "Core prices above 150,000 credits",
+       "quote": "300,000 credits: $182.16 annual, $214.31 monthly",
+       "url": "https://www.make.com/en/pricing",
+       "date": "2026-12-24",
+       "method": "credit slider moved on the pricing page, annual billing then monthly (values as displayed, joined; not one sentence on the page)"
       }
      ],
-     "checked_on": "2026-12-20",
+     "checked_on": "2026-12-24",
      "change_log": [],
      "extra": {
       "block": 1000,
@@ -364,6 +541,54 @@
        "monthly": 180.53,
        "annual": 153.45,
        "overage_per_unit": null
+      },
+      {
+       "units": 300000,
+       "monthly": 315.93,
+       "annual": 268.54,
+       "overage_per_unit": null
+      },
+      {
+       "units": 500000,
+       "monthly": 482.67,
+       "annual": 410.27,
+       "overage_per_unit": null
+      },
+      {
+       "units": 750000,
+       "monthly": 678.75,
+       "annual": 576.94,
+       "overage_per_unit": null
+      },
+      {
+       "units": 1000000,
+       "monthly": 880.86,
+       "annual": 748.73,
+       "overage_per_unit": null
+      },
+      {
+       "units": 1500000,
+       "monthly": 1268.44,
+       "annual": 1078.18,
+       "overage_per_unit": null
+      },
+      {
+       "units": 2000000,
+       "monthly": 1620.79,
+       "annual": 1377.67,
+       "overage_per_unit": null
+      },
+      {
+       "units": 2500000,
+       "monthly": 2001.32,
+       "annual": 1701.13,
+       "overage_per_unit": null
+      },
+      {
+       "units": 3000000,
+       "monthly": 2333.94,
+       "annual": 1983.85,
+       "overage_per_unit": null
       }
      ],
      "sources": [
@@ -387,9 +612,16 @@
        "url": "https://help.make.com/extra-credits",
        "date": "2026-12-24",
        "method": "read on the page"
+      },
+      {
+       "field": "Pro prices above 150,000 credits",
+       "quote": "300,000 credits: $268.54 annual, $315.93 monthly; 500,000 credits: $410.27 annual, $482.67 monthly; 750,000 credits: $576.94 annual, $678.75 monthly; 1,000,000 credits: $748.73 annual, $880.86 monthly; 1,500,000 credits: $1,078.18 annual, $1,268.44 monthly; 2,000,000 credits: $1,377.67 annual, $1,620.79 monthly; 2,500,000 credits: $1,701.13 annual, $2,001.32 monthly; 3,000,000 credits: $1,983.85 annual, $2,333.94 monthly",
+       "url": "https://www.make.com/en/pricing",
+       "date": "2026-12-24",
+       "method": "credit slider moved on the pricing page, annual billing then monthly (values as displayed, joined; not one sentence on the page)"
       }
      ],
-     "checked_on": "2026-12-20",
+     "checked_on": "2026-12-24",
      "change_log": [],
      "extra": {
       "block": 1000,
@@ -430,6 +662,54 @@
        "monthly": 343.01,
        "annual": 291.56,
        "overage_per_unit": null
+      },
+      {
+       "units": 300000,
+       "monthly": 600.26,
+       "annual": 510.22,
+       "overage_per_unit": null
+      },
+      {
+       "units": 500000,
+       "monthly": 917.06,
+       "annual": 779.5,
+       "overage_per_unit": null
+      },
+      {
+       "units": 750000,
+       "monthly": 1289.62,
+       "annual": 1096.18,
+       "overage_per_unit": null
+      },
+      {
+       "units": 1000000,
+       "monthly": 1647.85,
+       "annual": 1400.67,
+       "overage_per_unit": null
+      },
+      {
+       "units": 1500000,
+       "monthly": 2317.29,
+       "annual": 1969.7,
+       "overage_per_unit": null
+      },
+      {
+       "units": 2000000,
+       "monthly": 2883.74,
+       "annual": 2451.18,
+       "overage_per_unit": null
+      },
+      {
+       "units": 2500000,
+       "monthly": 3540.3,
+       "annual": 3009.26,
+       "overage_per_unit": null
+      },
+      {
+       "units": 3000000,
+       "monthly": 4055.26,
+       "annual": 3446.97,
+       "overage_per_unit": null
       }
      ],
      "sources": [
@@ -453,9 +733,16 @@
        "url": "https://help.make.com/extra-credits",
        "date": "2026-12-24",
        "method": "read on the page"
+      },
+      {
+       "field": "Teams prices above 150,000 credits",
+       "quote": "300,000 credits: $510.22 annual, $600.26 monthly; 500,000 credits: $779.50 annual, $917.06 monthly; 750,000 credits: $1,096.18 annual, $1,289.62 monthly; 1,000,000 credits: $1,400.67 annual, $1,647.85 monthly; 1,500,000 credits: $1,969.70 annual, $2,317.29 monthly; 2,000,000 credits: $2,451.18 annual, $2,883.74 monthly; 2,500,000 credits: $3,009.26 annual, $3,540.30 monthly; 3,000,000 credits: $3,446.97 annual, $4,055.26 monthly",
+       "url": "https://www.make.com/en/pricing",
+       "date": "2026-12-24",
+       "method": "credit slider moved on the pricing page, annual billing then monthly (values as displayed, joined; not one sentence on the page)"
       }
      ],
-     "checked_on": "2026-12-20",
+     "checked_on": "2026-12-24",
      "change_log": [],
      "extra": {
       "block": 1000,
