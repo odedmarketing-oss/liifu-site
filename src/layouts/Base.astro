@@ -80,6 +80,7 @@ const GA4_ID = 'G-BGCN8HS4P9'; // Liifu GA4 property 571316896, web stream liifu
     <slot name="head" />
   </head>
   <body>
+    <a class="skip" href="#content">Skip to main content</a>
     <header class="site-header">
       <div class="bar-inner">
         <a class="brand" href="/"><img src="/logo-mark.svg" width="40" height="40" alt="" />Liifu</a>
@@ -88,7 +89,7 @@ const GA4_ID = 'G-BGCN8HS4P9'; // Liifu GA4 property 571316896, web stream liifu
         <nav id="main-nav" aria-label="Main">{NAV.map(([href, label]) => <a href={href} aria-current={href === here ? 'page' : undefined}>{label}</a>)}</nav>
       </div>
     </header>
-    <main><slot /></main>
+    <main id="content" tabindex="-1"><slot /></main>
     <script is:inline>
       // Wide tables: mark the table box while columns are hidden to the right, so CSS can shade that edge (scrollbars
       // stay hidden on macOS, iOS and Android until you scroll). Layout only; no content changes.

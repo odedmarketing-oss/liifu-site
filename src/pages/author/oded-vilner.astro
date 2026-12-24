@@ -2,6 +2,8 @@
 // Author page (playbook 7.2, Foundation 1.19). Photo and bio facts are Oded's own, taken from his approved Site A author page
 // (pickupfinch-site src/pages/author/oded-vilner.astro, D7) and reworded; Oded: "use site a's", 2026-12-20.
 import Base from '../../layouts/Base.astro';
+import { articlesFrom } from '../../lib/articles.mjs';
+const PAGES = articlesFrom(import.meta.glob('../*.astro', { query: '?raw', import: 'default', eager: true }));
 const url = 'https://liifu.com/author/oded-vilner/';
 const linkedin = 'https://www.linkedin.com/in/oded-vilner/';
 const ld = {
@@ -28,5 +30,9 @@ const ld = {
     <h2>How his pages are made</h2>
     <p>Liifu pages are researched, not tested. Prices and plan terms come from the vendor's own website and are shown with the date they were checked. See <a href="/how-we-review/">how we review</a>.</p>
     <p><a href={linkedin}>Oded Vilner on LinkedIn</a></p>
+    <h2>Pages by Oded</h2>
+    <ul>
+      {PAGES.map((p) => <li><a href={p.href}>{p.label}</a></li>)}
+    </ul>
   </article>
 </Base>
