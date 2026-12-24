@@ -1,0 +1,77 @@
+---
+import { checkTile } from '../lib/tilefrom.mjs';
+import Base from '../layouts/Base.astro';
+import Toc from '../components/Toc.astro';
+import Sources from '../components/Sources.astro';
+import Finder from '../components/Finder.astro';
+import RunsTable from '../components/RunsTable.astro';
+import FactCards from '../components/FactCards.astro';
+import { ASSUMPTIONS } from '../lib/ledger.mjs';
+import { cardsFor, runs, views } from '../lib/cards.mjs';
+import { fmt, cost, show, vendor, checkedSpan, articleLd, longDate } from '../lib/versus.mjs';
+
+const IDS = ['n8n', 'make'];
+const span = checkedSpan(IDS);
+checkTile('/n8n-vs-make/', span.text);
+const published = '2026-12-29';
+const updated = span.lastIso > published ? span.lastIso : published;
+const STEPS = [1, 3, 5, 10];
+// Plan sizes: n8n cloud execution limits, and Make Core credit sizes.
+const n8nSizes = vendor('n8n').plans.filter((p) => p.hosting === 'cloud').flatMap((p) => p.tiers.map((t) => ({ plan: p.plan, units: t.units })));
+const makeSizes = vendor('make').plans.find((p) => p.plan === 'Core').tiers.map((t) => ({ plan: 'Core', units: t.units, annual: t.annual }));
+const perRun = (steps) => steps + vendor('make').units_per_run.low_extra;
+const H1 = 'n8n vs Make: how far each plan goes as workflows get longer';
+const url = 'https://liifu.com/n8n-vs-make/';
+const crumb = { '@type': 'ListItem', position: 3, name: 'n8n vs Make', item: url };
+const TOC = [
+  { id: 'cards-h', text: 'Pick your monthly runs' },
+  { id: 'side', text: 'Compare the two side by side' },
+  { id: 'reach', text: 'How many runs your plan covers' },
+  { id: 'method', text: 'How we built this' },
+  { id: 'sources', text: 'Sources and change log' },
+];
+---
+<Base title="n8n vs Make: Cost and Plan Limits Compared | Liifu" description="How many workflow runs n8n Cloud and Make plans cover at 1 to 10 steps, and what a 5-step workflow costs, from dated vendor prices.">
+  <script type="application/ld+json" slot="head" set:html={JSON.stringify(articleLd(H1, published, updated, crumb))} />
+  <article data-page-type="comparison">
+    <p class="crumbs"><a href="/">Liifu</a> / <a href="/software/">Software</a></p>
+    <h1>{H1}</h1>
+    <p class="byline">By <a href="/author/oded-vilner/">Oded Vilner</a> · Updated {longDate(updated)} · <strong>Researched, not tested</strong> · Prices checked {span.text}</p>
+    <p class="funding" data-boilerplate><strong>How this site is paid for:</strong> this page has no affiliate links today, so Liifu earns nothing if you sign up with either vendor. Vendors cannot pay to be listed or to move up. If that changes, a disclosure will appear here, above the first paid link.</p>
+
+    <section class="slip" aria-labelledby="quick">
+      <h2 id="quick">Quick answer</h2>
+      <p>Your monthly price at {fmt(runs[1])} runs of a {STEPS[2]}-step workflow, billed annually: <strong>n8n Cloud {show('n8n', cost('n8n', runs[1], STEPS[2]))}</strong>, <strong>Make {show('make', cost('make', runs[1], STEPS[2]))}</strong>.</p>
+      <p>n8n counts one execution per run, however long your workflow is. Make counts a credit for each step and one for the trigger, so the longer the workflow, the fewer runs your Make plan covers. n8n is priced in euros and Make in US dollars; we do not convert, so we do not say which is cheaper for you.</p>
+    </section>
+
+    <Toc items={TOC} />
+
+    <Finder runs={runs} views={views} viewLabels={ASSUMPTIONS.billing_labels} defaultRuns={runs[1]} defaultView="annual" cards={cardsFor(IDS)}>
+      <p class="note">These cards price {ASSUMPTIONS.workflow}. n8n also sells a self-hosted Business licence; it needs your own server, so it is left out.</p>
+    </Finder>
+
+    <section aria-labelledby="side">
+      <h2 id="side">Compare the two side by side</h2>
+      <RunsTable ids={IDS} />
+    </section>
+
+    <section aria-labelledby="reach">
+      <h2 id="reach">How many runs your plan covers</h2>
+      <p>Runs a month included in each n8n Cloud size and each Make Core size, before any extra usage. Make Pro and Teams are sold in the Core sizes and in larger ones.</p>
+      <FactCards items={[
+        ...n8nSizes.map((p) => ({ name: `n8n ${p.plan}`, sub: `${fmt(p.units)} executions a month`, facts: [{ label: 'Any length', value: `${fmt(p.units)} runs` }] })),
+        { name: 'Make Free', sub: `${fmt(vendor('make').plans.find((p) => p.plan === 'Free').tiers[0].units)} credits a month`, facts: STEPS.map((s) => ({ label: `${s} ${s === 1 ? 'step' : 'steps'}`, value: `${fmt(Math.floor(vendor('make').plans.find((p) => p.plan === 'Free').tiers[0].units / perRun(s)))} runs` })) },
+        ...makeSizes.map((p) => ({ name: `Make ${p.plan}`, sub: `${fmt(p.units)} credits a month`, facts: STEPS.map((s) => ({ label: `${s} ${s === 1 ? 'step' : 'steps'}`, value: `${fmt(Math.floor(p.units / perRun(s)))} runs` })) })),
+      ]} />
+      <p>You can see every plan and size we recorded in the <a href="/zapier-alternatives/#ledger">price ledger</a>.</p>
+    </section>
+
+    <section class="method" data-boilerplate aria-labelledby="method">
+      <h2 id="method">How we built this</h2>
+      <p>We did not test these products ourselves. Plan sizes, prices and counting rules come from each vendor's own pages, and the figures are computed by code. Taxes, hosting and feature differences are not counted. See <a href="/how-we-review/">how we review</a>, or enter your own numbers in the <a href="/workflow-automation-cost/">cost calculator</a>.</p>
+    </section>
+
+    <Sources ids={IDS} />
+  </article>
+</Base>

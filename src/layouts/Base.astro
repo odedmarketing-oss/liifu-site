@@ -22,7 +22,7 @@ const NAV = [
 ];
 const here = Astro.url.pathname;
 // og:type (copied from Site A, Plan 213ip-32): author page = profile; pages with an author byline = article; else website.
-const ARTICLES = new Set(['/make-vs-zapier/', '/workflow-automation-cost/', '/how-we-review/', '/zapier-alternatives/', '/ai-automation-consultant/', '/ai-agent-development-companies/']);
+const ARTICLES = new Set(['/make-vs-zapier/', '/n8n-vs-make/', '/workflow-automation-cost/', '/how-we-review/', '/zapier-alternatives/', '/ai-automation-consultant/', '/ai-agent-development-companies/']);
 const ogType = here.startsWith('/author/') ? 'profile' : ARTICLES.has(here) ? 'article' : 'website';
 const GA4_ID = 'G-BGCN8HS4P9'; // Liifu GA4 property 571316896, web stream liifu.com (Plan 2026-12-22 ga4-property-created); not a secret
 // Own-visit marker (copied default, Site A Plan 213ip-74; this comment stays out of the built HTML): our own browsers carry the

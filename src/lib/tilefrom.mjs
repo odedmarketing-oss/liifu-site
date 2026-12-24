@@ -11,6 +11,7 @@ export const lowestPaid = (rows) => Math.min(...rows.filter((r) => r.vendor.curr
 // comparison boxes show the read dates of the vendors the page compares
 const COMPARE = {
   '/make-vs-zapier/': ['make', 'zapier'],
+  '/n8n-vs-make/': ['n8n', 'make'],
 };
 
 export function tileFrom(path) {
