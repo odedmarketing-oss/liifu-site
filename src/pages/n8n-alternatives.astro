@@ -1,0 +1,93 @@
+---
+import { checkTile } from '../lib/tilefrom.mjs';
+import Base from '../layouts/Base.astro';
+import Toc from '../components/Toc.astro';
+import Sources from '../components/Sources.astro';
+import Finder from '../components/Finder.astro';
+import RunsTable from '../components/RunsTable.astro';
+import { ASSUMPTIONS } from '../lib/ledger.mjs';
+import { cardsFor, runs, views } from '../lib/cards.mjs';
+import { fmt, cost, show, vendor, checkedSpan, articleLd, longDate } from '../lib/versus.mjs';
+
+const ALT = ['make', 'zapier', 'activepieces'];
+const IDS = ['n8n', ...ALT];
+const span = checkedSpan(IDS);
+checkTile('/n8n-alternatives/', span.text);
+const published = '2026-12-30';
+const updated = span.lastIso > published ? span.lastIso : published;
+const STEPS = 5;
+const lowest = (runs) => {
+  const got = ALT.map((id) => ({ id, c: cost(id, runs, STEPS) })).filter((x) => x.c.computable);
+  return got.filter((x) => !got.some((o) => o !== x && o.c.high < x.c.low)).map((x) => `${vendor(x.id).name} (${show(x.id, x.c)})`).join(' and ');
+};
+const limit = (id) => [...new Set(vendor(id).plans.filter((p) => (p.hosting ?? 'cloud') === 'cloud').map((p) => `${p.plan}: ${p.over_limit ?? 'not stated on the pages we read'}`))];
+const H1 = 'n8n alternatives: what the same monthly runs cost elsewhere';
+const url = 'https://liifu.com/n8n-alternatives/';
+const crumb = { '@type': 'ListItem', position: 3, name: 'n8n alternatives', item: url };
+const TOC = [
+  { id: 'cards-h', text: 'Pick your monthly runs' },
+  { id: 'side', text: 'Compare the tools side by side' },
+  { id: 'count', text: 'What each alternative counts' },
+  { id: 'limit', text: 'What happens past the limit' },
+  { id: 'method', text: 'How we built this' },
+  { id: 'sources', text: 'Sources and change log' },
+];
+---
+<Base title="n8n Alternatives and What They Cost | Liifu" description="What Make, Zapier and Activepieces cost a month next to n8n Cloud at 200, 2,000 and 20,000 workflow runs, from dated prices.">
+  <script type="application/ld+json" slot="head" set:html={JSON.stringify(articleLd(H1, published, updated, crumb))} />
+  <article data-page-type="comparison">
+    <p class="crumbs"><a href="/">Liifu</a> / <a href="/software/">Software</a></p>
+    <h1>{H1}</h1>
+    <p class="byline">By <a href="/author/oded-vilner/">Oded Vilner</a> · Updated {longDate(updated)} · <strong>Researched, not tested</strong> · Prices checked {span.text}</p>
+    <p class="funding" data-boilerplate><strong>How this site is paid for:</strong> this page has no affiliate links today, so Liifu earns nothing if you sign up with any vendor here. Vendors cannot pay to be listed or to move up. If that changes, a disclosure will appear here, above the first paid link.</p>
+
+    <section class="slip" aria-labelledby="quick">
+      <h2 id="quick">Quick answer</h2>
+      <p>Your lowest dollar price for a {STEPS}-step workflow among three n8n alternatives, billed annually:</p>
+      <ul>
+        {runs.map((r) => <li><strong>{fmt(r)} runs a month:</strong> {lowest(r)}.</li>)}
+      </ul>
+      <p>n8n Cloud is priced in euros. We do not convert, so we do not say whether an alternative is cheaper for you than n8n.</p>
+    </section>
+
+    <Toc items={TOC} />
+
+    <Finder runs={runs} views={views} viewLabels={ASSUMPTIONS.billing_labels} defaultRuns={runs[1]} defaultView="annual" cards={cardsFor(IDS)}>
+      <p class="note">These cards price {ASSUMPTIONS.workflow}. "Up to" means a smaller plan plus extra usage could cost you less, at a rate the vendor does not publish.</p>
+    </Finder>
+
+    <section aria-labelledby="side">
+      <h2 id="side">Compare the tools side by side</h2>
+      <RunsTable ids={IDS} />
+    </section>
+
+    <section aria-labelledby="count">
+      <h2 id="count">What each alternative counts</h2>
+      <dl>
+        {ALT.map((id) => (
+          <Fragment>
+            <dt>{vendor(id).name} ({vendor(id).unit})</dt>
+            <dd>{vendor(id).unit_rule.text}</dd>
+          </Fragment>
+        ))}
+      </dl>
+    </section>
+
+    <section aria-labelledby="limit">
+      <h2 id="limit">What happens past the limit</h2>
+      {IDS.map((id) => (
+        <Fragment>
+          <h3>{vendor(id).name}</h3>
+          <ul>{limit(id).map((t) => <li>{t}</li>)}</ul>
+        </Fragment>
+      ))}
+    </section>
+
+    <section class="method" data-boilerplate aria-labelledby="method">
+      <h2 id="method">How we built this</h2>
+      <p>We did not test these products ourselves. Prices, limits and counting rules come from each vendor's own pages, and costs are computed by code. Features, support, hosting and taxes are not compared. See <a href="/how-we-review/">how we review</a>, or enter your own numbers in the <a href="/workflow-automation-cost/">cost calculator</a>.</p>
+    </section>
+
+    <Sources ids={IDS} />
+  </article>
+</Base>
