@@ -12,6 +12,8 @@
 //     screenshots of 2026-12-04; content inside a box that scrolls sideways on purpose does not count)
 //   3 a table wider than its box shows the "more to the right" cue (no tables yet)
 //   4 no request goes to another host (Liifu loads no third-party script until the consent banner and GA4 exist)
+//   6 a page with the usage picker: every choice shows one price per card, dollar prices in cost order; the compare
+//     tool shows one column per ticked tool
 //   5 an unknown URL answers HTTP 404 with the not-found page
 // Other websites are never contacted: every request that is not to the local test server is blocked and recorded.
 // Screenshots of the first screen (phone and desktop) are saved under browser-shots/<browser>/ for a human to look at.
@@ -91,6 +93,26 @@ for (const path of pages) {
       const cut = await page.evaluate(() => [...document.querySelectorAll('.scroll > .table-wrap')].filter((w) => w.scrollWidth > w.clientWidth + 2 && !w.parentNode.classList.contains('pf-more')).length);
       check(cut === 0, where, `${cut} cut table(s) without the scroll cue`);
       check(blocked.length === 0, where, `request to another host (the site loads no third-party script yet): ${blocked[0]}`);
+      if (size.interact && await page.locator('#picker').count()) {
+        for (const id of await page.locator('#picker input[name="runs"]').evaluateAll((l) => l.map((i) => i.id))) {
+          for (const bill of await page.locator('#picker input[name="billing"]').evaluateAll((l) => l.map((i) => i.id))) {
+            await page.locator(`label[for="${id}"]`).click();
+            await page.locator(`label[for="${bill}"]`).click();
+            const r = await page.evaluate(() => [...document.querySelectorAll('.lfinder .card')]
+              .sort((a, b) => Number(getComputedStyle(a).order) - Number(getComputedStyle(b).order))
+              .map((c) => [...c.querySelectorAll('.price')].filter((e) => getComputedStyle(e).display !== 'none').map((e) => e.querySelector('.amount').firstChild.textContent.trim())));
+            check(r.every((x) => x.length === 1), where, `${id}/${bill}: a card does not show exactly one price`);
+            const usd = r.map((x) => (x[0] ?? '').replace(/^up to /, '')).filter((t) => t.startsWith('$')).map((t) => Number(t.split(' to ').at(-1).replace(/[$,]/g, '')));
+            check(usd.length > 0 && usd.every((n, i) => i === 0 || n >= usd[i - 1]), where, `${id}/${bill}: dollar cards not in cost order (${usd})`);
+          }
+        }
+      }
+      if (size.interact && await page.locator('.cmp').count()) {
+        const columns = () => page.evaluate(() => [...document.querySelectorAll('.cmp thead th[data-col]')].filter((e) => getComputedStyle(e).display !== 'none').length);
+        const before = await columns();
+        await page.locator('.cmp-pick input[data-name]:not(:checked) + label').first().click();
+        check(await columns() === before + 1, where, `compare: ticking a tool did not add a column (${before} before)`);
+      }
       if (size.shot) {
         await page.evaluate(() => window.scrollTo(0, 0));
         await page.reload({ waitUntil: 'load' });
