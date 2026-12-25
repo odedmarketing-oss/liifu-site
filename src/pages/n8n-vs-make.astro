@@ -24,7 +24,6 @@ const H1 = 'n8n vs Make: how far each plan goes as workflows get longer';
 const url = 'https://liifu.com/n8n-vs-make/';
 const crumb = { '@type': 'ListItem', position: 3, name: 'n8n vs Make', item: url };
 const TOC = [
-  { id: 'cards-h', text: 'Pick your monthly runs' },
   { id: 'side', text: 'Compare the two side by side' },
   { id: 'reach', text: 'How many runs your plan covers' },
   { id: 'method', text: 'How we built this' },
@@ -39,6 +38,10 @@ const TOC = [
     <p class="byline">By <a href="/author/oded-vilner/">Oded Vilner</a> · Updated {longDate(updated)} · <strong>Researched, not tested</strong> · Prices checked {span.text}</p>
     <p class="funding" data-boilerplate><strong>How this site is paid for:</strong> this page has no affiliate links today, so Liifu earns nothing if you sign up with either vendor. Vendors cannot pay to be listed or to move up. If that changes, a disclosure will appear here, above the first paid link.</p>
 
+    <Finder runs={runs} views={views} viewLabels={ASSUMPTIONS.billing_labels} defaultRuns={runs[1]} defaultView="annual" cards={cardsFor(IDS)}>
+      <p class="note">These cards price {ASSUMPTIONS.workflow}. n8n also sells a self-hosted Business licence; it needs your own server, so it is left out.</p>
+    </Finder>
+
     <section class="slip" aria-labelledby="quick">
       <h2 id="quick">Quick answer</h2>
       <p>Your monthly price at {fmt(runs[1])} runs of a {STEPS[2]}-step workflow, billed annually: <strong>n8n Cloud {show('n8n', cost('n8n', runs[1], STEPS[2]))}</strong>, <strong>Make {show('make', cost('make', runs[1], STEPS[2]))}</strong>.</p>
@@ -47,9 +50,6 @@ const TOC = [
 
     <Toc items={TOC} />
 
-    <Finder runs={runs} views={views} viewLabels={ASSUMPTIONS.billing_labels} defaultRuns={runs[1]} defaultView="annual" cards={cardsFor(IDS)}>
-      <p class="note">These cards price {ASSUMPTIONS.workflow}. n8n also sells a self-hosted Business licence; it needs your own server, so it is left out.</p>
-    </Finder>
 
     <section aria-labelledby="side">
       <h2 id="side">Compare the two side by side</h2>
