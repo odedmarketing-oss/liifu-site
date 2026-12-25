@@ -18,7 +18,12 @@ export function cardsFor(ids) {
     const lowest = row.vendor.currency === 'USD' && usd.filter((o) => o.cost.computable).length > 1 && (lowestGroup(usd).USD ?? []).includes(row.vendor.name);
     const rank = (o) => { const c = o.cells[i][b]; return [!c.computable ? 2 : o.vendor.currency === 'USD' ? 0 : 1, c.computable ? c.high : 0, c.computable ? c.low : 0]; };
     const sorted = [...rows].sort((a, c) => { const A = rank(a), C = rank(c); return A[0] - C[0] || A[1] - C[1] || A[2] - C[2]; });
+    // price bar, as on Site A: dollar prices against the dearest one at the same runs and billing; euros get none
+    const top = Math.max(0, ...usd.filter((o) => o.cost.computable).map((o) => o.cost.high));
+    const pct = (n) => Math.round((n / top) * 1000) / 10;
+    const bar = row.vendor.currency === 'USD' && x.computable && top > 0 ? { solid: pct(x.low), span: Math.max(0, Math.round((pct(x.high) - pct(x.low)) * 10) / 10) } : null;
     return [`${r}-${b}`, {
+      bar,
       order: sorted.indexOf(row),
       ribbon: lowest ? 'Lowest dollar price we could compute' : null,
       computable: x.computable,

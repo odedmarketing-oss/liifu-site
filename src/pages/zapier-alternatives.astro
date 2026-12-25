@@ -58,7 +58,6 @@ const ld = {
   ],
 };
 const TOC = [
-  { id: 'cards-h', text: 'Pick your monthly runs' },
   { id: 'cost', text: 'Compare the tools side by side' },
   { id: 'units', text: 'What each tool counts as one unit of usage' },
   { id: 'ledger', text: 'Plans, prices and sources we recorded' },
@@ -74,6 +73,10 @@ const TOC = [
     <p class="byline">By <a href="/author/oded-vilner/">Oded Vilner</a> · Updated {longDate(updated)} · <strong>Researched, not tested</strong> · Prices checked {checked}</p>
     <p class="funding" data-boilerplate><strong>How this site is paid for:</strong> this page has no affiliate links today, so Liifu earns nothing if you sign up with any vendor here. Vendors cannot pay to be listed or to move up. If that changes, a disclosure will appear here, above the first paid link.</p>
 
+    <Finder runs={runs} views={views} viewLabels={ASSUMPTIONS.billing_labels} defaultRuns={runs[1]} defaultView="annual" cards={cards}>
+      <p class="note">Where a vendor sells extra usage at a published price, a smaller plan plus extras counts when it costs less. "Up to" means a smaller plan plus extras could cost less, at a rate the vendor does not publish.</p>
+    </Finder>
+
     <section class="slip" aria-labelledby="quick">
       <h2 id="quick">Quick answer</h2>
       <p>For one workflow, the lowest dollar price we could compute among these tools, by how often you run it:</p>
@@ -82,14 +85,10 @@ const TOC = [
           <li><strong>{fmt(q.runs)} runs a month:</strong> billed annually, {q.by.annual.length ? q.by.annual.join(' and ') : 'not computable'}; billed monthly, {q.by.monthly.length ? q.by.monthly.join(' and ') : 'not computable'}.</li>
         ))}
       </ul>
-      <p>Priced workflow: {ASSUMPTIONS.workflow}. The tools do not count alike: Zapier charges you by the step, n8n and Activepieces by the run, and Make by the step plus the trigger. Your plan behind each price is in the cards below. Where a card says "not computable", it also says why. Euro prices (n8n) are not converted, so n8n is never ranked against your dollar options. A lower price does not mean a better tool for you: features, limits and support differ.</p>
+      <p>Priced workflow: {ASSUMPTIONS.workflow}. The tools do not count alike: Zapier charges you by the step, n8n and Activepieces by the run, and Make by the step plus the trigger. Your plan behind each price is in the cards above. Where a card says "not computable", it also says why. Euro prices (n8n) are not converted, so n8n is never ranked against your dollar options. A lower price does not mean a better tool for you: features, limits and support differ.</p>
     </section>
 
     <Toc items={TOC} />
-
-    <Finder runs={runs} views={views} viewLabels={ASSUMPTIONS.billing_labels} defaultRuns={runs[1]} defaultView="annual" cards={cards}>
-      <p class="note">Where a vendor sells extra usage at a published price, a smaller plan plus extras counts when it costs less. "Up to" means a smaller plan plus extras could cost less, at a rate the vendor does not publish.</p>
-    </Finder>
 
     <h2 id="cost">Compare the tools side by side</h2>
     <p>Assumptions, printed once: {ASSUMPTIONS.notes.join(' ')}</p>

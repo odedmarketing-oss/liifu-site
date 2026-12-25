@@ -18,6 +18,7 @@ const keys = runs.flatMap((r) => views.map((b) => `${r}-${b}`));
       {views.map((b) => <Fragment><input type="radio" name="billing" id={`b-${b}`} value={b} checked={b === defaultView} /><label for={`b-${b}`}>{viewLabels[b]}</label></Fragment>)}
     </fieldset>
   </form>
+  <p class="finder-note">The bar compares dollar prices at the runs and billing you picked: longer costs more. Euro prices get no bar.</p>
   <ol class="cards cards-6">
     {cards.map((c) => (
       <li class="card" data-vendor={c.id} style={keys.map((k) => `--o${k}:${c.by[k].order}`).join(';')}>
@@ -27,6 +28,7 @@ const keys = runs.flatMap((r) => views.map((b) => `${r}-${b}`));
           {keys.map((k) => (
             <div class="price" data-k={k}>
               <p class={`amount${c.by[k].computable ? '' : ' amount-none'}`}>{c.by[k].amount}<span> {c.by[k].suffix}</span></p>
+              {c.by[k].bar && <div class="meter" aria-hidden="true"><i class="solid" style={`width:${c.by[k].bar.solid}%`}></i><i class="span" style={`width:${c.by[k].bar.span}%`}></i></div>}
               <p class="how">{c.by[k].how}</p>
             </div>
           ))}
