@@ -25,7 +25,6 @@ const H1 = 'n8n alternatives: what the same monthly runs cost elsewhere';
 const url = 'https://liifu.com/n8n-alternatives/';
 const crumb = { '@type': 'ListItem', position: 3, name: 'n8n alternatives', item: url };
 const TOC = [
-  { id: 'cards-h', text: 'Pick your monthly runs' },
   { id: 'side', text: 'Compare the tools side by side' },
   { id: 'count', text: 'What each alternative counts' },
   { id: 'limit', text: 'What happens past the limit' },
@@ -41,6 +40,10 @@ const TOC = [
     <p class="byline">By <a href="/author/oded-vilner/">Oded Vilner</a> · Updated {longDate(updated)} · <strong>Researched, not tested</strong> · Prices checked {span.text}</p>
     <p class="funding" data-boilerplate><strong>How this site is paid for:</strong> this page has no affiliate links today, so Liifu earns nothing if you sign up with any vendor here. Vendors cannot pay to be listed or to move up. If that changes, a disclosure will appear here, above the first paid link.</p>
 
+    <Finder runs={runs} views={views} viewLabels={ASSUMPTIONS.billing_labels} defaultRuns={runs[1]} defaultView="annual" cards={cardsFor(IDS)}>
+      <p class="note">These cards price {ASSUMPTIONS.workflow}. "Up to" means a smaller plan plus extra usage could cost you less, at a rate the vendor does not publish.</p>
+    </Finder>
+
     <section class="slip" aria-labelledby="quick">
       <h2 id="quick">Quick answer</h2>
       <p>Your lowest dollar price for a {STEPS}-step workflow among three n8n alternatives, billed annually:</p>
@@ -52,9 +55,6 @@ const TOC = [
 
     <Toc items={TOC} />
 
-    <Finder runs={runs} views={views} viewLabels={ASSUMPTIONS.billing_labels} defaultRuns={runs[1]} defaultView="annual" cards={cardsFor(IDS)}>
-      <p class="note">These cards price {ASSUMPTIONS.workflow}. "Up to" means a smaller plan plus extra usage could cost you less, at a rate the vendor does not publish.</p>
-    </Finder>
 
     <section aria-labelledby="side">
       <h2 id="side">Compare the tools side by side</h2>
