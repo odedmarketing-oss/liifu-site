@@ -39,22 +39,22 @@ const freeUnits = (id) => fmt(plan(id, 'Free').tiers[0].units);
 const perRun = (id) => steps + V[id].units_per_run.low_extra;
 // run counts at which this tool is (one of) the lowest dollar prices, billed annually
 const winsAt = (name) => quick.filter((q) => q.by.annual.some((s) => s.startsWith(`${name} (`))).map((q) => fmt(q.runs));
-const winLine = (name) => (winsAt(name).length ? ` Billed annually, it is the lowest dollar price we computed at ${winsAt(name).join(' and ')} runs a month.` : '');
+const winLine = (name) => (winsAt(name).length ? ` Billed annually, it is the lowest dollar price we computed for our workflow at ${winsAt(name).join(' and ')} runs a month.` : '');
 const DETAIL = {
   zapier: {
-    who: `you run a short workflow a small number of times a month. Zapier bills each app step, so every step you add raises the usage.${winLine(V.zapier.name)}`,
+    who: `you need a trigger and one action, up to ${freeUnits('zapier')} times a month, which fits the free plan. For our workflow of a trigger and ${steps} app steps, we computed a higher price for Zapier than for Make or Activepieces at ${runs.map(fmt).join(', ')} runs a month. Every app action you add raises the task count.`,
     pros: ['Checking for new data and starting a run use no tasks.', `There is a free plan with ${freeUnits('zapier')} tasks a month.`, 'Paid plans are sold in many task sizes.'],
     catches: [`Each app step uses 1 task: a run of our ${steps}-step workflow uses ${perRun('zapier')} tasks.`, 'The free plan allows two-step Zaps only.', 'With pay-per-task on, extra tasks cost a higher rate, which the pricing page does not state.'],
   },
   make: {
-    who: `your workflow has several steps and you want to buy extra usage in blocks instead of moving up a plan size.${winLine(V.make.name)}`,
+    who: `you want to buy extra usage in blocks of ${fmt(plan('make', 'Core').extra.block)} credits instead of moving up a plan size.${winLine(V.make.name)}`,
     pros: [`There is a free plan with ${freeUnits('make')} credits a month.`, `Paid plans can buy extra credits in blocks of ${fmt(plan('make', 'Core').extra.block)}.`],
     catches: [`The trigger counts too: a run of our ${steps}-step workflow uses ${perRun('make')} credits.`, `Extra credits cost ${Math.round((plan('make', 'Core').extra.factor - 1) * 100)}% more per credit than the credits in your plan.`, 'The free plan sells no extra credits.'],
   },
   n8n: {
     who: 'your workflows are long and you are fine paying in euros: one run is one execution, however many steps it has.',
     pros: ['Adding steps does not add executions.', 'There is also a self-hosted Business licence; hosting it costs extra.'],
-    catches: ['Prices are in euros. We do not convert them, so we do not rank them against dollar prices.', `Starter: ${plan('n8n', 'Starter').over_limit}.`, `Pro: ${plan('n8n', 'Pro').over_limit}.`, 'We recorded no free cloud plan.'],
+    catches: ['Prices are in euros. We do not convert them, so we do not rank them against dollar prices.', `Starter: ${plan('n8n', 'Starter').over_limit}.`, `Pro: ${plan('n8n', 'Pro').over_limit}, plus sales tax.`, 'We recorded no free cloud plan.'],
   },
   activepieces: {
     who: `your workflows are long: one run is one credit, however many steps it has, apart from AI steps.${winLine(V.activepieces.name)}`,
@@ -71,6 +71,11 @@ const missingDetail = LEDGER.vendors.filter((v) => !DETAIL[v.id]);
 if (missingDetail.length) throw new Error(`zapier-alternatives: no detail text for ${missingDetail.map((v) => v.id)}`);
 const freeTools = LEDGER.vendors.filter((v) => v.plans.some((p) => p.plan === 'Free'));
 const zapierAt = rows.find((r) => r.vendor.id === 'zapier').cells[1].annual;
+// the Zapier line says it costs more than these two everywhere we priced; fail the build if that stops being true
+const at = (id, i, b) => rows.find((r) => r.vendor.id === id).cells[i][b];
+for (const i of runs.keys()) for (const b of views) for (const id of ['make', 'activepieces']) {
+  if (!(at('zapier', i, b).low > at(id, i, b).high)) throw new Error(`zapier-alternatives: Zapier is no longer dearer than ${id} at ${runs[i]} runs, ${b}`);
+}
 checkTile('/zapier-alternatives/', lowestPaid(rowsFor())); // the home page box shows this figure
 
 const url = 'https://liifu.com/zapier-alternatives/';
@@ -153,7 +158,7 @@ const TOC = [
         <ul>{DETAIL[row.vendor.id].catches.map((x) => <li>{x}</li>)}</ul>
       </section>
     ))}
-    <p class="note">The quote, page and date behind each fact are under <a href="#ledger">Plans, prices and sources we recorded</a>.</p>
+    <p class="note">The quote, page and date behind each price and limit are under <a href="#ledger">Plans, prices and sources we recorded</a>.</p>
 
     <h2 id="units">What each tool counts as one unit of usage</h2>
     <dl>
@@ -169,7 +174,7 @@ const TOC = [
     <h3>Is there a free Zapier alternative?</h3>
     <p>Yes, with limits. We recorded free plans for {freeTools.filter((v) => v.id !== 'zapier').map((v) => `${v.name} (${freeUnits(v.id)} ${v.unit}s a month)`).join(' and ')}.</p>
     <h3>Why can Zapier cost more for the same workflow?</h3>
-    <p>It counts each app step. Our workflow has {steps} steps, so one run uses {perRun('zapier')} tasks, while n8n and Activepieces count one unit per run. At {fmt(runs[1])} runs a month, billed annually, we computed {range(zapierAt, 'USD')} for Zapier.</p>
+    <p>It counts each app step. Our workflow has a trigger and {steps} app steps, so one run uses {perRun('zapier')} tasks, while n8n and Activepieces count one unit per run. At {fmt(runs[1])} runs a month, billed annually, we computed {range(zapierAt, 'USD')} for Zapier.</p>
     <h3>What is the cheapest alternative to Zapier?</h3>
     <p>It depends on how often you run the workflow: see the <a href="#quick">quick answer</a>. A lower price does not mean a better tool for you.</p>
 
