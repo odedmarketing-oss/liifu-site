@@ -313,6 +313,11 @@
       "path": "scripts/lib/scan-pages.mjs",
       "mode": "same",
       "baseline": "f4155cc313f0bf79721680edbbf496b18d7dcf13"
+    },
+    {
+      "path": "src/lib/tilefrom.mjs",
+      "mode": "adapted",
+      "baseline": "8613a58981f1e11bc62c56d6764007053e2c9383"
     }
   ],
   "watch_prefixes": [

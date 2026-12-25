@@ -1,4 +1,5 @@
 ---
+import { checkTile } from '../lib/tilefrom.mjs';
 import Base from '../layouts/Base.astro';
 import Toc from '../components/Toc.astro';
 import FactCards from '../components/FactCards.astro';
@@ -7,6 +8,7 @@ import { CONSULTANTS, MODELS, modelStats, priceText, usd, MIN_PROVIDERS } from '
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 const longDate = (iso) => { const [y, m, d] = iso.split('-').map(Number); return `${MONTHS[m - 1]} ${d}, ${y}`; };
 const providers = CONSULTANTS.providers;
+checkTile('/ai-automation-consultant/', providers.length); // the home page box shows this figure
 const allRows = providers.flatMap((p) => p.rows.map((r) => ({ ...r, provider: p.name })));
 const dates = [...allRows.map((r) => r.source.date), ...CONSULTANTS.unpriced.map((u) => u.date)].sort();
 const checked = longDate(dates.at(-1));

@@ -1,4 +1,5 @@
 ---
+import { checkTile } from '../lib/tilefrom.mjs';
 // Cost calculator: the same cost function as every other page, with the reader's runs, steps and billing.
 // Every figure comes from data/ledger.json and data/assumptions.json; nothing is typed here.
 import Base from '../layouts/Base.astro';
@@ -25,6 +26,7 @@ const rank = (v, c) => [!c.computable ? 2 : v.currency === 'USD' ? 0 : 1, c.comp
 const order = (list) => [...list].sort((a, b) => { const x = rank(a.v, a.c), y = rank(b.v, b.c); return x[0] - y[0] || x[1] - y[1] || x[2] - y[2]; });
 const how = (c) => (!c.computable ? c.reasons.join('; ') : `Plan: ${c.lowTier === c.highTier ? c.lowTier : `${c.lowTier} to ${c.highTier}`}`);
 const cards = order(vendors.map((v) => ({ v, c: at(v, R0) })));
+checkTile('/workflow-automation-cost/', cards.filter(({ c }) => c.computable).length); // the home page box shows this figure
 const cheapest = (runs) => {
   const got = usd.map((v) => ({ v, c: at(v, runs) })).filter((x) => x.c.computable);
   const low = got.filter((x) => !got.some((o) => o !== x && o.c.high < x.c.low));

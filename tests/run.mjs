@@ -14,8 +14,9 @@ import { consent } from './cases/consent.mjs';
 import { prepass } from './cases/prepass.mjs';
 import { scanpages } from './cases/scanpages.mjs';
 import { ledgerage } from './cases/ledgerage.mjs';
+import { tilefrom } from './cases/tilefrom.mjs';
 
-const cases = [dist, schema, duplicates, links, indexnow, consent, ledger, consultants, companies, ledgerdates, prepass, scanpages, ledgerage];
+const cases = [dist, schema, duplicates, links, indexnow, consent, ledger, consultants, companies, ledgerdates, prepass, scanpages, ledgerage, tilefrom];
 const only = process.argv[2];
 for (const c of cases) {
   if (only && c.name !== only) continue;
