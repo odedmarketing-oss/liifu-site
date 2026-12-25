@@ -26,7 +26,6 @@ const H1 = 'Make vs Zapier: what the same workflow costs on each';
 const url = 'https://liifu.com/make-vs-zapier/';
 const crumb = { '@type': 'ListItem', position: 3, name: 'Make vs Zapier', item: url };
 const TOC = [
-  { id: 'cards-h', text: 'Pick your monthly runs' },
   { id: 'side', text: 'Compare the two side by side' },
   { id: 'grid', text: 'How your workflow length changes it' },
   { id: 'units', text: 'Why your two bills differ' },
@@ -42,6 +41,10 @@ const TOC = [
     <p class="byline">By <a href="/author/oded-vilner/">Oded Vilner</a> · Updated {longDate(updated)} · <strong>Researched, not tested</strong> · Prices checked {span.text}</p>
     <p class="funding" data-boilerplate><strong>How this site is paid for:</strong> this page has no affiliate links today, so Liifu earns nothing if you sign up with either vendor. Vendors cannot pay to be listed or to move up. If that changes, a disclosure will appear here, above the first paid link.</p>
 
+    <Finder runs={runs} views={views} viewLabels={ASSUMPTIONS.billing_labels} defaultRuns={runs[1]} defaultView="annual" cards={cardsFor(IDS)}>
+      <p class="note">These cards price {ASSUMPTIONS.workflow}. "Up to" means a smaller plan plus extra usage could cost you less, at a rate the vendor does not publish.</p>
+    </Finder>
+
     <section class="slip" aria-labelledby="quick">
       <h2 id="quick">Quick answer</h2>
       <p>Your monthly price for a {STEPS[2]}-step workflow, billed annually:</p>
@@ -53,9 +56,6 @@ const TOC = [
 
     <Toc items={TOC} />
 
-    <Finder runs={runs} views={views} viewLabels={ASSUMPTIONS.billing_labels} defaultRuns={runs[1]} defaultView="annual" cards={cardsFor(IDS)}>
-      <p class="note">These cards price {ASSUMPTIONS.workflow}. "Up to" means a smaller plan plus extra usage could cost you less, at a rate the vendor does not publish.</p>
-    </Finder>
 
     <section aria-labelledby="side">
       <h2 id="side">Compare the two side by side</h2>
