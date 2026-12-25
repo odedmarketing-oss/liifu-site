@@ -37,7 +37,7 @@ const keys = runs.flatMap((r) => views.map((b) => `${r}-${b}`));
         <ul class="chipfacts">
           {c.facts.map((f) => <li data-s="info"><b>{f.label}</b><span>{f.text}</span></li>)}
         </ul>
-        <div class="card-act"><p class="card-links"><a class="btn btn-quiet" href={c.url} rel="nofollow" aria-label={`${c.name} pricing page`}>Pricing page</a></p></div>
+        <div class="card-act"><p class="card-links">{c.detail && <a class="btn" href={c.detail} aria-label={`${c.name}: pros, cons and billing catches`}>Pros, cons and billing catches</a>}<a class="btn btn-quiet" href={c.url} rel="nofollow" aria-label={`${c.name} pricing page`}>Pricing page</a></p></div>
       </li>
     ))}
   </ol>
