@@ -3,7 +3,8 @@ import Base from '../layouts/Base.astro';
 import Toc from '../components/Toc.astro';
 import Finder from '../components/Finder.astro';
 import RunsTable from '../components/RunsTable.astro';
-import { cardsFor } from '../lib/cards.mjs';
+import { cardsFor, rowsFor } from '../lib/cards.mjs';
+import { checkTile, lowestPaid } from '../lib/tilefrom.mjs';
 import { LEDGER, ASSUMPTIONS, costTable, range, money, lowestGroup } from '../lib/ledger.mjs';
 
 const rows = costTable();
@@ -29,6 +30,7 @@ const quick = runs.map((r, i) => ({
 }));
 
 const cards = cardsFor();
+checkTile('/zapier-alternatives/', lowestPaid(rowsFor())); // the home page box shows this figure
 
 const url = 'https://liifu.com/zapier-alternatives/';
 const ld = {
