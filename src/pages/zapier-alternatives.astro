@@ -54,7 +54,7 @@ const DETAIL = {
   n8n: {
     who: 'your workflows are long and you are fine paying in euros: one run is one execution, however many steps it has.',
     pros: ['Adding steps does not add executions.', 'There is also a self-hosted Business licence; hosting it costs extra.'],
-    catches: ['Prices are in euros. We do not convert them, so we do not rank them against dollar prices.', `Starter: ${plan('n8n', 'Starter').over_limit}.`, `Pro: ${plan('n8n', 'Pro').over_limit}, plus sales tax.`, 'We recorded no free cloud plan.'],
+    catches: ['Prices are in euros. We do not convert them, so we do not rank them against dollar prices.', `Starter: ${plan('n8n', 'Starter').over_limit}.`, `Pro: ${plan('n8n', 'Pro').over_limit.replace('executions;', 'executions plus sales tax;')}.`, 'We recorded no free cloud plan.'],
   },
   activepieces: {
     who: `your workflows are long: one run is one credit, however many steps it has, apart from AI steps.${winLine(V.activepieces.name)}`,
