@@ -12,7 +12,7 @@
     "high_extra": 0
    },
    "unit_rule": {
-    "text": "An app action uses 1 task. Checking for new data and starting a Zap run use no tasks. The reference workflow uses only app actions, so built-in tools do not matter here.",
+    "text": "An app action uses 1 task. Checking for new data and starting a Zap run use no tasks. The workflow priced on this site uses only app actions, so built-in tools do not matter here.",
     "quote": "1 task per action",
     "url": "https://zapier.com/pricing/rates",
     "date": "2026-12-20",
@@ -471,6 +471,13 @@
       }
      ],
      "sources": [
+      {
+       "field": "module actions",
+       "quote": "Each module action in your scenario, like adding a Google Sheet row or fetching Gmail account data, counts as one credit.",
+       "url": "https://www.make.com/pricing",
+       "date": "2026-12-20",
+       "method": "read on the page"
+      },
       {
        "field": "prices by credits per month (annual and monthly billing)",
        "quote": "10,000 credits: $9 annual, $10.59 monthly; 20,000 credits: $16 annual, $18.82 monthly; 40,000 credits: $29 annual, $34.12 monthly; 80,000 credits: $55 annual, $64.71 monthly; 150,000 credits: $99 annual, $116.47 monthly",
@@ -938,6 +945,7 @@
     {
      "plan": "Plus",
      "hosting": "cloud",
+     "over_limit": "runs keep going; extra credits cost $0.007 each",
      "tiers": [
       {
        "units": 10000,
@@ -975,6 +983,7 @@
     {
      "plan": "Team",
      "hosting": "cloud",
+     "over_limit": "runs keep going; extra credits cost $0.007 each",
      "tiers": [
       {
        "units": 50000,

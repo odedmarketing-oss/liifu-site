@@ -1,0 +1,17 @@
+---
+// Quotes, pages and dates behind the figures on a comparison page.
+import { sourcesOf, longDate, checkedSpan } from '../lib/versus.mjs';
+const { ids } = Astro.props;
+---
+<section aria-labelledby="sources" data-boilerplate>
+  <h2 id="sources">Sources and change log</h2>
+  <p>Open a tool to see the quote, page and date behind its figures. No vendor price change has been recorded since {checkedSpan(ids).first}.</p>
+  {sourcesOf(ids).map(({ v, rows }) => (
+    <details>
+      <summary>{v.name}: {rows.length} quotes</summary>
+      <ul>
+        {rows.map((s) => <li>{s.plan ? `${s.plan}: ` : ''}{s.field}: <q>{s.quote}</q> <a href={s.url} rel="nofollow">{new URL(s.url).host}</a>, read {longDate(s.date)} ({s.method}).</li>)}
+      </ul>
+    </details>
+  ))}
+</section>
