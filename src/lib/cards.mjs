@@ -1,6 +1,7 @@
 // Usage cards and the runs-by-billing table, built from the ledger for any set of tools (Finder.astro, RunsTable.astro).
 // Cards: per tool and picker choice, the price, how it adds up, and its place in cost order. Dollar tools come first
 // by cost, then euro prices (never ranked against dollars), then tools with no computable price.
+import { affOf } from './affiliate.mjs';
 import { LEDGER, ASSUMPTIONS, costTable, range, lowestGroup } from './ledger.mjs';
 
 export const runs = ASSUMPTIONS.scenarios_runs_per_month;
@@ -38,6 +39,7 @@ export function cardsFor(ids) {
     const free = freePlan?.tiers[0];
     return {
       id: v.id, name: v.name, by: cardBy(row),
+      aff: affOf(v.id),
       url: v.plans[0]?.sources[0]?.url ?? v.unit_rule.url,
       facts: [
         ...(v.not_computable_reason ? [] : [{ label: 'Counts', text: `${v.unit}s` }]),
