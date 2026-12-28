@@ -2,6 +2,7 @@
 import { checkTile } from '../lib/tilefrom.mjs';
 // Cost calculator: the same cost function as every other page, with the reader's runs, steps and billing.
 // Every figure comes from data/ledger.json and data/assumptions.json; nothing is typed here.
+import { affOf, hasAff, AFF_TOP, AFF_CARD, AFF_REL, AD_TAG } from '../lib/affiliate.mjs';
 import Base from '../layouts/Base.astro';
 import Toc from '../components/Toc.astro';
 import FactCards from '../components/FactCards.astro';
@@ -61,7 +62,7 @@ const ld = { '@context': 'https://schema.org', '@graph': [
     <p class="crumbs"><a href="/">Liifu</a> / <a href="/software/">Software</a></p>
     <h1>{H1}</h1>
     <p class="byline">By <a href="/author/oded-vilner/">Oded Vilner</a> · Updated {longDate(updated)} · <strong>Researched, not tested</strong> · Prices checked {checked}</p>
-    <p class="funding" data-boilerplate><strong>How this site is paid for:</strong> this page has no affiliate links today, so Liifu earns nothing if you sign up with any vendor here. Vendors cannot pay to be listed or to move up. If that changes, a disclosure will appear here, above the first paid link.</p>
+    {hasAff(cards.map(({ v }) => ({ aff: affOf(v.id) }))) ? <p class="funding" data-boilerplate data-disclosure><strong>How this site is paid for:</strong> {AFF_TOP} <a href="/affiliate-disclosure/">Learn more</a></p> : <p class="funding" data-boilerplate><strong>How this site is paid for:</strong> this page has no affiliate links today, so Liifu earns nothing if you sign up with any vendor here. Vendors cannot pay to be listed or to move up. If that changes, a disclosure will appear here, above the first paid link.</p>}
 
     <section class="finder lfinder" aria-labelledby="calc">
       <h2 id="calc">Your monthly bill</h2>
@@ -82,7 +83,7 @@ const ld = { '@context': 'https://schema.org', '@graph': [
               <p class={`amount${c.computable ? '' : ' amount-none'}`}><b class="amt">{range(c, v.currency)}</b><span>a month</span></p>
               <p class="how">{how(c)}</p>
             </div>
-            <div class="card-act"><p class="card-links"><a class="btn btn-quiet" href={v.plans[0]?.sources[0]?.url ?? v.unit_rule.url} rel="nofollow" aria-label={`${v.name} pricing page`}>Pricing page</a></p></div>
+            <div class="card-act">{affOf(v.id) && <div class="card-aff"><p class="aff-note" data-disclosure>{affOf(v.id).ad_label && <><span class="ad-tag">{AD_TAG}</span>{' '}</>}{AFF_CARD}</p><a class="btn btn-aff" href={affOf(v.id).url} rel={AFF_REL} data-aff-vendor={v.id} data-aff-placement="card">{affOf(v.id).text}</a></div>}<p class="card-links"><a class="btn btn-quiet" href={v.plans[0]?.sources[0]?.url ?? v.unit_rule.url} rel="nofollow" aria-label={`${v.name} pricing page`}>Pricing page</a></p></div>
           </li>
         ))}
       </ol>

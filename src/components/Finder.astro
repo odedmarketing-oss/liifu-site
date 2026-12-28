@@ -1,4 +1,5 @@
 ---
+import { AFF_CARD, AFF_REL, AD_TAG } from '../lib/affiliate.mjs';
 // Usage picker + one card per tool (Liifu's own, playbook 7.7; layout classes shared with Site A's cards).
 // Works without JavaScript: radio buttons + CSS :has() choose the price shown and the card order (site.css).
 // Every word and number on a card is handed in by the page from the ledger; nothing is typed here.
@@ -37,7 +38,7 @@ const keys = runs.flatMap((r) => views.map((b) => `${r}-${b}`));
         <ul class="chipfacts">
           {c.facts.map((f) => <li data-s="info"><b>{f.label}</b><span>{f.text}</span></li>)}
         </ul>
-        <div class="card-act"><p class="card-links">{c.detail && <a class="btn" href={c.detail} aria-label={`${c.name}: pros, cons and billing catches`}>Pros, cons and billing catches</a>}<a class="btn btn-quiet" href={c.url} rel="nofollow" aria-label={`${c.name} pricing page`}>Pricing page</a></p></div>
+        <div class="card-act">{c.aff && <div class="card-aff"><p class="aff-note" data-disclosure>{c.aff.ad_label && <><span class="ad-tag">{AD_TAG}</span>{' '}</>}{AFF_CARD}</p><a class="btn btn-aff" href={c.aff.url} rel={AFF_REL} data-aff-vendor={c.id} data-aff-placement="card">{c.aff.text}</a></div>}<p class="card-links">{c.detail && <a class="btn" href={c.detail} aria-label={`${c.name}: pros, cons and billing catches`}>Pros, cons and billing catches</a>}<a class="btn btn-quiet" href={c.url} rel="nofollow" aria-label={`${c.name} pricing page`}>Pricing page</a></p></div>
       </li>
     ))}
   </ol>

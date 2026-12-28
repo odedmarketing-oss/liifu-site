@@ -1,11 +1,19 @@
 ---
+// Sentence frame copied from Site A's approved page; the vendor list comes from data/affiliates.json.
 import Base from '../layouts/Base.astro';
+import { AFF_VENDORS } from '../lib/affiliate.mjs';
+const WORDS = ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten'];
+const n = AFF_VENDORS.length;
+const items = AFF_VENDORS.map((v) => `${v.name}, through ${v.program}`);
+const list = items.length < 3 ? items.join(' and ') : `${items.slice(0, -1).join('; ')}; and ${items.at(-1)}`;
+const lead = `Today ${WORDS[n] ?? n} ${n === 1 ? 'vendor pays' : 'vendors pay'} us this way: ${list}.`;
 ---
 <Base title="Affiliate Disclosure | Liifu" description="How Liifu makes money: a commission when you sign up through some links, which vendors pay it and how paid links are marked.">
   <article data-dup-exempt>
     <h1>How Liifu makes money</h1>
-    <p class="byline">Last updated December 17, 2026</p>
-    <p>Liifu is run by Oded Vilner through W2M Limited (Hong Kong). Liifu may earn a commission when you sign up through some links on its pages. Vendors can't pay for their place or rating.</p>
-    <p>Today no vendor pays Liifu this way. When a page carries a paid link, the line "We earn a commission if you sign up through this link." sits right above it, the page says so at the top, and this page lists the vendor.</p>
+    <p class="byline">Last updated December 28, 2026</p>
+    <p>Liifu is run by Oded Vilner through W2M Limited (Hong Kong). Liifu earns a commission when you sign up through some links on its pages. Vendors can't pay for their place or rating.</p>
+    <p>{lead} Wherever a page has a paid button (on the tool’s card and at the end of its detailed section), this line sits right above it: "We earn a commission if you sign up through this link." Pages with a paid link say so at the top as well.</p>
+    <p>The order of the tool cards on a page comes from our cost estimates, computed from the prices each vendor publishes, with tools we cannot price placed last; a paid link never changes it. Vendors without an affiliate program are listed on the same terms as vendors with one.</p>
   </article>
 </Base>

@@ -1,0 +1,13 @@
+{
+  "_note": "Affiliate links, one per vendor, keyed by the vendor id in data/ledger.json. Read by src/lib/affiliate.mjs; a listed vendor's card gets a button with this URL, rel=\"sponsored nofollow noopener\", the card disclosure line above it and an affiliate_click event. The host must also be in data/affiliate-hosts.json (CI gate). Never add tracking parameters the program has not confirmed. \"name\" and \"program_name\" are shown on /affiliate-disclosure/. \"ad_label\": true puts an \"Ad\" tag before the card line (UK readers).",
+  "vendors": {
+    "make": {
+      "program": "Make affiliate program (joined 2026-12-28)",
+      "name": "Make",
+      "program_name": "the Make affiliate program",
+      "url": "https://www.make.com/en/register?pc=liifu",
+      "text": "Visit Make",
+      "ad_label": true
+    }
+  }
+}
