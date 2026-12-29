@@ -22,7 +22,7 @@ export function cardsFor(ids) {
     // price bar, as on Site A: dollar prices against the dearest one at the same runs and billing; euros get none
     const top = Math.max(0, ...usd.filter((o) => o.cost.computable).map((o) => o.cost.high));
     const pct = (n) => Math.round((n / top) * 1000) / 10;
-    const bar = row.vendor.currency === 'USD' && x.computable && top > 0 ? { solid: pct(x.low), span: Math.max(0, Math.round((pct(x.high) - pct(x.low)) * 10) / 10) } : null;
+    const bar = row.vendor.currency === 'USD' && x.computable && top > 0 && usd.filter((o) => o.cost.computable).length > 1 ? { solid: pct(x.low), span: Math.max(0, Math.round((pct(x.high) - pct(x.low)) * 10) / 10) } : null;
     return [`${r}-${b}`, {
       bar,
       order: sorted.indexOf(row),

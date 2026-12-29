@@ -59,7 +59,7 @@ const TOC = [
 
     <section aria-labelledby="reach">
       <h2 id="reach">How many runs your plan covers</h2>
-      <p>Runs a month included in each n8n Cloud size and each Make Core size, before any extra usage. Make Pro and Teams are sold in the Core sizes and in larger ones.</p>
+      <p>Runs a month included in each n8n Cloud size and each Make Core size, before any extra usage. n8n Enterprise and the Pro custom plan are left out. Make Pro and Teams are sold in the Core sizes and in larger ones.</p>
       <FactCards items={[
         ...n8nSizes.map((p) => ({ name: `n8n ${p.plan}`, sub: `${fmt(p.units)} executions a month`, facts: [{ label: 'Any length', value: `${fmt(p.units)} runs` }] })),
         { name: 'Make Free', sub: `${fmt(vendor('make').plans.find((p) => p.plan === 'Free').tiers[0].units)} credits a month`, facts: STEPS.map((s) => ({ label: `${s} ${s === 1 ? 'step' : 'steps'}`, value: `${fmt(Math.floor(vendor('make').plans.find((p) => p.plan === 'Free').tiers[0].units / perRun(s)))} runs` })) },
