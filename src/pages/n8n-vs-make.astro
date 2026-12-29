@@ -1,5 +1,6 @@
 ---
 import { checkTile } from '../lib/tilefrom.mjs';
+import { hasAff, AFF_TOP } from '../lib/affiliate.mjs';
 import Base from '../layouts/Base.astro';
 import Toc from '../components/Toc.astro';
 import Sources from '../components/Sources.astro';
@@ -36,7 +37,7 @@ const TOC = [
     <p class="crumbs"><a href="/">Liifu</a> / <a href="/software/">Software</a></p>
     <h1>{H1}</h1>
     <p class="byline">By <a href="/author/oded-vilner/">Oded Vilner</a> · Updated {longDate(updated)} · <strong>Researched, not tested</strong> · Prices checked {span.text}</p>
-    <p class="funding" data-boilerplate><strong>How this site is paid for:</strong> this page has no affiliate links today, so Liifu earns nothing if you sign up with either vendor. Vendors cannot pay to be listed or to move up. If that changes, a disclosure will appear here, above the first paid link.</p>
+    {hasAff(cardsFor(IDS)) ? <p class="funding" data-boilerplate data-disclosure><strong>How this site is paid for:</strong> {AFF_TOP} <a href="/affiliate-disclosure/">Learn more</a></p> : <p class="funding" data-boilerplate><strong>How this site is paid for:</strong> this page has no affiliate links today, so Liifu earns nothing if you sign up with either vendor. Vendors cannot pay to be listed or to move up. If that changes, a disclosure will appear here, above the first paid link.</p>}
 
     <Finder runs={runs} views={views} viewLabels={ASSUMPTIONS.billing_labels} defaultRuns={runs[1]} defaultView="annual" cards={cardsFor(IDS)}>
       <p class="note">These cards price {ASSUMPTIONS.workflow}. n8n also sells a self-hosted Business licence; it needs your own server, so it is left out.</p>
