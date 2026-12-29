@@ -46,7 +46,7 @@ const TOC = [
     <section class="slip" aria-labelledby="quick">
       <h2 id="quick">Quick answer</h2>
       <p>Your monthly price at {fmt(runs[1])} runs of a {STEPS[2]}-step workflow, billed annually: <strong>n8n Cloud {show('n8n', cost('n8n', runs[1], STEPS[2]))}</strong>, <strong>Make {show('make', cost('make', runs[1], STEPS[2]))}</strong>.</p>
-      <p>n8n counts one execution per run, however long your workflow is. Make counts a credit for each step and one for the trigger, so the longer the workflow, the fewer runs your Make plan covers. Which one costs you less depends on your volume and workflow length, so set your own numbers above. Prices are the ones shown to visitors in the United States.</p>
+      <p>n8n counts one execution per run, however long your workflow is. Make counts a credit for each step and one for the trigger, so the longer the workflow, the fewer runs your Make plan covers. Which one costs you less depends on your volume and workflow length, so enter your own numbers in the <a href="/workflow-automation-cost/">cost calculator</a>. Prices are the ones shown to visitors in the United States.</p>
     </section>
 
     <Toc items={TOC} />

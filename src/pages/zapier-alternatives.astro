@@ -7,6 +7,7 @@ import Finder from '../components/Finder.astro';
 import RunsTable from '../components/RunsTable.astro';
 import { cardsFor, rowsFor } from '../lib/cards.mjs';
 import { checkTile, lowestPaid } from '../lib/tilefrom.mjs';
+import { checkedSpan } from '../lib/versus.mjs';
 import { LEDGER, ASSUMPTIONS, costTable, range, money, lowestGroup } from '../lib/ledger.mjs';
 
 const rows = costTable();
@@ -16,7 +17,7 @@ const fmt = (n) => n.toLocaleString('en-US');
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 const longDate = (iso) => { const [y, m, d] = iso.split('-').map(Number); return `${MONTHS[m - 1]} ${d}, ${y}`; };
 const allDates = LEDGER.vendors.flatMap((v) => [v.unit_rule.date, ...v.plans.flatMap((p) => [p.checked_on, ...p.sources.map((s) => s.date)])]).sort();
-const checked = longDate(allDates.at(-1));
+const checked = checkedSpan(LEDGER.vendors.map((v) => v.id)).text;
 const published = '2026-12-20';
 const updated = allDates.at(-1) > published ? allDates.at(-1) : published;
 
