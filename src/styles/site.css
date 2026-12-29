@@ -905,7 +905,7 @@ article:has(#h200:checked) .answer [data-c='200'], article:has(#h2000:checked) .
 
 /* Visit buttons: vermilion, so the way to the vendor stands apart from the navy "read more" buttons (Oded, 2026-12-29) */
 .card-aff .btn-aff { background: var(--vermilion-text); border-color: var(--vermilion-text); color: #fff; }
-.card-aff .btn-aff:hover { background: var(--ink); border-color: var(--ink); }
+.card-aff .btn-aff:hover { background: #7a2a10; border-color: #7a2a10; color: #fff; }
 
 /* Fact cards with more colour (Oded, 2026-12-29): navy name band, quotes on a tint, tools as tags, figures set out */
 .fcards > .card { padding: 0; overflow: hidden; }
