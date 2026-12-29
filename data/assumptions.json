@@ -18,6 +18,6 @@
   "notes": [
     "Vendors count usage in different units. Each vendor's own unit rule is quoted in the section on what each tool counts.",
     "A price that was not read is shown as not read, never estimated.",
-    "Euro prices are not converted to dollars. One vendor is called cheaper than another only in the same currency and only when the ranges do not overlap."
+    "Prices are the ones each vendor's pricing page shows to visitors in the United States; other countries may see other prices. One vendor is called cheaper than another only when the ranges do not overlap."
   ]
 }

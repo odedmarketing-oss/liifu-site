@@ -7,6 +7,7 @@ import Finder from '../components/Finder.astro';
 import RunsTable from '../components/RunsTable.astro';
 import { cardsFor, rowsFor } from '../lib/cards.mjs';
 import { checkTile, lowestPaid } from '../lib/tilefrom.mjs';
+import { checkedSpan } from '../lib/versus.mjs';
 import { LEDGER, ASSUMPTIONS, costTable, range, money, lowestGroup } from '../lib/ledger.mjs';
 
 const rows = costTable();
@@ -16,7 +17,7 @@ const fmt = (n) => n.toLocaleString('en-US');
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 const longDate = (iso) => { const [y, m, d] = iso.split('-').map(Number); return `${MONTHS[m - 1]} ${d}, ${y}`; };
 const allDates = LEDGER.vendors.flatMap((v) => [v.unit_rule.date, ...v.plans.flatMap((p) => [p.checked_on, ...p.sources.map((s) => s.date)])]).sort();
-const checked = longDate(allDates.at(-1));
+const checked = checkedSpan(LEDGER.vendors.map((v) => v.id)).text;
 const published = '2026-12-20';
 const updated = allDates.at(-1) > published ? allDates.at(-1) : published;
 
@@ -54,9 +55,9 @@ const DETAIL = {
     catches: [`The trigger counts too: a run of our ${steps}-step workflow uses ${perRun('make')} credits.`, `Extra credits cost ${Math.round((plan('make', 'Core').extra.factor - 1) * 100)}% more per credit than the credits in your plan.`, 'The free plan sells no extra credits.'],
   },
   n8n: {
-    who: 'your workflows are long and you are fine paying in euros: one run is one execution, however many steps it has.',
+    who: `your workflows are long: one run is one execution, however many steps it has.${winLine(V.n8n.name)}`,
     pros: ['Adding steps does not add executions.', 'There is also a self-hosted Business licence; hosting it costs extra.'],
-    catches: ['Prices are in euros. We do not convert them, so we do not rank them against dollar prices.', `Starter: ${plan('n8n', 'Starter').over_limit}.`, `Pro: ${plan('n8n', 'Pro').over_limit.replace('executions;', 'executions plus sales tax;')}.`, 'We recorded no free cloud plan.'],
+    catches: [`Starter: ${plan('n8n', 'Starter').over_limit}.`, `Pro: ${plan('n8n', 'Pro').over_limit.replace('executions;', 'executions plus sales tax;')}.`, 'We recorded no free cloud plan.'],
   },
   activepieces: {
     who: `your workflows are long: one run is one credit, however many steps it has, apart from AI steps.${winLine(V.activepieces.name)}`,
@@ -135,7 +136,7 @@ const TOC = [
           <li><strong>{fmt(q.runs)} runs a month:</strong> billed annually, {q.by.annual.length ? q.by.annual.join(' and ') : 'not computable'}; billed monthly, {q.by.monthly.length ? q.by.monthly.join(' and ') : 'not computable'}.</li>
         ))}
       </ul>
-      <p>Priced workflow: {ASSUMPTIONS.workflow}. The tools do not count alike: Zapier charges you by the step, n8n and Activepieces by the run, and Make by the step plus the trigger. Your plan behind each price is in the cards above. Where a card says "not computable", it also says why. Euro prices (n8n) are not converted, so n8n is never ranked against your dollar options. A lower price does not mean a better tool for you: features, limits and support differ.</p>
+      <p>Priced workflow: {ASSUMPTIONS.workflow}. The tools do not count alike: Zapier charges you by the step, n8n and Activepieces by the run, and Make by the step plus the trigger. Your plan behind each price is in the cards above. Where a card says "not computable", it also says why. Prices are the ones shown to visitors in the United States. A lower price does not mean a better tool for you: features, limits and support differ.</p>
     </section>
 
     <Toc items={TOC} />
@@ -212,6 +213,7 @@ const TOC = [
 
     <h2 id="changes">Change log</h2>
     <p>First read {longDate(allDates[0])}. No vendor price change recorded yet. When a price or limit changes, the old and new values are listed here with the date.</p>
+    <p>Our correction, December 29, 2026: we had recorded Make's and n8n's prices as their pricing pages show them outside the United States. We now show the prices US visitors see. For example, Make Core with 10,000 credits was shown at $10.59 billed monthly and $9 billed annually, and is $16 and $12; n8n was shown in euros, and n8n Business is $960 billed monthly and $800 billed annually.</p>
     <p>Our correction, December 24, 2026: we had missed Make's extra credits, n8n's 50,000-execution Pro size and Activepieces' annual prices. Make was shown at $16 and $99 (billed annually) for 2,000 and 20,000 runs, n8n as not computable at 20,000 runs, and Zapier's 200-run cost without "up to".</p>
     <p>Our correction, December 24, 2026: we had recorded only some of the plan sizes that Zapier and Make sell. For some run and step counts, the cost calculator could show a higher price than the plan you need, no price, or a price without "up to". The sizes these calculations can need are now recorded. The figures at 200, 2,000 and 20,000 runs with 5 app steps did not change.</p>
 
