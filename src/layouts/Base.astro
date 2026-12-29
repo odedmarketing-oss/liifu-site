@@ -121,7 +121,8 @@ const GA4_ID = 'G-BGCN8HS4P9'; // Liifu GA4 property 571316896, web stream liifu
     </script>
     <script is:inline>
       // Compare tools (hub and the Compare component). The page works without this: CSS shows and hides the service
-      // columns. This adds "Only show what differs" (hides a row when every ticked service has the same value) and
+      // columns. This adds "Only show what differs" (hides a row when every ticked service has the same value; the switch is
+      // offered only when there is such a row) and
       // keeps the ticks in step between the compare tools of one page (same service name = same tick).
       (function () {
         var tools = document.querySelectorAll('.cmp');
@@ -129,7 +130,7 @@ const GA4_ID = 'G-BGCN8HS4P9'; // Liifu GA4 property 571316896, web stream liifu
         var refresh = function (tool) {
           var table = tool.querySelector('.cmp-table'), diff = tool.querySelector('.cmp-diff');
           if (!table || !diff) return;
-          var rows = table.tBodies[0].rows;
+          var rows = table.tBodies[0].rows, same = 0;
           for (var i = 0; i < rows.length; i++) {
             var r = rows[i];
             if (/cmp-group|cmp-links/.test(r.className)) { r.hidden = false; continue; }
@@ -141,13 +142,11 @@ const GA4_ID = 'G-BGCN8HS4P9'; // Liifu GA4 property 571316896, web stream liifu
               n++;
               if (seen === null) seen = v; else if (v !== seen) all = false;
             }
+            if (n > 1 && all) same++;
             r.hidden = diff.checked && n > 1 && all;
           }
-          // Liifu: when nothing is the same, ticking the box would look broken, so say it.
-          var note = tool.querySelector('.cmp-same');
-          if (!note) { note = document.createElement('p'); note.className = 'note cmp-same'; note.setAttribute('role', 'status'); tool.querySelector('.cmp-opts').after(note); }
-          var hid = tool.querySelectorAll('.cmp-table tbody tr[hidden]').length;
-          note.textContent = diff.checked && !hid && tool.querySelectorAll('input[data-name]:checked').length > 1 ? 'Nothing to hide: every row differs between the ticked tools.' : '';
+          // Liifu: with no identical row the switch would do nothing, so it is not offered.
+          tool.querySelector('.cmp-opts').hidden = !same;
         };
         for (var t = 0; t < tools.length; t++) (function (tool) {
           tool.addEventListener('change', function (e) {
@@ -161,6 +160,7 @@ const GA4_ID = 'G-BGCN8HS4P9'; // Liifu GA4 property 571316896, web stream liifu
             refresh(tool);
           });
         })(tools[t]);
+        for (var u = 0; u < tools.length; u++) refresh(tools[u]);
       })();
     </script>
     <footer class="site-footer">
