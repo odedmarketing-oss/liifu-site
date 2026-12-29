@@ -425,7 +425,7 @@
        "method": "read on the page"
       }
      ],
-     "checked_on": "2026-12-20",
+     "checked_on": "2026-12-29",
      "change_log": [],
      "over_limit": "no extra credits sold (paid plans only)"
     },
@@ -435,38 +435,38 @@
      "tiers": [
       {
        "units": 10000,
-       "monthly": 10.59,
-       "annual": 9,
+       "monthly": 16,
+       "annual": 12,
        "overage_per_unit": null
       },
       {
        "units": 20000,
-       "monthly": 18.82,
-       "annual": 16,
+       "monthly": 28,
+       "annual": 21,
        "overage_per_unit": null
       },
       {
        "units": 40000,
-       "monthly": 34.12,
-       "annual": 29,
+       "monthly": 51,
+       "annual": 38,
        "overage_per_unit": null
       },
       {
        "units": 80000,
-       "monthly": 64.71,
-       "annual": 55,
+       "monthly": 97,
+       "annual": 72,
        "overage_per_unit": null
       },
       {
        "units": 150000,
-       "monthly": 116.47,
-       "annual": 99,
+       "monthly": 175,
+       "annual": 129,
        "overage_per_unit": null
       },
       {
        "units": 300000,
-       "monthly": 214.31,
-       "annual": 182.16,
+       "monthly": 321,
+       "annual": 237,
        "overage_per_unit": null
       }
      ],
@@ -480,10 +480,10 @@
       },
       {
        "field": "prices by credits per month (annual and monthly billing)",
-       "quote": "10,000 credits: $9 annual, $10.59 monthly; 20,000 credits: $16 annual, $18.82 monthly; 40,000 credits: $29 annual, $34.12 monthly; 80,000 credits: $55 annual, $64.71 monthly; 150,000 credits: $99 annual, $116.47 monthly",
-       "url": "https://www.make.com/pricing",
-       "date": "2026-12-20",
-       "method": "price shown after moving the credits slider and switching Monthly/Annual billing (values as displayed, joined; not one sentence on the page)"
+       "quote": "10,000 credits: $12 annual, $16 monthly; 20,000 credits: $21 annual, $28 monthly; 40,000 credits: $38 annual, $51 monthly; 80,000 credits: $72 annual, $97 monthly; 150,000 credits: $129 annual, $175 monthly",
+       "url": "https://www.make.com/en/pricing",
+       "date": "2026-12-29",
+       "method": "read on the pricing page from a United States connection, credit slider moved, annual billing then monthly (values as displayed, joined; not one sentence on the page)"
       },
       {
        "field": "extra credit price",
@@ -501,13 +501,13 @@
       },
       {
        "field": "Core prices above 150,000 credits",
-       "quote": "300,000 credits: $182.16 annual, $214.31 monthly",
+       "quote": "300,000 credits: $237 annual, $321 monthly",
        "url": "https://www.make.com/en/pricing",
-       "date": "2026-12-24",
-       "method": "credit slider moved on the pricing page, annual billing then monthly (values as displayed, joined; not one sentence on the page)"
+       "date": "2026-12-29",
+       "method": "read on the pricing page from a United States connection, credit slider moved, annual billing then monthly (values as displayed, joined; not one sentence on the page)"
       }
      ],
-     "checked_on": "2026-12-24",
+     "checked_on": "2026-12-29",
      "change_log": [],
      "extra": {
       "block": 1000,
@@ -521,90 +521,90 @@
      "tiers": [
       {
        "units": 10000,
-       "monthly": 18.82,
-       "annual": 16,
+       "monthly": 28,
+       "annual": 21,
        "overage_per_unit": null
       },
       {
        "units": 20000,
-       "monthly": 34.12,
-       "annual": 29,
+       "monthly": 51,
+       "annual": 38,
        "overage_per_unit": null
       },
       {
        "units": 40000,
-       "monthly": 62.35,
-       "annual": 53,
+       "monthly": 94,
+       "annual": 69,
        "overage_per_unit": null
       },
       {
        "units": 80000,
-       "monthly": 107.06,
-       "annual": 91,
+       "monthly": 161,
+       "annual": 118,
        "overage_per_unit": null
       },
       {
        "units": 150000,
-       "monthly": 180.53,
-       "annual": 153.45,
+       "monthly": 271,
+       "annual": 199,
        "overage_per_unit": null
       },
       {
        "units": 300000,
-       "monthly": 315.93,
-       "annual": 268.54,
+       "monthly": 474,
+       "annual": 349,
        "overage_per_unit": null
       },
       {
        "units": 500000,
-       "monthly": 482.67,
-       "annual": 410.27,
+       "monthly": 724,
+       "annual": 533,
        "overage_per_unit": null
       },
       {
        "units": 750000,
-       "monthly": 678.75,
-       "annual": 576.94,
+       "monthly": 1018,
+       "annual": 750,
        "overage_per_unit": null
       },
       {
        "units": 1000000,
-       "monthly": 880.86,
-       "annual": 748.73,
+       "monthly": 1321,
+       "annual": 973,
        "overage_per_unit": null
       },
       {
        "units": 1500000,
-       "monthly": 1268.44,
-       "annual": 1078.18,
+       "monthly": 1903,
+       "annual": 1402,
        "overage_per_unit": null
       },
       {
        "units": 2000000,
-       "monthly": 1620.79,
-       "annual": 1377.67,
+       "monthly": 2431,
+       "annual": 1791,
        "overage_per_unit": null
       },
       {
        "units": 2500000,
-       "monthly": 2001.32,
-       "annual": 1701.13,
+       "monthly": 3002,
+       "annual": 2211,
        "overage_per_unit": null
       },
       {
        "units": 3000000,
-       "monthly": 2333.94,
-       "annual": 1983.85,
+       "monthly": 3501,
+       "annual": 2579,
        "overage_per_unit": null
       }
      ],
      "sources": [
       {
        "field": "prices by credits per month (annual and monthly billing)",
-       "quote": "10,000 credits: $16 annual, $18.82 monthly; 20,000 credits: $29 annual, $34.12 monthly; 40,000 credits: $53 annual, $62.35 monthly; 80,000 credits: $91 annual, $107.06 monthly; 150,000 credits: $153.45 annual, $180.53 monthly",
-       "url": "https://www.make.com/pricing",
-       "date": "2026-12-20",
-       "method": "price shown after moving the credits slider and switching Monthly/Annual billing (values as displayed, joined; not one sentence on the page)"
+       "quote": "10,000 credits: $21 annual, $28 monthly; 20,000 credits: $38 annual, $51 monthly; 40,000 credits: $69 annual, $94 monthly; 80,000 credits: $118 annual, $161 monthly; 150,000 credits: $199 annual, $271 monthly",
+       "url": "https://www.make.com/en/pricing",
+       "date": "2026-12-29",
+       "method": "read on the pricing page from a United States connection, credit slider moved, annual billing then monthly (values as displayed, joined; not one sentence on the page)"
       },
       {
        "field": "extra credit price",
@@ -622,13 +622,13 @@
       },
       {
        "field": "Pro prices above 150,000 credits",
-       "quote": "300,000 credits: $268.54 annual, $315.93 monthly; 500,000 credits: $410.27 annual, $482.67 monthly; 750,000 credits: $576.94 annual, $678.75 monthly; 1,000,000 credits: $748.73 annual, $880.86 monthly; 1,500,000 credits: $1,078.18 annual, $1,268.44 monthly; 2,000,000 credits: $1,377.67 annual, $1,620.79 monthly; 2,500,000 credits: $1,701.13 annual, $2,001.32 monthly; 3,000,000 credits: $1,983.85 annual, $2,333.94 monthly",
+       "quote": "300,000 credits: $349 annual, $474 monthly; 500,000 credits: $533 annual, $724 monthly; 750,000 credits: $750 annual, $1,018 monthly; 1,000,000 credits: $973 annual, $1,321 monthly; 1,500,000 credits: $1,402 annual, $1,903 monthly; 2,000,000 credits: $1,791 annual, $2,431 monthly; 2,500,000 credits: $2,211 annual, $3,002 monthly; 3,000,000 credits: $2,579 annual, $3,501 monthly",
        "url": "https://www.make.com/en/pricing",
-       "date": "2026-12-24",
-       "method": "credit slider moved on the pricing page, annual billing then monthly (values as displayed, joined; not one sentence on the page)"
+       "date": "2026-12-29",
+       "method": "read on the pricing page from a United States connection, credit slider moved, annual billing then monthly (values as displayed, joined; not one sentence on the page)"
       }
      ],
-     "checked_on": "2026-12-24",
+     "checked_on": "2026-12-29",
      "change_log": [],
      "extra": {
       "block": 1000,
@@ -642,90 +642,90 @@
      "tiers": [
       {
        "units": 10000,
-       "monthly": 34.12,
-       "annual": 29,
+       "monthly": 51,
+       "annual": 38,
        "overage_per_unit": null
       },
       {
        "units": 20000,
-       "monthly": 62.35,
-       "annual": 53,
+       "monthly": 94,
+       "annual": 69,
        "overage_per_unit": null
       },
       {
        "units": 40000,
-       "monthly": 116.47,
-       "annual": 99,
+       "monthly": 175,
+       "annual": 129,
        "overage_per_unit": null
       },
       {
        "units": 80000,
-       "monthly": 203.41,
-       "annual": 172.9,
+       "monthly": 305,
+       "annual": 225,
        "overage_per_unit": null
       },
       {
        "units": 150000,
-       "monthly": 343.01,
-       "annual": 291.56,
+       "monthly": 515,
+       "annual": 379,
        "overage_per_unit": null
       },
       {
        "units": 300000,
-       "monthly": 600.26,
-       "annual": 510.22,
+       "monthly": 900,
+       "annual": 663,
        "overage_per_unit": null
       },
       {
        "units": 500000,
-       "monthly": 917.06,
-       "annual": 779.5,
+       "monthly": 1376,
+       "annual": 1013,
        "overage_per_unit": null
       },
       {
        "units": 750000,
-       "monthly": 1289.62,
-       "annual": 1096.18,
+       "monthly": 1934,
+       "annual": 1425,
        "overage_per_unit": null
       },
       {
        "units": 1000000,
-       "monthly": 1647.85,
-       "annual": 1400.67,
+       "monthly": 2472,
+       "annual": 1821,
        "overage_per_unit": null
       },
       {
        "units": 1500000,
-       "monthly": 2317.29,
-       "annual": 1969.7,
+       "monthly": 3476,
+       "annual": 2561,
        "overage_per_unit": null
       },
       {
        "units": 2000000,
-       "monthly": 2883.74,
-       "annual": 2451.18,
+       "monthly": 4326,
+       "annual": 3187,
        "overage_per_unit": null
       },
       {
        "units": 2500000,
-       "monthly": 3540.3,
-       "annual": 3009.26,
+       "monthly": 5310,
+       "annual": 3912,
        "overage_per_unit": null
       },
       {
        "units": 3000000,
-       "monthly": 4055.26,
-       "annual": 3446.97,
+       "monthly": 6083,
+       "annual": 4481,
        "overage_per_unit": null
       }
      ],
      "sources": [
       {
        "field": "prices by credits per month (annual and monthly billing)",
-       "quote": "10,000 credits: $29 annual, $34.12 monthly; 20,000 credits: $53 annual, $62.35 monthly; 40,000 credits: $99 annual, $116.47 monthly; 80,000 credits: $172.9 annual, $203.41 monthly; 150,000 credits: $291.56 annual, $343.01 monthly",
-       "url": "https://www.make.com/pricing",
-       "date": "2026-12-20",
-       "method": "price shown after moving the credits slider and switching Monthly/Annual billing (values as displayed, joined; not one sentence on the page)"
+       "quote": "10,000 credits: $38 annual, $51 monthly; 20,000 credits: $69 annual, $94 monthly; 40,000 credits: $129 annual, $175 monthly; 80,000 credits: $225 annual, $305 monthly; 150,000 credits: $379 annual, $515 monthly",
+       "url": "https://www.make.com/en/pricing",
+       "date": "2026-12-29",
+       "method": "read on the pricing page from a United States connection, credit slider moved, annual billing then monthly (values as displayed, joined; not one sentence on the page)"
       },
       {
        "field": "extra credit price",
@@ -743,13 +743,13 @@
       },
       {
        "field": "Teams prices above 150,000 credits",
-       "quote": "300,000 credits: $510.22 annual, $600.26 monthly; 500,000 credits: $779.50 annual, $917.06 monthly; 750,000 credits: $1,096.18 annual, $1,289.62 monthly; 1,000,000 credits: $1,400.67 annual, $1,647.85 monthly; 1,500,000 credits: $1,969.70 annual, $2,317.29 monthly; 2,000,000 credits: $2,451.18 annual, $2,883.74 monthly; 2,500,000 credits: $3,009.26 annual, $3,540.30 monthly; 3,000,000 credits: $3,446.97 annual, $4,055.26 monthly",
+       "quote": "300,000 credits: $663 annual, $900 monthly; 500,000 credits: $1,013 annual, $1,376 monthly; 750,000 credits: $1,425 annual, $1,934 monthly; 1,000,000 credits: $1,821 annual, $2,472 monthly; 1,500,000 credits: $2,561 annual, $3,476 monthly; 2,000,000 credits: $3,187 annual, $4,326 monthly; 2,500,000 credits: $3,912 annual, $5,310 monthly; 3,000,000 credits: $4,481 annual, $6,083 monthly",
        "url": "https://www.make.com/en/pricing",
-       "date": "2026-12-24",
-       "method": "credit slider moved on the pricing page, annual billing then monthly (values as displayed, joined; not one sentence on the page)"
+       "date": "2026-12-29",
+       "method": "read on the pricing page from a United States connection, credit slider moved, annual billing then monthly (values as displayed, joined; not one sentence on the page)"
       }
      ],
-     "checked_on": "2026-12-24",
+     "checked_on": "2026-12-29",
      "change_log": [],
      "extra": {
       "block": 1000,
@@ -762,7 +762,7 @@
   {
    "id": "n8n",
    "name": "n8n Cloud",
-   "currency": "EUR",
+   "currency": "USD",
    "unit": "workflow execution",
    "units_per_run": {
     "kind": "per_run"
@@ -788,10 +788,10 @@
      "sources": [
       {
        "field": "price and executions",
-       "quote": "24€ /mo, billed monthly; 20€ billed annually; 2.5k workflow executions",
+       "quote": "$24 /mo, billed monthly; $20 /mo, billed annually; 2.5k workflow executions",
        "url": "https://n8n.io/pricing/",
-       "date": "2026-12-20",
-       "method": "read on the page (values as displayed, joined; not one sentence on the page)"
+       "date": "2026-12-29",
+       "method": "read on the page from a United States connection (values as displayed, joined; not one sentence on the page)"
       },
       {
        "field": "over the limit",
@@ -808,7 +808,7 @@
        "method": "\"Overage fees\" row help text"
       }
      ],
-     "checked_on": "2026-12-20",
+     "checked_on": "2026-12-29",
      "change_log": [],
      "over_limit": "capped, no extra executions; move up to Pro"
     },
@@ -832,17 +832,17 @@
      "sources": [
       {
        "field": "price and executions",
-       "quote": "60€ /mo, billed monthly; 50€ billed annually; 10k workflow executions",
+       "quote": "$60 /mo, billed monthly; $50 /mo, billed annually; 10k workflow executions",
        "url": "https://n8n.io/pricing/",
-       "date": "2026-12-20",
-       "method": "read on the page (values as displayed, joined; not one sentence on the page)"
+       "date": "2026-12-29",
+       "method": "read on the page from a United States connection (values as displayed, joined; not one sentence on the page)"
       },
       {
        "field": "price at 50K executions",
-       "quote": "50K executions 144€/month (monthly view); 50K executions 120€/month (annual view)",
+       "quote": "50K executions $144/month (monthly view); 50K executions $120/month (annual view)",
        "url": "https://n8n.io/pricing/",
-       "date": "2026-12-24",
-       "method": "read in the Pro plan's execution dropdown (values as displayed, joined; not one sentence on the page)"
+       "date": "2026-12-29",
+       "method": "read in the Pro plan's execution dropdown from a United States connection (values as displayed, joined; not one sentence on the page)"
       },
       {
        "field": "extra executions",
@@ -859,9 +859,9 @@
        "method": "read on the page"
       }
      ],
-     "checked_on": "2026-12-24",
+     "checked_on": "2026-12-29",
      "change_log": [],
-     "over_limit": "on the 50,000 size billed monthly: €2 per 1,000 extra executions; on 10,000 move up a size"
+     "over_limit": "on the 50,000 size billed monthly: $2 per 1,000 extra executions; on 10,000 move up a size"
     },
     {
      "plan": "Business",
@@ -869,18 +869,18 @@
      "tiers": [
       {
        "units": 40000,
-       "monthly": 800,
-       "annual": 667,
+       "monthly": 960,
+       "annual": 800,
        "overage_per_unit": null
       }
      ],
      "sources": [
       {
        "field": "price and executions",
-       "quote": "800€ /mo, billed monthly; 667€ billed annually; 40k workflow executions; Self-hosted only",
+       "quote": "$960 /mo, billed monthly; $800 /mo, billed annually; 40k workflow executions; Self-hosted only",
        "url": "https://n8n.io/pricing/",
-       "date": "2026-12-20",
-       "method": "read on the page (values as displayed, joined; not one sentence on the page)"
+       "date": "2026-12-29",
+       "method": "read on the page from a United States connection (values as displayed, joined; not one sentence on the page)"
       },
       {
        "field": "extra executions",
@@ -890,9 +890,9 @@
        "method": "Self-hosted tab, \"Overage fees\" row"
       }
      ],
-     "checked_on": "2026-12-20",
+     "checked_on": "2026-12-29",
      "change_log": [],
-     "over_limit": "€4,000 per extra 300,000 executions"
+     "over_limit": "$4,800 per extra 300,000 executions"
     }
    ]
   },
