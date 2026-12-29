@@ -162,7 +162,7 @@
     {
       "path": "src/styles/site.css",
       "mode": "adapted",
-      "baseline": "15c00e40090f69f4f30c9a9c9a2a92c139939bf0"
+      "baseline": "f0110543d27a9507e1faca036275c0f74392c6b6"
     },
     {
       "path": "src/components/Toc.astro",
@@ -171,7 +171,7 @@
     },
     {
       "path": "src/components/AffButton.astro",
-      "mode": "pending",
+      "mode": "adapted",
       "baseline": "c8e4253b45cfc97ba79ddf3aa9a4e688cd53d9f1"
     },
     {
@@ -181,7 +181,7 @@
     },
     {
       "path": "src/lib/affiliate.mjs",
-      "mode": "pending",
+      "mode": "adapted",
       "baseline": "9eaa6a6103aaa4a2ba9296135e76ca51519cc2fb"
     },
     {
