@@ -70,8 +70,8 @@ const TOC = [
     <h2 id="companies">What each company states</h2>
     <FactCards items={cs.map((c) => ({ name: c.name, facts: [
       { label: 'Says it builds', quote: c.builds?.quote, value: 'not stated' },
-      { label: 'Cost on the page', value: c.price?.rows?.length ? c.price.rows.map((r) => `${r.label}: ${usd(r.low)} to ${usd(r.high)}${r.open_ended ? '+' : ''}`).join('; ') : c.price?.text ? 'A range in words, no figures' : 'not stated' },
-      { label: 'Tools it names', value: c.stack ? c.stack.terms.join(', ') : 'not stated' },
+      { label: 'Cost on the page', lines: c.price?.rows?.length ? c.price.rows.map((r) => `${r.label}: ${usd(r.low)} to ${usd(r.high)}${r.open_ended ? '+' : ''}`) : undefined, value: c.price?.text ? 'A range in words, no figures' : 'not stated' },
+      { label: 'Tools it names', tags: c.stack?.terms, value: 'not stated' },
       { label: 'How it delivers', quote: c.steps?.quote, value: 'not stated' },
     ] }))} />
     <p>"Not stated" means the page text we read did not say it. It does not mean the company has no such thing.</p>

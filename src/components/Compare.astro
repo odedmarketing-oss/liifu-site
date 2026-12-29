@@ -56,7 +56,7 @@ const keep = (attrs) => attrs.replace(/\s*\bscope="[^"]*"/, '');
       <legend>{legend}</legend>
       {services.map((s, i) => <Fragment><input type="checkbox" id={`${id}-x${i}`} class={`cx${i}`} data-name={s.plain} checked={i < pick} /><label for={`${id}-x${i}`}>{s.plain}</label></Fragment>)}
     </fieldset>
-    <p class="cmp-opts"><input type="checkbox" id={`${id}-diff`} class="cmp-diff" /><label for={`${id}-diff`}>Only show what differs</label></p>
+    <p class="cmp-opts" hidden><input type="checkbox" id={`${id}-diff`} class="cmp-diff" /><label for={`${id}-diff`}>Only show what differs</label></p>
   </form>
   <div class="cmp-wrap">
     <table class="cmp-table">

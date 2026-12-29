@@ -83,7 +83,7 @@ const ld = { '@context': 'https://schema.org', '@graph': [
               <p class={`amount${c.computable ? '' : ' amount-none'}`}><b class="amt">{range(c, v.currency)}</b><span>a month</span></p>
               <p class="how">{how(c)}</p>
             </div>
-            <div class="card-act">{affOf(v.id) && <div class="card-aff"><p class="aff-note" data-disclosure>{affOf(v.id).ad_label && <><span class="ad-tag">{AD_TAG}</span>{' '}</>}{AFF_CARD}</p><a class="btn btn-aff" href={affOf(v.id).url} rel={AFF_REL} data-aff-vendor={v.id} data-aff-placement="card">{affOf(v.id).text}</a></div>}<p class="card-links"><a class="btn btn-quiet" href={v.plans[0]?.sources[0]?.url ?? v.unit_rule.url} rel="nofollow" aria-label={`${v.name} pricing page`}>Pricing page</a></p></div>
+            <div class="card-act">{affOf(v.id) && <div class="card-aff"><p class="aff-note" data-disclosure>{affOf(v.id).ad_label && <><span class="ad-tag">{AD_TAG}</span>{' '}</>}{AFF_CARD}</p><a class="btn btn-aff" href={affOf(v.id).url} rel={AFF_REL} data-aff-vendor={v.id} data-aff-placement="card">{affOf(v.id).text}</a></div>}{!affOf(v.id) && <div class="card-aff"><a class="btn btn-aff" href={new URL('/', v.plans[0]?.sources[0]?.url ?? v.unit_rule.url).href} rel="nofollow noopener">Visit {v.name}</a></div>}<p class="card-links"><a class="btn btn-quiet" href={v.plans[0]?.sources[0]?.url ?? v.unit_rule.url} rel="nofollow" aria-label={`${v.name} pricing page`}>Pricing page</a></p></div>
           </li>
         ))}
       </ol>

@@ -476,7 +476,9 @@ article:has(#c30:checked) .answer [data-c='30'], article:has(#c200:checked) .ans
 .chips a { display: inline-flex; align-items: center; min-height: 2.5rem; padding: 0 0.95rem; border: 1px solid var(--ink); border-radius: 2rem; background: var(--paper-hi); font-family: var(--sans); font-size: 0.92rem; font-weight: 600; text-decoration: none; }
 .chips a:hover { background: var(--slip); }
 .chips-h { font-family: var(--sans); font-size: 0.86rem; font-weight: 650; margin: 0 0 0.45rem; }
-.tiles { list-style: none; padding: 0; margin: 1rem 0 0; max-width: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(15.5rem, 100%), 1fr)); gap: 1.1rem 1.3rem; }
+.tiles { list-style: none; padding: 0; margin: 1rem 0 0; max-width: none; display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.1rem 1.3rem; }
+@media (min-width: 36rem) { .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 60rem) { .tiles { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 .tiles li { margin: 0; }
 .tiles a { display: grid; grid-template-columns: 2.6rem minmax(0, 1fr); grid-template-rows: auto 1fr auto; gap: 0.15rem 0.85rem; align-items: start; height: 100%; padding: 0.95rem 1rem; background: var(--paper-hi); border: 1px solid var(--ink); box-shadow: 3px 3px 0 var(--ink); text-decoration: none; }
 .tiles a:hover { background: var(--slip); }
@@ -484,7 +486,7 @@ article:has(#c30:checked) .answer [data-c='30'], article:has(#c200:checked) .ans
 /* every tile has the same three rows: name, one grey line, one bold line pinned to the bottom (Oded, 2026-12-21) */
 .tiles b { font-size: 1.22rem; font-weight: 640; line-height: 1.15; }
 .tiles span { font-family: var(--sans); font-size: 0.86rem; line-height: 1.35; color: var(--ink-soft); }
-.band { margin: 3.5rem calc(-1 * var(--gutter)) 0; padding: 2.4rem var(--gutter) 2.6rem; background: var(--ink); color: var(--paper-hi); }
+.band { margin: 3.5rem 0 0; padding: 2.4rem clamp(1rem, 3vw, 2rem) 2.6rem; border-radius: 14px; background: var(--ink); color: var(--paper-hi); }
 .band > * { max-width: var(--wide); margin-left: auto; margin-right: auto; }
 .band h2 { margin-top: 0; color: var(--paper-hi); }
 .steps { list-style: none; counter-reset: s; padding: 0; margin-top: 1.2rem; margin-bottom: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(15rem, 100%), 1fr)); gap: 1.5rem 2.5rem; }
@@ -900,3 +902,27 @@ article:has(#h200:checked) .answer [data-c='200'], article:has(#h2000:checked) .
 
 /* Liifu: the two pickers sit over the two card columns, so "Billing" starts where the right-hand card starts */
 @media (min-width: 54rem) { .finder.lfinder .picker { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 1.6rem; } }
+
+/* Visit buttons: vermilion, so the way to the vendor stands apart from the navy "read more" buttons (Oded, 2026-12-29) */
+.card-aff .btn-aff { background: var(--vermilion-text); border-color: var(--vermilion-text); color: #fff; }
+.card-aff .btn-aff:hover { background: var(--ink); border-color: var(--ink); }
+
+/* Fact cards with more colour (Oded, 2026-12-29): navy name band, quotes on a tint, tools as tags, figures set out */
+.fcards > .card { padding: 0; overflow: hidden; }
+.fcards .card-name { margin: 0; padding: 0.95rem 1.3rem 0.85rem; background: var(--ink); color: var(--card); border-bottom: 4px solid var(--mustard); }
+.fcards .fsub, .fcards .muted { padding: 0 1.3rem; }
+.fcards .fsub { margin-top: 0.7rem; }
+.fcards .muted { padding-bottom: 1rem; }
+.fcards dl { padding: 0.25rem 1.3rem 0.9rem; }
+.fcards dl > div { padding: 0.7rem 0; }
+.fcards dl > div:first-child { border-top: 0; }
+.fcards dt { color: var(--vermilion-text); text-transform: uppercase; letter-spacing: 0.06em; font-size: 0.74rem; font-weight: 700; }
+.fcards dd { margin-top: 0.35rem; }
+.fcards dd q { display: block; background: #f7edd3; border-radius: 10px; padding: 0.65rem 0.85rem; font-style: italic; }
+.fcards dl > div.na { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; padding: 0.5rem 0; }
+.fcards .na dd { margin: 0; font-family: var(--sans); font-size: 0.86rem; color: var(--ink-soft); }
+.fcards .ftags, .fcards .flines { list-style: none; margin: 0; padding: 0; max-width: none; }
+.fcards .ftags { display: flex; flex-wrap: wrap; gap: 0.35rem; }
+.fcards .ftags li { margin: 0; padding: 0.2rem 0.7rem; border-radius: 99px; background: var(--ink); color: var(--card); font-family: var(--sans); font-size: 0.84rem; font-weight: 600; }
+.fcards .flines { display: grid; gap: 0.35rem; }
+.fcards .flines li { margin: 0; padding: 0.5rem 0.85rem; border-radius: 10px; background: #e9eedd; font-family: var(--sans); font-size: 0.95rem; font-weight: 650; font-variant-numeric: tabular-nums; }

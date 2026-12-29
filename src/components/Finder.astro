@@ -38,7 +38,7 @@ const keys = runs.flatMap((r) => views.map((b) => `${r}-${b}`));
         <ul class="chipfacts">
           {c.facts.map((f) => <li data-s="info"><b>{f.label}</b><span>{f.text}</span></li>)}
         </ul>
-        <div class="card-act">{c.aff && <div class="card-aff"><p class="aff-note" data-disclosure>{c.aff.ad_label && <><span class="ad-tag">{AD_TAG}</span>{' '}</>}{AFF_CARD}</p><a class="btn btn-aff" href={c.aff.url} rel={AFF_REL} data-aff-vendor={c.id} data-aff-placement="card">{c.aff.text}</a></div>}<p class="card-links">{c.detail && <a class="btn" href={c.detail} aria-label={`${c.name}: pros, cons and billing catches`}>Pros, cons and billing catches</a>}<a class="btn btn-quiet" href={c.url} rel="nofollow" aria-label={`${c.name} pricing page`}>Pricing page</a></p></div>
+        <div class="card-act">{c.aff && <div class="card-aff"><p class="aff-note" data-disclosure>{c.aff.ad_label && <><span class="ad-tag">{AD_TAG}</span>{' '}</>}{AFF_CARD}</p><a class="btn btn-aff" href={c.aff.url} rel={AFF_REL} data-aff-vendor={c.id} data-aff-placement="card">{c.aff.text}</a></div>}{!c.aff && <div class="card-aff"><a class="btn btn-aff" href={new URL('/', c.url).href} rel="nofollow noopener">Visit {c.name}</a></div>}<p class="card-links">{c.detail && <a class="btn" href={c.detail} aria-label={`${c.name}: pros, cons and billing catches`}>Pros, cons and billing catches</a>}<a class="btn btn-quiet" href={c.url} rel="nofollow" aria-label={`${c.name} pricing page`}>Pricing page</a></p></div>
       </li>
     ))}
   </ol>
