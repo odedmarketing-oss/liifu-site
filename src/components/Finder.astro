@@ -19,7 +19,7 @@ const keys = runs.flatMap((r) => views.map((b) => `${r}-${b}`));
       {views.map((b) => <Fragment><input type="radio" name="billing" id={`b-${b}`} value={b} checked={b === defaultView} /><label for={`b-${b}`}>{viewLabels[b]}</label></Fragment>)}
     </fieldset>
   </form>
-  <p class="finder-note">The bar compares dollar prices at the runs and billing you picked: longer costs more.{cards.some((c) => Object.values(c.by).some((v) => v.amount.includes('€'))) && ' Euro prices get no bar.'}</p>
+  {cards.some((c) => Object.values(c.by).some((v) => v.bar)) && <p class="finder-note">The bar compares dollar prices at the runs and billing you picked: longer costs more.{cards.some((c) => Object.values(c.by).some((v) => v.amount.includes('€'))) && ' Euro prices get no bar.'}</p>}
   <ol class="cards cards-6">
     {cards.map((c) => (
       <li class="card" data-vendor={c.id} style={keys.map((k) => `--o${k}:${c.by[k].order}`).join(';')}>
