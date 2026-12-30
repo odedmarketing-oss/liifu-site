@@ -926,3 +926,14 @@ article:has(#h200:checked) .answer [data-c='200'], article:has(#h2000:checked) .
 .fcards .ftags li { margin: 0; padding: 0.2rem 0.7rem; border-radius: 99px; background: var(--ink); color: var(--card); font-family: var(--sans); font-size: 0.84rem; font-weight: 600; }
 .fcards .flines { display: grid; gap: 0.35rem; }
 .fcards .flines li { margin: 0; padding: 0.5rem 0.85rem; border-radius: 10px; background: #e9eedd; font-family: var(--sans); font-size: 0.95rem; font-weight: 650; font-variant-numeric: tabular-nums; }
+
+/* Phones (Oded, 2026-12-30): the billing switch stacks into two equal full-width buttons (side by side it wrapped into two
+   odd halves), and the home quick links form two equal columns */
+@media (max-width: 40rem) {
+  .finder.lfinder .picker > fieldset.seg:nth-of-type(2) { flex: 0 0 100%; flex-direction: column; flex-wrap: nowrap; align-items: stretch; gap: 0; }
+  .lfinder .picker > fieldset.seg:nth-of-type(2) label { width: 100%; text-align: center; }
+  .lfinder .picker > fieldset.seg:nth-of-type(2) label:first-of-type { border-radius: 10px 10px 0 0; }
+  .lfinder .picker > fieldset.seg:nth-of-type(2) label:last-of-type { border-radius: 0 0 10px 10px; border-left: 1px solid #b9ad90; border-top: 0; }
+  .chips { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .chips a { width: 100%; height: 100%; justify-content: center; text-align: center; line-height: 1.25; padding: 0.35rem 0.6rem; }
+}
