@@ -12,6 +12,7 @@ export const lowestPaid = (rows) => Math.min(...rows.filter((r) => r.vendor.curr
 const COMPARE = {
   '/make-vs-zapier/': ['make', 'zapier'],
   '/n8n-vs-make/': ['n8n', 'make'],
+  '/n8n-alternatives/': ['n8n', 'make', 'zapier', 'activepieces'],
 };
 
 export function tileFrom(path) {
