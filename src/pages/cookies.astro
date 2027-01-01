@@ -1,16 +1,18 @@
 ---
 // Cookie Notice (Oded 2027-01-01, card "Add a Cookie Notice page"): the privacy policy names a "Cookie Notice".
-// No wording of its own: every sentence and table row is read from the consent box text he approved
-// (src/consent/text.mjs), so the page and the box cannot drift apart. Only the page name comes from the policy.
+// Every section and table row is read from the consent box text he approved (src/consent/text.mjs), so page and box
+// cannot drift apart. Own wording: the page name (from the policy) and the intro sentence below.
 import Base from '../layouts/Base.astro';
 import { TEXT } from '../consent/text.mjs';
 const { sections, title: settings } = TEXT.preferencesModal;
-const [intro, ...rest] = sections;
+const [, ...rest] = sections;
+// Page only: the box says "Choose below" because its switches sit below; this page has a button instead.
+const intro = 'Cookies are small text files stored on your device. Press “Cookie settings” to choose which ones you allow.';
 ---
-<Base title="Cookie Notice | Liifu" description={intro.description}>
+<Base title="Cookie Notice | Liifu" description={intro}>
   <article class="cookie-notice" data-dup-exempt>
     <h1>Cookie Notice</h1>
-    <p>{intro.description}</p>
+    <p>{intro}</p>
     <p><button type="button" class="btn" data-cc="show-preferencesModal">{settings}</button></p>
     {rest.map(({ title, description, cookieTable }) => (
       <section>
